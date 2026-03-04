@@ -1,5 +1,6 @@
 package net.i2mine.letsgomining.world.item.crafting;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.i2mine.letsgomining.data.recipe.RecipesLGM;
@@ -19,10 +20,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
 import org.jetbrains.annotations.NotNull;
 
-public record SubmergingRecipe(Ingredient item, HolderSet<Fluid> fluids, ItemStack output) implements Recipe<SubmergingInput> {
+public record SubmergingRecipe(Ingredient item, HolderSet<Fluid> fluids, int time, ItemStack output) implements Recipe<SubmergingInput> {
     @Override
     public @NotNull NonNullList<Ingredient> getIngredients() {
         return NonNullList.of(this.item);
@@ -31,8 +31,8 @@ public record SubmergingRecipe(Ingredient item, HolderSet<Fluid> fluids, ItemSta
     @Override
     public boolean matches(@NotNull SubmergingInput input, Level level) {
         if (level.isClientSide) return false;
-
-        return this.item.test(input.stack()) && this.fluids.contains(level.registryAccess().registryOrThrow(Registries.FLUID).wrapAsHolder(input.fluid()));
+        return this.item.test(input.stack()) && (this.fluids.size() == 0 ||
+                this.fluids.contains(level.registryAccess().registryOrThrow(Registries.FLUID).wrapAsHolder(input.fluid())));
     }
 
     @Override
@@ -46,7 +46,7 @@ public record SubmergingRecipe(Ingredient item, HolderSet<Fluid> fluids, ItemSta
     }
 
     @Override
-    public @NotNull ItemStack getResultItem(HolderLookup.Provider registries) {
+    public @NotNull ItemStack getResultItem(HolderLookup.@NotNull Provider registries) {
         return this.output;
     }
 
@@ -61,18 +61,34 @@ public record SubmergingRecipe(Ingredient item, HolderSet<Fluid> fluids, ItemSta
     }
 
     public static class Serializer implements RecipeSerializer<SubmergingRecipe> {
+        private static final StreamCodec<RegistryFriendlyByteBuf, HolderSet<Fluid>> FLUID_STREAM_CODEC = ByteBufCodecs.holderSet(Registries.FLUID);
+
         public static final MapCodec<SubmergingRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                 Ingredient.CODEC_NONEMPTY.fieldOf("input").forGetter(SubmergingRecipe::item),
-                HolderSetCodec.create(Registries.FLUID, RegistryFixedCodec.create(Registries.FLUID)/*BuiltInRegistries.FLUID.holderByNameCodec()*/, false).fieldOf("fluid").forGetter(SubmergingRecipe::fluids),
+                HolderSetCodec.create(Registries.FLUID, RegistryFixedCodec.create(Registries.FLUID), false).optionalFieldOf("fluid", HolderSet.empty()).forGetter(SubmergingRecipe::fluids),
+                Codec.INT.optionalFieldOf("time", 0).forGetter(SubmergingRecipe::time),
                 ItemStack.CODEC.fieldOf("result").forGetter(SubmergingRecipe::output)
         ).apply(inst, SubmergingRecipe::new));
 
-        public static final StreamCodec<RegistryFriendlyByteBuf, SubmergingRecipe> STREAM_CODEC = StreamCodec.composite(
-                Ingredient.CONTENTS_STREAM_CODEC, SubmergingRecipe::item,
-                ByteBufCodecs.holderSet(Registries.FLUID), SubmergingRecipe::fluids,
-                ItemStack.STREAM_CODEC, SubmergingRecipe::output,
-                SubmergingRecipe::new
-        );
+        public static final StreamCodec<RegistryFriendlyByteBuf, SubmergingRecipe> STREAM_CODEC = new StreamCodec<>() {
+
+            @Override
+            public @NotNull SubmergingRecipe decode(@NotNull RegistryFriendlyByteBuf buffer) {
+                Ingredient input = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
+                HolderSet<Fluid> fluids = FLUID_STREAM_CODEC.decode(buffer);
+                int time = buffer.readVarInt();
+                ItemStack output = ItemStack.STREAM_CODEC.decode(buffer);
+                return new SubmergingRecipe(input, fluids, time, output);
+            }
+
+            @Override
+            public void encode(@NotNull RegistryFriendlyByteBuf buffer, SubmergingRecipe value) {
+                Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, value.item);
+                FLUID_STREAM_CODEC.encode(buffer, value.fluids);
+                buffer.writeVarInt(value.time);
+                ItemStack.STREAM_CODEC.encode(buffer, value.output);
+            }
+        };
 
         @Override
         public @NotNull MapCodec<SubmergingRecipe> codec() {

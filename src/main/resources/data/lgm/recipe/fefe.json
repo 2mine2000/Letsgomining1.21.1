@@ -4,6 +4,7 @@
     "item": "minecraft:stone"
   },
   "fluid": "minecraft:water",
+  "time": 200,
   "result": {
     "id": "minecraft:diorite"
   }

@@ -4,6 +4,7 @@
     "item": "minecraft:stone"
   },
   "fluid": "minecraft:flowing_water",
+  "time": 100,
   "result": {
     "id": "minecraft:granite"
   }

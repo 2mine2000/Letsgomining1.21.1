@@ -3,7 +3,6 @@
   "input": {
     "item": "minecraft:netherite_ingot"
   },
-  "fluid": "#minecraft:lava",
   "result": {
     "id": "minecraft:netherite_block"
   }

@@ -101,15 +101,24 @@ public class LGM {
             CompoundTag tag = itemEntity.getPersistentData();
 
             if (optionalRecipeHolder.isPresent()) {
-                SubmergingRecipe recipe = optionalRecipeHolder.get().value();
-                /*int progress = tag.getInt("SubmergingRecipeProgress");
-                progress++;*/
-                ItemStack result = recipe.output().copy();
-                result.setCount(stack.getCount());
-                itemEntity.setItem(result);
-                tag.remove("SubmergingRecipeProgress");
+                itemEntity.setUnlimitedLifetime();
 
-            }else tag.remove("SubmergingRecipeProgress");
+                SubmergingRecipe recipe = optionalRecipeHolder.get().value();
+                int progress = tag.getInt("SubmergingRecipeProgress");
+                progress++;
+
+                if (progress >= recipe.time()) {
+                    ItemStack result = recipe.output().copy();
+                    result.setCount(stack.getCount());
+                    itemEntity.setItem(result);
+                    itemEntity.setExtendedLifetime();
+                    tag.remove("SubmergingRecipeProgress");
+                }else tag.putInt("SubmergingRecipeProgress", progress);
+
+            }else {
+                itemEntity.setExtendedLifetime();
+                tag.remove("SubmergingRecipeProgress");
+            }
         }
     }
 
