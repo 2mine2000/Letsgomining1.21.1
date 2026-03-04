@@ -1,0 +1,52 @@
+package net.i2mine.letsgomining.world.item;
+
+import net.i2mine.letsgomining.LGM;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
+
+public class CreativeModeTabsLGM {
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, LGM.MODID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> LGM_TAB = register("lgm", ItemsLGM.EXAMPLE_ITEM, (parameters, output) -> {
+        output.accept(ItemsLGM.EXAMPLE_ITEM);
+        output.accept(ItemsLGM.EXAMPLITE_ORE);
+        output.accept(ItemsLGM.DEEPSLATE_EXAMPLITE_ORE);
+        output.accept(ItemsLGM.RAW_EXAMPLITE);
+        output.accept(ItemsLGM.EXAMPLITE_CRYSTAL);
+    });
+
+
+    //ADD TO EXISTING TABS
+
+    public static void addBuildingBlocks(BuildCreativeModeTabContentsEvent event) {
+        event.accept(ItemsLGM.EXAMPLE_BLOCK_ITEM);
+    }
+
+
+    //REGISTRATION FUNCTIONS
+
+    private static DeferredHolder<CreativeModeTab, CreativeModeTab> register(String id, ItemLike icon, CreativeModeTab.DisplayItemsGenerator content) {
+        return register(id, () -> new ItemStack(icon), content);
+    }
+
+    private static DeferredHolder<CreativeModeTab, CreativeModeTab> register(String id, Supplier<ItemStack> icon, CreativeModeTab.DisplayItemsGenerator content) {
+        return CREATIVE_MODE_TABS.register(id, () -> CreativeModeTab.builder()
+                .icon(icon)
+                .title(Component.translatable(String.format("itemGroup.%s.%s", LGM.MODID, id)))
+                .displayItems(content)
+                .build());
+    }
+
+    public static void register(IEventBus bus) {
+        CREATIVE_MODE_TABS.register(bus);
+    }
+}

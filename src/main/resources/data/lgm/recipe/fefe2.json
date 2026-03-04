@@ -1,0 +1,10 @@
+{
+  "type": "lgm:submerging",
+  "input": {
+    "item": "minecraft:stone"
+  },
+  "fluid": "minecraft:flowing_water",
+  "result": {
+    "id": "minecraft:granite"
+  }
+}

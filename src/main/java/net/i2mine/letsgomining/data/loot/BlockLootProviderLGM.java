@@ -1,0 +1,51 @@
+package net.i2mine.letsgomining.data.loot;
+
+import net.i2mine.letsgomining.world.item.ItemsLGM;
+import net.i2mine.letsgomining.world.level.block.BlocksLGM;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+
+public class BlockLootProviderLGM extends BlockLootSubProvider {
+    public BlockLootProviderLGM(HolderLookup.Provider registries) {
+        super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
+    }
+
+    private void selfDropping(Set<DeferredBlock<Block>> blocks) {
+        blocks.add(BlocksLGM.EXAMPLE_BLOCK);
+    }
+
+    private void advancedDrops(Map<DeferredBlock<Block>, Function<Block, LootTable.Builder>> tables) {
+        tables.put(BlocksLGM.EXAMPLITE_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EXAMPLITE.get()));
+        tables.put(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EXAMPLITE.get()));
+    }
+
+    @Override
+    protected void generate() {
+        Set<DeferredBlock<Block>> selfDropping = new HashSet<>();
+        this.selfDropping(selfDropping);
+        for (DeferredBlock<Block> block : selfDropping)
+            this.dropSelf(block.get());
+
+        Map<DeferredBlock<Block>, Function<Block, LootTable.Builder>> advancedDrops = new HashMap<>();
+        this.advancedDrops(advancedDrops);
+        for (DeferredBlock<Block> block : advancedDrops.keySet())
+            this.add(block.get(), advancedDrops.get(block).apply(block.get()));
+    }
+
+    @Override
+    protected @NotNull Iterable<Block> getKnownBlocks() {
+        return BlocksLGM.BLOCKS.getEntries().stream().map(Holder::value)::iterator;
+    }
+}

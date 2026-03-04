@@ -1,0 +1,25 @@
+package net.i2mine.letsgomining.data.model;
+
+import net.i2mine.letsgomining.LGM;
+import net.i2mine.letsgomining.world.item.ItemsLGM;
+import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+public class ItemModelProviderLGM extends ItemModelProvider {
+    public ItemModelProviderLGM(PackOutput output, ExistingFileHelper existingFileHelper) {
+        super(output, LGM.MODID, existingFileHelper);
+    }
+
+    @Override
+    protected void registerModels() {
+        this.basicItem(ItemsLGM.EXAMPLE_ITEM);
+        this.basicItem(ItemsLGM.RAW_EXAMPLITE);
+        this.basicItem(ItemsLGM.EXAMPLITE_CRYSTAL);
+    }
+
+    public void basicItem(DeferredItem<?> item) {
+        this.basicItem(item.get());
+    }
+}

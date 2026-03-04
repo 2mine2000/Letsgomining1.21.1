@@ -1,0 +1,10 @@
+{
+  "type": "lgm:submerging",
+  "input": {
+    "item": "minecraft:andesite"
+  },
+  "fluid": "#minecraft:water",
+  "result": {
+    "id": "minecraft:dirt"
+  }
+}

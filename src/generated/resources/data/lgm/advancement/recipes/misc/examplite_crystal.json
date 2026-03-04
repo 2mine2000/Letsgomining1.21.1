@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_examplite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lgm:raw_examplite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lgm:examplite_crystal"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_examplite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lgm:examplite_crystal"
+    ]
+  }
+}
