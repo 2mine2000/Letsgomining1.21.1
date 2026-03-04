@@ -111,12 +111,12 @@ public class LGM {
                     ItemStack result = recipe.output().copy();
                     result.setCount(stack.getCount());
                     itemEntity.setItem(result);
-                    itemEntity.setExtendedLifetime();
+                    tag.putShort("Age", (short) 0);
                     tag.remove("SubmergingRecipeProgress");
                 }else tag.putInt("SubmergingRecipeProgress", progress);
 
             }else {
-                itemEntity.setExtendedLifetime();
+                tag.putShort("Age", (short) 0);
                 tag.remove("SubmergingRecipeProgress");
             }
         }
