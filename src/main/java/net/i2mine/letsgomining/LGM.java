@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -90,36 +91,54 @@ public class LGM {
             if (level.isClientSide) return;
 
             BlockPos pos = itemEntity.blockPosition();
-            FluidState fluidState = level.getFluidState(pos);
-
-            if (fluidState.isEmpty()) return;;
 
             ItemStack stack = itemEntity.getItem();
-            RecipeManager recipeManager = level.getRecipeManager();
-            Optional<RecipeHolder<SubmergingRecipe>> optionalRecipeHolder = recipeManager.getRecipeFor(RecipesLGM.SUBMERGING.get(), new SubmergingInput(stack, fluidState.getType()), level);
+            FluidState fluidState = level.getFluidState(pos);
 
             CompoundTag tag = itemEntity.getPersistentData();
+
+            if (fluidState.isEmpty()) {
+                if (tag.contains("SubmergingRecipeProgress")) {
+                    this.replaceItem(itemEntity, stack, level);
+                }
+                return;
+            }
+
+            RecipeManager recipeManager = level.getRecipeManager();
+            Optional<RecipeHolder<SubmergingRecipe>> optionalRecipeHolder = recipeManager.getRecipeFor(RecipesLGM.SUBMERGING.get(), new SubmergingInput(stack, fluidState.getType()), level);
 
             if (optionalRecipeHolder.isPresent()) {
                 itemEntity.setUnlimitedLifetime();
 
-                SubmergingRecipe recipe = optionalRecipeHolder.get().value();
+                RecipeHolder<SubmergingRecipe> recipeHolder = optionalRecipeHolder.get();
+                SubmergingRecipe recipe = recipeHolder.value();
+
                 int progress = tag.getInt("SubmergingRecipeProgress");
+
+                String id = recipeHolder.id().toString();
+                if (!tag.contains("SubmergingCurrentRecipe") || !tag.getString("SubmergingCurrentRecipe").equals(id)) {
+                    tag.putString("SubmergingCurrentRecipe", id);
+                    progress = 0;
+                }
+
                 progress++;
 
                 if (progress >= recipe.time()) {
                     ItemStack result = recipe.output().copy();
                     result.setCount(stack.getCount());
-                    itemEntity.setItem(result);
-                    tag.putShort("Age", (short) 0);
-                    tag.remove("SubmergingRecipeProgress");
+                    this.replaceItem(itemEntity, result, level);
+                    System.out.println(optionalRecipeHolder.get().id());
                 }else tag.putInt("SubmergingRecipeProgress", progress);
 
-            }else {
-                tag.putShort("Age", (short) 0);
-                tag.remove("SubmergingRecipeProgress");
+            }else if (tag.contains("SubmergingRecipeProgress") || tag.contains("SubmergingCurrentRecipe")){
+                this.replaceItem(itemEntity, stack, level);
             }
         }
+    }
+
+    private void replaceItem(ItemEntity entity, ItemStack stack, Level level) {
+        entity.remove(Entity.RemovalReason.KILLED);
+        level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), stack, 0, 0, 0));
     }
 
     public static ResourceLocation resourceLocation(String path) {
