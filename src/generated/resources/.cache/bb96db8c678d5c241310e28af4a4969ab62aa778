@@ -1,4 +1,4 @@
-// 1.21.1	2026-03-03T22:02:54.4709811	Tags for minecraft:block mod id lgm
-ac5bcef4a6383c17b06f92e33655852c7f1b3e24 data/minecraft/tags/block/mineable/pickaxe.json
-2991219f05b8377f0b92464d35681a46c3852c7e data/minecraft/tags/block/needs_iron_tool.json
+// 1.21.1	2026-03-04T19:43:32.5870008	Tags for minecraft:block mod id lgm
+2de44923eeb864d9b3f5f20789bca743bca8de7a data/minecraft/tags/block/mineable/pickaxe.json
+255688d48f0de60935e35070b90eeaae68c038d3 data/minecraft/tags/block/needs_iron_tool.json
 d6078470fad10bdfac669140f3cbc23220c932ec data/minecraft/tags/block/needs_stone_tool.json

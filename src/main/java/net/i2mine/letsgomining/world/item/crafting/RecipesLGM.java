@@ -1,7 +1,6 @@
-package net.i2mine.letsgomining.data.recipe;
+package net.i2mine.letsgomining.world.item.crafting;
 
 import net.i2mine.letsgomining.LGM;
-import net.i2mine.letsgomining.world.item.crafting.SubmergingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;

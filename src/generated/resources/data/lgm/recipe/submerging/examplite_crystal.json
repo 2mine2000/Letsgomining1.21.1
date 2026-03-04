@@ -1,0 +1,12 @@
+{
+  "type": "lgm:submerging",
+  "fluid": "#minecraft:water",
+  "input": {
+    "item": "lgm:raw_examplite"
+  },
+  "result": {
+    "count": 1,
+    "id": "lgm:examplite_crystal"
+  },
+  "time": 240
+}

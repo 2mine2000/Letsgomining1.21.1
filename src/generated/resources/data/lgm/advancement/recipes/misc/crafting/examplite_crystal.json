@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "lgm:examplite_crystal"
+        "recipe": "lgm:crafting/examplite_crystal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "lgm:examplite_crystal"
+      "lgm:crafting/examplite_crystal"
     ]
   }
 }

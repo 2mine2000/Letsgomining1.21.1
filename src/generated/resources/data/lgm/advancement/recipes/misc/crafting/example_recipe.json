@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "lgm:example_recipe"
+        "recipe": "lgm:crafting/example_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "lgm:example_recipe"
+      "lgm:crafting/example_recipe"
     ]
   }
 }

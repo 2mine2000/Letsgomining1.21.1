@@ -3,7 +3,6 @@ package net.i2mine.letsgomining.world.item.crafting;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.i2mine.letsgomining.data.recipe.RecipesLGM;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.NonNullList;
@@ -66,7 +65,7 @@ public record SubmergingRecipe(Ingredient item, HolderSet<Fluid> fluids, int tim
         public static final MapCodec<SubmergingRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                 Ingredient.CODEC_NONEMPTY.fieldOf("input").forGetter(SubmergingRecipe::item),
                 HolderSetCodec.create(Registries.FLUID, RegistryFixedCodec.create(Registries.FLUID), false).optionalFieldOf("fluid", HolderSet.empty()).forGetter(SubmergingRecipe::fluids),
-                Codec.INT.optionalFieldOf("time", 0).forGetter(SubmergingRecipe::time),
+                Codec.INT.optionalFieldOf("time", 20).forGetter(SubmergingRecipe::time),
                 ItemStack.CODEC.fieldOf("result").forGetter(SubmergingRecipe::output)
         ).apply(inst, SubmergingRecipe::new));
 

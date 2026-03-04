@@ -1,9 +1,0 @@
-{
-  "type": "lgm:submerging",
-  "input": {
-    "item": "minecraft:netherite_ingot"
-  },
-  "result": {
-    "id": "minecraft:netherite_block"
-  }
-}
