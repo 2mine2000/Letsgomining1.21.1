@@ -1,0 +1,12 @@
+{
+  "type": "lgm:submerging",
+  "fluid": "#minecraft:water",
+  "input": {
+    "item": "minecraft:diorite"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:granite"
+  },
+  "time": 12000
+}

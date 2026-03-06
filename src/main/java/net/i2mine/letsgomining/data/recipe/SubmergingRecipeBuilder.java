@@ -39,9 +39,13 @@ public class SubmergingRecipeBuilder implements RecipeBuilder {
         return new SubmergingRecipeBuilder(result, Ingredient.of(input));
     }
 
-    public SubmergingRecipeBuilder time(int t) {
-        this.time = t;
+    public SubmergingRecipeBuilder time(int time) {
+        this.time = time;
         return this;
+    }
+
+    public SubmergingRecipeBuilder noTime() {
+        return this.time(0);
     }
 
     public SubmergingRecipeBuilder fluid(Fluid fluid) {

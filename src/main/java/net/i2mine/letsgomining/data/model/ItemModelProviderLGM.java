@@ -17,6 +17,7 @@ public class ItemModelProviderLGM extends ItemModelProvider {
         this.basicItem(ItemsLGM.EXAMPLE_ITEM);
         this.basicItem(ItemsLGM.RAW_EXAMPLITE);
         this.basicItem(ItemsLGM.EXAMPLITE_CRYSTAL);
+        this.basicItem(ItemsLGM.EMBERIUM_INGOT);
     }
 
     public void basicItem(DeferredItem<?> item) {

@@ -1,0 +1,13 @@
+{
+  "block.lgm.deepslate_examplite_ore": "Minerai d'Exemplite des abîmes",
+  "block.lgm.example_block": "Bloc d'exemple",
+  "block.lgm.examplite_ore": "Minerai d'Exemplite",
+  "item.lgm.emberium_ingot": "Lingo d'Emberium",
+  "item.lgm.example_item": "Item d'exemple",
+  "item.lgm.examplite_crystal": "Cristal d'Exemplite",
+  "item.lgm.raw_examplite": "Exemplite brut",
+  "itemGroup.lgm.lgm": "Allons miner",
+  "recipe.lgm.submerging": "Submersion",
+  "recipe.lgm.submerging.no_time": "Instantané",
+  "recipe.lgm.submerging.seconds": "%ss"
+}

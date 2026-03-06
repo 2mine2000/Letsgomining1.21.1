@@ -33,16 +33,19 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
                 .define('#', Items.STICK)
                 .unlockedBy("has_stick", has(Items.STICK)),
                 "example_recipe");
-
-        put(recipes, path, shapeless(RecipeCategory.MISC, ItemsLGM.EXAMPLITE_CRYSTAL)
-                .requires(ItemsLGM.RAW_EXAMPLITE).requires(Items.GLOW_INK_SAC)
-                .unlockedBy("has_raw_examplite", has(ItemsLGM.RAW_EXAMPLITE)));
     }
 
     private void submerging(Map<RecipeBuilder, String> recipes, String path) {
         put(recipes, path, submerging(ItemsLGM.RAW_EXAMPLITE, ItemsLGM.EXAMPLITE_CRYSTAL)
                 .time(240)
                 .fluid(FluidTags.WATER));
+        put(recipes, path, submerging(Items.STONE, Items.DIORITE));
+        put(recipes, path, submerging(Items.DIORITE, Items.GRANITE)
+                .time(12000)
+                .fluid(FluidTags.WATER));
+        put(recipes, path, submerging(Items.ANCIENT_DEBRIS, Items.NETHERITE_SCRAP)
+                .fluid(FluidTags.LAVA)
+                .noTime());
     }
 
     @Override

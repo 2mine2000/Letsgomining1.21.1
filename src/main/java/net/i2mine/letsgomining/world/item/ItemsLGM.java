@@ -19,6 +19,7 @@ public class ItemsLGM {
     public static final DeferredItem<Item> EXAMPLE_ITEM = register("example_item", props -> props.food(food(f -> f.alwaysEdible().nutrition(1).saturationModifier(2f))));
     public static final DeferredItem<Item> RAW_EXAMPLITE = register("raw_examplite");
     public static final DeferredItem<Item> EXAMPLITE_CRYSTAL = register("examplite_crystal");
+    public static final DeferredItem<Item> EMBERIUM_INGOT = register("emberium_ingot");
 
     //BLOCKS
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = registerBlock(BlocksLGM.EXAMPLE_BLOCK);
