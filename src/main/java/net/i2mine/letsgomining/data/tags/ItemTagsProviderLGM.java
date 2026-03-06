@@ -12,16 +12,10 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashSet;
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
 
 public class ItemTagsProviderLGM extends ItemTagsProvider {
     public ItemTagsProviderLGM(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagLookup<Block>> blockTags, @Nullable ExistingFileHelper existingFileHelper) {
@@ -29,50 +23,50 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
     }
 
     //ORES
-    private void exampliteOres(Set<ItemLike> items) {
-        items.add(ItemsLGM.EXAMPLITE_ORE);
-        items.add(ItemsLGM.DEEPSLATE_EXAMPLITE_ORE);
+    private void exampliteOres(Tag<Item> tag) {
+        tag.add(ItemsLGM.EXAMPLITE_ORE);
+        tag.add(ItemsLGM.DEEPSLATE_EXAMPLITE_ORE);
     }
 
-    private void oresInGroundStone(Set<ItemLike> items) {
-        items.add(ItemsLGM.EXAMPLITE_ORE);
+    private void oresInGroundStone(Tag<Item> tag) {
+        tag.add(ItemsLGM.EXAMPLITE_ORE);
     }
 
-    private void oresInGroundDeepslate(Set<ItemLike> items) {
-        items.add(ItemsLGM.DEEPSLATE_EXAMPLITE_ORE);
+    private void oresInGroundDeepslate(Tag<Item> tag) {
+        tag.add(ItemsLGM.DEEPSLATE_EXAMPLITE_ORE);
     }
 
-    private void ores(Set<TagKey<Item>> tags) {
-        tags.add(ItemTagsLGM.EXAMPLITE_ORES);
+    private void ores(Tag<Item> tag) {
+        tag.addTag(ItemTagsLGM.EXAMPLITE_ORES);
     }
 
-    private void oreRateSingular(Set<TagKey<Item>> tags) {
-        tags.add(ItemTagsLGM.EXAMPLITE_ORES);
+    private void oreRateSingular(Tag<Item> tag) {
+        tag.addTag(ItemTagsLGM.EXAMPLITE_ORES);
     }
 
     //RAW MATERIALS
-    private void rawMaterialsExamplite(Set<ItemLike> items) {
-        items.add(ItemsLGM.RAW_EXAMPLITE);
+    private void rawMaterialsExamplite(Tag<Item> tag) {
+        tag.add(ItemsLGM.RAW_EXAMPLITE);
     }
 
-    private void rawMaterials(Set<TagKey<Item>> tags) {
-        tags.add(ItemTagsLGM.C.RAW_MATERIALS_EXAMPLITE);
+    private void rawMaterials(Tag<Item> tag) {
+        tag.addTag(ItemTagsLGM.C.RAW_MATERIALS_EXAMPLITE);
     }
 
     //RESOURCE MATERIALS
-    private void gemsExamplite(Set<ItemLike> items) {
-        items.add(ItemsLGM.EXAMPLITE_CRYSTAL);
+    private void gemsExamplite(Tag<Item> tag) {
+        tag.add(ItemsLGM.EXAMPLITE_CRYSTAL);
     }
 
-    private void gems(Set<TagKey<Item>> tags) {
-        tags.add(ItemTagsLGM.C.GEMS_EXAMPLITE);
+    private void gems(Tag<Item> tag) {
+        tag.addTag(ItemTagsLGM.C.GEMS_EXAMPLITE);
     }
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         //Ores
         this.putTag(ItemTagsLGM.EXAMPLITE_ORES, this::exampliteOres);
-        this.putTag(ItemTagsLGM.C.ORES_EXAMPLITE, (TagConsumer) tags->tags.add(ItemTagsLGM.EXAMPLITE_ORES));
+        this.putTag(ItemTagsLGM.C.ORES_EXAMPLITE, ItemTagsLGM.EXAMPLITE_ORES);
         this.putTag(Tags.Items.ORES_IN_GROUND_STONE, this::oresInGroundStone);
         this.putTag(Tags.Items.ORES_IN_GROUND_DEEPSLATE, this::oresInGroundDeepslate);
         this.putTag(Tags.Items.ORES, this::ores);
@@ -86,41 +80,15 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
 
     }
 
-    private void putTag(TagKey<Item> key, ItemConsumer items) {
-        Set<ItemLike> all = new HashSet<>();
-        items.accept(all);
-        putTag(key, all, Set.of());
+    private void putTag(TagKey<Item> key, ItemLike item) {
+        this.tag(key).add(item.asItem());
     }
 
-    private void putTag(TagKey<Item> key, TagConsumer tags) {
-        Set<TagKey<Item>> all = new HashSet<>();
-        tags.accept(all);
-        putTag(key, Set.of(), all);
+    private void putTag (TagKey<Item> key, TagKey<Item> tag) {
+        this.tag(key).addTag(tag);
     }
 
-    private void putTag(TagKey<Item> key, BothConsumer both) {
-        Set<ItemLike> items = new HashSet<>();
-        Set<TagKey<Item>> tags = new HashSet<>();
-        both.accept(items, tags);
-        putTag(key, items, tags);
-    }
-
-    private void putTag(TagKey<Item> key, Set<ItemLike> blocks, Set<TagKey<Item>> tags) {
-        IntrinsicTagAppender<Item> tag = tag(key);
-        for (TagKey<Item> tagKey : tags)
-            tag.addTag(tagKey);
-        for (ItemLike item : blocks)
-            tag.add(item.asItem());
-    }
-
-    @FunctionalInterface
-    public interface ItemConsumer extends Consumer<Set<ItemLike>> {}
-
-    @FunctionalInterface
-    public interface TagConsumer extends Consumer<Set<TagKey<Item>>> {}
-
-    @FunctionalInterface
-    public interface BothConsumer {
-        void accept(Set<ItemLike> items, Set<TagKey<Item>> tags);
+    private void putTag(TagKey<Item> key, Tag.Consumer<Item> all) {
+        Tag.of(this.tag(key), all).acceptAndSave();
     }
 }
