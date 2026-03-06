@@ -63,7 +63,6 @@ public class SubmergingRecipeExecutor {
 
     private static void updateRecipeState(ServerLevel level, RecipeHolder<SubmergingRecipe> recipeHolder, ItemEntity itemEntity, ItemStack stack, CompoundTag tag, Fluid fluid) {
         itemEntity.setUnlimitedLifetime();
-        SubmergingRecipe recipe = recipeHolder.value();
 
         int progress = tag.getInt("SubmergingRecipeProgress");
         RandomSource random = level.getRandom();
@@ -76,39 +75,11 @@ public class SubmergingRecipeExecutor {
             progress = 0;
         }
         progress++;
+        SubmergingRecipe recipe = recipeHolder.value();
 
-        if (progress >= recipe.time()) {
-            ItemStack result = recipe.output().copy();
-            int inputCount = stack.getCount();
-            int recipeCount = inputCount / recipe.inputCount();
-            int recipeRestCount = inputCount % recipe.inputCount();
-
-            int recipeOutputCount = 0;
-            int resultStackCount = result.getCount();
-            float proba = recipe.successProbability();
-            for (int i = 0; i < recipeCount; i++) {
-                if (random.nextFloat() < proba)
-                    recipeOutputCount += resultStackCount;
-            }
-
-            sendPrettyFluidParticles(level, random, fluid, itemEntity, 5);
-            playFluidSound(level, itemEntity, fluid, 1.75f);
-
-            int currentCount = recipeOutputCount;
-            while (currentCount > 0) {
-                if (currentCount > 64) {
-                    summonItem(itemEntity, new ItemStack(result.getItem(), 64), level);
-                    currentCount-=64;
-                }else {
-                    replaceItem(itemEntity, new ItemStack(result.getItem(), currentCount), level);
-                    currentCount = 0;
-                }
-            }
-            if (recipeRestCount > 0) {
-                stack.setCount(recipeRestCount);
-                summonItem(itemEntity, stack, level);
-            }
-        }else {
+        if (progress >= recipe.time())
+            craft(level, random, recipe, itemEntity, stack, fluid);
+        else {
             tag.putInt("SubmergingRecipeProgress", progress);
             if (random.nextFloat() < 0.1) {
                 sendPrettyFluidParticles(level, random, fluid, itemEntity, 3);
@@ -117,6 +88,38 @@ public class SubmergingRecipeExecutor {
                         SoundSource.BLOCKS, 1, random.nextFloat()/5 + 0.75f);
 
             }
+        }
+    }
+
+    private static void craft(ServerLevel level, RandomSource random, SubmergingRecipe recipe, ItemEntity itemEntity, ItemStack stack, Fluid fluid) {
+        ItemStack result = recipe.output().copy();
+        int inputCount = stack.getCount();
+        int recipeRestCount = inputCount % recipe.inputCount();
+
+        int recipeOutputCount = 0;
+        int resultStackCount = result.getCount();
+        float proba = recipe.successProbability();
+        for (int i = 0; i < inputCount/recipe.inputCount(); i++) {
+            if (random.nextFloat() < proba)
+                recipeOutputCount += resultStackCount;
+        }
+
+        sendPrettyFluidParticles(level, random, fluid, itemEntity, 5);
+        playFluidSound(level, itemEntity, fluid, 1.75f);
+
+        int currentCount = recipeOutputCount;
+        while (currentCount > 0) {
+            if (currentCount > 64) {
+                summonItem(itemEntity, new ItemStack(result.getItem(), 64), level);
+                currentCount-=64;
+            }else {
+                replaceItem(itemEntity, new ItemStack(result.getItem(), currentCount), level);
+                currentCount = 0;
+            }
+        }
+        if (recipeRestCount > 0) {
+            stack.setCount(recipeRestCount);
+            summonItem(itemEntity, stack, level);
         }
     }
 
