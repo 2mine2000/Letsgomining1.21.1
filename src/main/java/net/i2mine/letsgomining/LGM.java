@@ -54,7 +54,7 @@ public class LGM {
 
         //LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
 
-        //Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
+        //Config.ITEM_STRINGS.get().forEach((input) -> LOGGER.info("ITEM >> {}", input));
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {

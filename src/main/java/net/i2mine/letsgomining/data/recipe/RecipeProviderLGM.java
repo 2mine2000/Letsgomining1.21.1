@@ -6,15 +6,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import org.jetbrains.annotations.NotNull;
 
@@ -36,14 +33,20 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
     }
 
     private void submerging(Map<RecipeBuilder, String> recipes, String path) {
-        put(recipes, path, submerging(ItemsLGM.RAW_EXAMPLITE, ItemsLGM.EXAMPLITE_CRYSTAL)
-                .time(240)
-                .fluid(FluidTags.WATER));
-        put(recipes, path, submerging(Items.STONE, Items.DIORITE));
-        put(recipes, path, submerging(Items.DIORITE, Items.GRANITE)
-                .time(12000)
-                .fluid(FluidTags.WATER));
-        put(recipes, path, submerging(Items.ANCIENT_DEBRIS, Items.NETHERITE_SCRAP)
+        put(recipes, path, submerging(Ingredient.of(ItemsLGM.RAW_EXAMPLITE), ItemsLGM.EXAMPLITE_CRYSTAL, 4)
+                .inputCount(3)
+                .fluid(FluidTags.WATER)
+                .time(200)
+                .successProbability(0.5f));
+
+        put(recipes, path, submerging(Ingredient.of(ItemTags.STONE_CRAFTING_MATERIALS), Items.DIORITE)
+                .inputCount(14));
+
+        put(recipes, path, submerging(Ingredient.of(Items.DIORITE), Items.GRANITE)
+                .fluid(FluidTags.WATER)
+                .time(12000));
+
+        put(recipes, path, submerging(Ingredient.of(Items.ANCIENT_DEBRIS), Items.NETHERITE_SCRAP)
                 .fluid(FluidTags.LAVA)
                 .noTime());
     }
@@ -100,11 +103,15 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
         return ShapelessRecipeBuilder.shapeless(category, result);
     }
 
-    private static SubmergingRecipeBuilder submerging(ItemLike input, ItemLike result) {
+    private static SubmergingRecipeBuilder submerging(Ingredient input, ItemLike result) {
         return SubmergingRecipeBuilder.submerging(input, result);
     }
 
-    private static SubmergingRecipeBuilder submerging(TagKey<Item> input, ItemLike result) {
+    public static SubmergingRecipeBuilder submerging(Ingredient input, ItemLike result, int count) {
+        return SubmergingRecipeBuilder.submerging(input, result, count);
+    }
+
+    public static SubmergingRecipeBuilder submerging(Ingredient input, ItemStack result) {
         return SubmergingRecipeBuilder.submerging(input, result);
     }
 

@@ -1,4 +1,4 @@
-package net.i2mine.letsgomining.world.level;
+package net.i2mine.letsgomining.world.level.event;
 
 import net.i2mine.letsgomining.LGM;
 import net.i2mine.letsgomining.world.item.crafting.RecipesLGM;
@@ -29,7 +29,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import java.util.Optional;
 
 @EventBusSubscriber(modid = LGM.MODID)
-public class Event {
+public class SubmergingRecipeExecutor {
     @SubscribeEvent
     public static void onEntityTickPost(EntityTickEvent.Post event) {
         if (event.getEntity() instanceof ItemEntity itemEntity)
@@ -79,11 +79,35 @@ public class Event {
 
         if (progress >= recipe.time()) {
             ItemStack result = recipe.output().copy();
-            result.setCount(stack.getCount());
+            int inputCount = stack.getCount();
+            int recipeCount = inputCount / recipe.inputCount();
+            int recipeRestCount = inputCount % recipe.inputCount();
+
+            int recipeOutputCount = 0;
+            int resultStackCount = result.getCount();
+            float proba = recipe.successProbability();
+            for (int i = 0; i < recipeCount; i++) {
+                if (random.nextFloat() < proba)
+                    recipeOutputCount += resultStackCount;
+            }
 
             sendPrettyFluidParticles(level, random, fluid, itemEntity, 5);
             playFluidSound(level, itemEntity, fluid, 1.75f);
-            replaceItem(itemEntity, result, level);
+
+            int currentCount = recipeOutputCount;
+            while (currentCount > 0) {
+                if (currentCount > 64) {
+                    summonItem(itemEntity, new ItemStack(result.getItem(), 64), level);
+                    currentCount-=64;
+                }else {
+                    replaceItem(itemEntity, new ItemStack(result.getItem(), currentCount), level);
+                    currentCount = 0;
+                }
+            }
+            if (recipeRestCount > 0) {
+                stack.setCount(recipeRestCount);
+                summonItem(itemEntity, stack, level);
+            }
         }else {
             tag.putInt("SubmergingRecipeProgress", progress);
             if (random.nextFloat() < 0.1) {
@@ -111,9 +135,13 @@ public class Event {
         level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), soundEvent, SoundSource.BLOCKS, 1, pitch);
     }
 
+    private static void summonItem(ItemEntity base, ItemStack stack, Level level) {
+        Vec3 delta = base.getDeltaMovement();
+        level.addFreshEntity(new ItemEntity(level, base.getX(), base.getY(), base.getZ(), stack, delta.x, delta.y, delta.z));
+    }
+
     private static void replaceItem(ItemEntity entity, ItemStack stack, Level level) {
         entity.remove(Entity.RemovalReason.KILLED);
-        Vec3 delta = entity.getDeltaMovement();
-        level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), stack, delta.x, delta.y, delta.z));
+        summonItem(entity, stack, level);
     }
 }

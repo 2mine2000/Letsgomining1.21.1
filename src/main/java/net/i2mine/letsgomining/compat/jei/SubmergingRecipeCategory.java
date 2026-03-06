@@ -25,6 +25,7 @@ import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class SubmergingRecipeCategory implements IRecipeCategory<SubmergingRecipe> {
@@ -56,7 +57,7 @@ public class SubmergingRecipeCategory implements IRecipeCategory<SubmergingRecip
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, SubmergingRecipe recipe, @NotNull IFocusGroup focuses) {
-        builder.addInputSlot(1, 1).addIngredients(recipe.item());
+        builder.addInputSlot(1, 1).addItemStacks(Arrays.stream(recipe.input().getItems()).peek(item-> item.setCount(recipe.inputCount())).toList());
         builder.addOutputSlot(109, 1).addItemStack(recipe.output());
         IRecipeSlotBuilder fluidSlot = builder.addInputSlot(55, 1);
         List<Fluid> fluids = recipe.fluids().stream().map(Holder::value).toList();
@@ -71,7 +72,11 @@ public class SubmergingRecipeCategory implements IRecipeCategory<SubmergingRecip
     @Override
     public void createRecipeExtras(@NotNull IRecipeExtrasBuilder builder, SubmergingRecipe recipe, @NotNull IFocusGroup focuses) {
         int time = recipe.time();
-        Component timeString = time <= 0 ? Component.translatable("recipe.lgm.submerging.no_time") : Component.translatable("recipe.lgm.submerging.seconds", time / 20);
+        int proba = (int) (Math.min(1f, Math.max(recipe.successProbability(), 0f)) * 100);
+
+        Component timeString = Component.translatable("recipe.lgm.submerging.display",
+                proba >= 100 ? "" : Component.translatable("recipe.lgm.submerging.probability", proba),
+                time <= 0 ?  Component.translatable("recipe.lgm.submerging.no_time") : Component.translatable("recipe.lgm.submerging.seconds", time / 20));
         builder.addText(timeString, this.getWidth()-20, 10)
                 .setPosition(0, 0, this.getWidth(), this.getHeight(), HorizontalAlignment.RIGHT, VerticalAlignment.BOTTOM)
                 .setTextAlignment(HorizontalAlignment.RIGHT)

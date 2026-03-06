@@ -21,16 +21,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.NotNull;
 
-public record SubmergingRecipe(Ingredient item, HolderSet<Fluid> fluids, int time, ItemStack output) implements Recipe<SubmergingInput> {
+public record SubmergingRecipe(Ingredient input, int inputCount, HolderSet<Fluid> fluids, int time, ItemStack output, float successProbability) implements Recipe<SubmergingInput> {
     @Override
     public @NotNull NonNullList<Ingredient> getIngredients() {
-        return NonNullList.of(this.item);
+        return NonNullList.of(this.input);
     }
 
     @Override
     public boolean matches(@NotNull SubmergingInput input, Level level) {
         if (level.isClientSide) return false;
-        return this.item.test(input.stack()) && (this.fluids.size() == 0 ||
+        ItemStack stack = input.stack();
+        return this.input.test(stack) && stack.getCount() >= this.inputCount && (this.fluids.size() == 0 ||
                 this.fluids.contains(level.registryAccess().registryOrThrow(Registries.FLUID).wrapAsHolder(input.fluid())));
     }
 
@@ -63,10 +64,12 @@ public record SubmergingRecipe(Ingredient item, HolderSet<Fluid> fluids, int tim
         private static final StreamCodec<RegistryFriendlyByteBuf, HolderSet<Fluid>> FLUID_STREAM_CODEC = ByteBufCodecs.holderSet(Registries.FLUID);
 
         public static final MapCodec<SubmergingRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-                Ingredient.CODEC_NONEMPTY.fieldOf("input").forGetter(SubmergingRecipe::item),
+                Ingredient.CODEC_NONEMPTY.fieldOf("input").forGetter(SubmergingRecipe::input),
+                Codec.INT.optionalFieldOf("input_count", 1).forGetter(SubmergingRecipe::inputCount),
                 HolderSetCodec.create(Registries.FLUID, RegistryFixedCodec.create(Registries.FLUID), false).optionalFieldOf("fluid", HolderSet.empty()).forGetter(SubmergingRecipe::fluids),
                 Codec.INT.optionalFieldOf("time", 20).forGetter(SubmergingRecipe::time),
-                ItemStack.CODEC.fieldOf("result").forGetter(SubmergingRecipe::output)
+                ItemStack.CODEC.fieldOf("result").forGetter(SubmergingRecipe::output),
+                Codec.FLOAT.optionalFieldOf("success_probability", 1f).forGetter(SubmergingRecipe::successProbability)
         ).apply(inst, SubmergingRecipe::new));
 
         public static final StreamCodec<RegistryFriendlyByteBuf, SubmergingRecipe> STREAM_CODEC = new StreamCodec<>() {
@@ -74,18 +77,22 @@ public record SubmergingRecipe(Ingredient item, HolderSet<Fluid> fluids, int tim
             @Override
             public @NotNull SubmergingRecipe decode(@NotNull RegistryFriendlyByteBuf buffer) {
                 Ingredient input = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
+                int inputCount = buffer.readVarInt();
                 HolderSet<Fluid> fluids = FLUID_STREAM_CODEC.decode(buffer);
                 int time = buffer.readVarInt();
                 ItemStack output = ItemStack.STREAM_CODEC.decode(buffer);
-                return new SubmergingRecipe(input, fluids, time, output);
+                float successProbability = buffer.readFloat();
+                return new SubmergingRecipe(input, inputCount, fluids, time, output, successProbability);
             }
 
             @Override
             public void encode(@NotNull RegistryFriendlyByteBuf buffer, SubmergingRecipe value) {
-                Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, value.item);
+                Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, value.input);
+                buffer.writeVarInt(value.inputCount);
                 FLUID_STREAM_CODEC.encode(buffer, value.fluids);
                 buffer.writeVarInt(value.time);
                 ItemStack.STREAM_CODEC.encode(buffer, value.output);
+                buffer.writeFloat(value.successProbability);
             }
         };
 

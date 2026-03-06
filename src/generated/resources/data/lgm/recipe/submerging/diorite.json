@@ -1,8 +1,9 @@
 {
   "type": "lgm:submerging",
   "input": {
-    "item": "minecraft:stone"
+    "tag": "minecraft:stone_crafting_materials"
   },
+  "input_count": 14,
   "result": {
     "count": 1,
     "id": "minecraft:diorite"

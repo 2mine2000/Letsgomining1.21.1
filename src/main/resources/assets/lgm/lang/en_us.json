@@ -9,5 +9,7 @@
   "itemGroup.lgm.lgm": "Let's go mining",
   "recipe.lgm.submerging": "Submerging",
   "recipe.lgm.submerging.no_time": "Instant",
-  "recipe.lgm.submerging.seconds": "%ss"
+  "recipe.lgm.submerging.seconds": "%ss",
+  "recipe.lgm.submerging.probability": "%s%%",
+  "recipe.lgm.submerging.display": "%s  %s"
 }

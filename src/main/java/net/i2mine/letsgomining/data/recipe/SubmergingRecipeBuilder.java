@@ -24,19 +24,30 @@ public class SubmergingRecipeBuilder implements RecipeBuilder {
     private final ItemStack result;
     private final Ingredient input;
     private HolderSet<Fluid> fluids = HolderSet.empty();
+    private int inputCount = 1;
     private int time = 20;
+    private float successProbability = 1f;
 
-    public SubmergingRecipeBuilder(ItemLike result, Ingredient input) {
-        this.result = new ItemStack(result);
+    public SubmergingRecipeBuilder(ItemStack result, Ingredient input) {
+        this.result = result;
         this.input = input;
     }
 
-    public static SubmergingRecipeBuilder submerging(ItemLike input, ItemLike result) {
-        return new SubmergingRecipeBuilder(result, Ingredient.of(input));
+    public static SubmergingRecipeBuilder submerging(Ingredient input, ItemLike result) {
+        return submerging(input, result, 1);
     }
 
-    public static SubmergingRecipeBuilder submerging(TagKey<Item> input, ItemLike result) {
-        return new SubmergingRecipeBuilder(result, Ingredient.of(input));
+    public static SubmergingRecipeBuilder submerging(Ingredient input, ItemLike result, int count) {
+        return new SubmergingRecipeBuilder(new ItemStack(result, count), input);
+    }
+
+    public static SubmergingRecipeBuilder submerging(Ingredient input, ItemStack result) {
+        return new SubmergingRecipeBuilder(result, input);
+    }
+
+    public SubmergingRecipeBuilder inputCount(int count) {
+        this.inputCount = count;
+        return this;
     }
 
     public SubmergingRecipeBuilder time(int time) {
@@ -66,6 +77,11 @@ public class SubmergingRecipeBuilder implements RecipeBuilder {
         return this;
     }
 
+    public SubmergingRecipeBuilder successProbability(float proba) {
+        this.successProbability = proba;
+        return this;
+    }
+
     @Override
     public @NotNull RecipeBuilder unlockedBy(@NotNull String name, @NotNull Criterion<?> criterion) {
         return this;
@@ -83,6 +99,6 @@ public class SubmergingRecipeBuilder implements RecipeBuilder {
 
     @Override
     public void save(RecipeOutput recipeOutput, @NotNull ResourceLocation id) {
-        recipeOutput.accept(id, new SubmergingRecipe(this.input, this.fluids, this.time, this.result), null);
+        recipeOutput.accept(id, new SubmergingRecipe(this.input, this.inputCount, this.fluids, this.time, this.result, this.successProbability), null);
     }
 }
