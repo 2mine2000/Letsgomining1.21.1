@@ -1,15 +1,14 @@
 package net.i2mine.letsgomining;
 
 import com.mojang.logging.LogUtils;
-import net.i2mine.letsgomining.world.item.crafting.RecipesLGM;
 import net.i2mine.letsgomining.world.item.CreativeModeTabsLGM;
 import net.i2mine.letsgomining.world.item.ItemsLGM;
+import net.i2mine.letsgomining.world.item.crafting.RecipesLGM;
 import net.i2mine.letsgomining.world.level.block.BlocksLGM;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;

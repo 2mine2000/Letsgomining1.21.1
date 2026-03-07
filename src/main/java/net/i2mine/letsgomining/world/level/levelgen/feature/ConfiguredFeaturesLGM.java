@@ -8,8 +8,6 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
-import java.util.*;
-
 public class ConfiguredFeaturesLGM {
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {

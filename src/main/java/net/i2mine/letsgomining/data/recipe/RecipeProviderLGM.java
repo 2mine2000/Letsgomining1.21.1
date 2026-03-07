@@ -7,7 +7,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -32,29 +31,62 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
                 "example_recipe");
     }
 
+    private void smelting(Map<RecipeBuilder, String> recipes, String path) {
+
+    }
+
+    private void blasting(Map<RecipeBuilder, String> recipes, String path) {
+
+    }
+
     private void submerging(Map<RecipeBuilder, String> recipes, String path) {
-        put(recipes, path, submerging(Ingredient.of(ItemsLGM.RAW_EXAMPLITE), ItemsLGM.EXAMPLITE_CRYSTAL, 4)
-                .inputCount(3)
-                .fluid(FluidTags.WATER)
-                .time(200)
-                .successProbability(0.5f));
-
-        put(recipes, path, submerging(Ingredient.of(ItemTags.STONE_CRAFTING_MATERIALS), Items.DIORITE)
-                .inputCount(14));
-
-        put(recipes, path, submerging(Ingredient.of(Items.DIORITE), Items.GRANITE)
-                .fluid(FluidTags.WATER)
-                .time(12000));
-
-        put(recipes, path, submerging(Ingredient.of(Items.ANCIENT_DEBRIS), Items.NETHERITE_SCRAP)
+        put(recipes, path, submerging(Ingredient.of(ItemsLGM.EMBERIUM_INGOT_COLD), ItemsLGM.EMBERIUM_INGOT)
                 .fluid(FluidTags.LAVA)
-                .noTime());
+                .time(300),
+                "emberium_ingot_from_cold");
+
+        put(recipes, path, submerging(Ingredient.of(ItemsLGM.EMBERIUM_INGOT), ItemsLGM.EMBERIUM_INGOT_HOT)
+                .fluid(FluidTags.LAVA)
+                .time(300));
+
+        put(recipes, path, submerging(Ingredient.of(ItemsLGM.EMBERIUM_INGOT_HOT), ItemsLGM.EMBERIUM_INGOT)
+                .fluid(FluidTags.WATER)
+                .time(240),
+                "emberium_ingot_from_hot");
+
+        put(recipes, path, submerging(Ingredient.of(ItemsLGM.EMBERIUM_INGOT), ItemsLGM.EMBERIUM_INGOT_COLD)
+                .fluid(FluidTags.WATER)
+                .time(240));
+
+        put(recipes, path, submerging(Ingredient.of(ItemsLGM.RAW_EMBERIUM_COLD), ItemsLGM.RAW_EMBERIUM)
+                        .fluid(FluidTags.LAVA)
+                        .time(300)
+                        .successProbability(0.67f),
+                "raw_emberium_from_cold");
+
+        put(recipes, path, submerging(Ingredient.of(ItemsLGM.RAW_EMBERIUM), ItemsLGM.RAW_EMBERIUM_HOT)
+                .fluid(FluidTags.LAVA)
+                .time(300)
+                .successProbability(0.56f));
+
+        put(recipes, path, submerging(Ingredient.of(ItemsLGM.RAW_EMBERIUM_HOT), ItemsLGM.RAW_EMBERIUM)
+                        .fluid(FluidTags.WATER)
+                        .time(240)
+                        .successProbability(0.78f),
+                "raw_emberium_from_hot");
+
+        put(recipes, path, submerging(Ingredient.of(ItemsLGM.RAW_EMBERIUM), ItemsLGM.RAW_EMBERIUM_COLD)
+                .fluid(FluidTags.WATER)
+                .time(240)
+                .successProbability(0.89f));
     }
 
     @Override
     protected void buildRecipes(@NotNull RecipeOutput recipeOutput) {
         Map<RecipeBuilder, String> recipes = new HashMap<>();
         this.crafting(recipes, "crafting");
+        this.smelting(recipes, "smelting");
+        this.blasting(recipes, "blasting");
         this.submerging(recipes, "submerging");
         for (RecipeBuilder builder : recipes.keySet()) {
             String id = recipes.get(builder);

@@ -5,7 +5,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 
 public class ItemTagsLGM {
     public static TagKey<Item> EXAMPLITE_ORES = bind("examplite_ores");
@@ -13,7 +12,9 @@ public class ItemTagsLGM {
     public static class C {
         public static TagKey<Item> ORES_EXAMPLITE = bind("ores/examplite");
         public static TagKey<Item> RAW_MATERIALS_EXAMPLITE = bind("raw_materials/examplite");
+        public static TagKey<Item> RAW_MATERIALS_EMBERIUM = bind("raw_materials/emberium");
         public static TagKey<Item> GEMS_EXAMPLITE = bind("gems/examplite");
+        public static TagKey<Item> INGOTS_EMBERIUM = bind("ingots/emberium");
 
         //Binding
         private static TagKey<Item> bind(String path) {

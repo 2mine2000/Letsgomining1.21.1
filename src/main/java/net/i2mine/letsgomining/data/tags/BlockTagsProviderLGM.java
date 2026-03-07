@@ -15,7 +15,6 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class BlockTagsProviderLGM extends BlockTagsProvider {

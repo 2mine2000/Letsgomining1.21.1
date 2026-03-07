@@ -49,8 +49,15 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         tag.add(ItemsLGM.RAW_EXAMPLITE);
     }
 
+    private void rawMaterialsEmberium(Tag<Item> tag) {
+        tag.add(ItemsLGM.RAW_EMBERIUM);
+        tag.add(ItemsLGM.RAW_EMBERIUM_COLD);
+        tag.add(ItemsLGM.RAW_EMBERIUM_HOT);
+    }
+
     private void rawMaterials(Tag<Item> tag) {
         tag.addTag(ItemTagsLGM.C.RAW_MATERIALS_EXAMPLITE);
+        tag.addTag(ItemTagsLGM.C.RAW_MATERIALS_EMBERIUM);
     }
 
     //RESOURCE MATERIALS
@@ -60,6 +67,16 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
 
     private void gems(Tag<Item> tag) {
         tag.addTag(ItemTagsLGM.C.GEMS_EXAMPLITE);
+    }
+
+    private void ingotsEmberium(Tag<Item> tag) {
+        tag.add(ItemsLGM.EMBERIUM_INGOT);
+        tag.add(ItemsLGM.EMBERIUM_INGOT_COLD);
+        tag.add(ItemsLGM.EMBERIUM_INGOT_HOT);
+    }
+
+    private void ingots(Tag<Item> tag) {
+        tag.addTag(ItemTagsLGM.C.INGOTS_EMBERIUM);
     }
 
     @Override
@@ -73,10 +90,13 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         this.putTag(Tags.Items.ORE_RATES_SINGULAR, this::oreRateSingular);
         //Raw Materials
         this.putTag(ItemTagsLGM.C.RAW_MATERIALS_EXAMPLITE, this::rawMaterialsExamplite);
+        this.putTag(ItemTagsLGM.C.RAW_MATERIALS_EMBERIUM, this::rawMaterialsEmberium);
         this.putTag(Tags.Items.RAW_MATERIALS, this::rawMaterials);
         //Resource Materials
         this.putTag(ItemTagsLGM.C.GEMS_EXAMPLITE, this::gemsExamplite);
         this.putTag(Tags.Items.GEMS, this::gems);
+        this.putTag(ItemTagsLGM.C.INGOTS_EMBERIUM, this::ingotsEmberium);
+        this.putTag(Tags.Items.INGOTS, this::ingots);
 
     }
 
