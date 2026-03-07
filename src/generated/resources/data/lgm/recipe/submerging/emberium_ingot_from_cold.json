@@ -1,0 +1,12 @@
+{
+  "type": "lgm:submerging",
+  "fluid": "#minecraft:lava",
+  "input": {
+    "item": "lgm:emberium_ingot_cold"
+  },
+  "result": {
+    "count": 1,
+    "id": "lgm:emberium_ingot"
+  },
+  "time": 300
+}

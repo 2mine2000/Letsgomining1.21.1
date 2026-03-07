@@ -1,0 +1,13 @@
+{
+  "type": "lgm:submerging",
+  "fluid": "#minecraft:water",
+  "input": {
+    "item": "lgm:raw_emberium"
+  },
+  "result": {
+    "count": 1,
+    "id": "lgm:raw_emberium_cold"
+  },
+  "success_probability": 0.89,
+  "time": 240
+}

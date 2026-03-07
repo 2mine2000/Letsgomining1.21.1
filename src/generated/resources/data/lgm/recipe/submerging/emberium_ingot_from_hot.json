@@ -1,0 +1,12 @@
+{
+  "type": "lgm:submerging",
+  "fluid": "#minecraft:water",
+  "input": {
+    "item": "lgm:emberium_ingot_hot"
+  },
+  "result": {
+    "count": 1,
+    "id": "lgm:emberium_ingot"
+  },
+  "time": 240
+}
