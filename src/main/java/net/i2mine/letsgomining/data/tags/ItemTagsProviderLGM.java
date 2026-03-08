@@ -28,43 +28,39 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         tag.add(ItemsLGM.DEEPSLATE_EXAMPLITE_ORE);
     }
 
+    private void emberiumOres(Tag<Item> tag) {
+        tag.add(ItemsLGM.EMBERIUM_ORE);
+        tag.add(ItemsLGM.DEEPSLATE_EMBERIUM_ORE);
+    }
+
+    //ORE TAGS
     private void oresInGroundStone(Tag<Item> tag) {
         tag.add(ItemsLGM.EXAMPLITE_ORE);
+        tag.add(ItemsLGM.EMBERIUM_ORE);
     }
 
     private void oresInGroundDeepslate(Tag<Item> tag) {
         tag.add(ItemsLGM.DEEPSLATE_EXAMPLITE_ORE);
+        tag.add(ItemsLGM.DEEPSLATE_EMBERIUM_ORE);
     }
 
     private void ores(Tag<Item> tag) {
         tag.addTag(ItemTagsLGM.EXAMPLITE_ORES);
+        tag.addTag(ItemTagsLGM.EMBERIUM_ORES);
     }
 
     private void oreRateSingular(Tag<Item> tag) {
         tag.addTag(ItemTagsLGM.EXAMPLITE_ORES);
+        tag.addTag(ItemTagsLGM.EMBERIUM_ORES);
     }
 
     //RAW MATERIALS
-    private void rawMaterialsExamplite(Tag<Item> tag) {
-        tag.add(ItemsLGM.RAW_EXAMPLITE);
-    }
-
-    private void rawMaterialsEmberium(Tag<Item> tag) {
-        tag.add(ItemsLGM.RAW_EMBERIUM);
-        tag.add(ItemsLGM.RAW_EMBERIUM_COLD);
-        tag.add(ItemsLGM.RAW_EMBERIUM_HOT);
-    }
-
     private void rawMaterials(Tag<Item> tag) {
         tag.addTag(ItemTagsLGM.C.RAW_MATERIALS_EXAMPLITE);
         tag.addTag(ItemTagsLGM.C.RAW_MATERIALS_EMBERIUM);
     }
 
     //RESOURCE MATERIALS
-    private void gemsExamplite(Tag<Item> tag) {
-        tag.add(ItemsLGM.EXAMPLITE_CRYSTAL);
-    }
-
     private void gems(Tag<Item> tag) {
         tag.addTag(ItemTagsLGM.C.GEMS_EXAMPLITE);
     }
@@ -84,16 +80,19 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         //Ores
         this.putTag(ItemTagsLGM.EXAMPLITE_ORES, this::exampliteOres);
         this.putTag(ItemTagsLGM.C.ORES_EXAMPLITE, ItemTagsLGM.EXAMPLITE_ORES);
+        this.putTag(ItemTagsLGM.EMBERIUM_ORES, this::emberiumOres);
+        this.putTag(ItemTagsLGM.C.ORES_EMBERIUM, ItemTagsLGM.EMBERIUM_ORES);
+        //Ore Tags
         this.putTag(Tags.Items.ORES_IN_GROUND_STONE, this::oresInGroundStone);
         this.putTag(Tags.Items.ORES_IN_GROUND_DEEPSLATE, this::oresInGroundDeepslate);
         this.putTag(Tags.Items.ORES, this::ores);
         this.putTag(Tags.Items.ORE_RATES_SINGULAR, this::oreRateSingular);
         //Raw Materials
-        this.putTag(ItemTagsLGM.C.RAW_MATERIALS_EXAMPLITE, this::rawMaterialsExamplite);
-        this.putTag(ItemTagsLGM.C.RAW_MATERIALS_EMBERIUM, this::rawMaterialsEmberium);
+        this.putTag(ItemTagsLGM.C.RAW_MATERIALS_EXAMPLITE, ItemsLGM.RAW_EXAMPLITE);
+        this.putTag(ItemTagsLGM.C.RAW_MATERIALS_EMBERIUM, ItemsLGM.RAW_EMBERIUM);
         this.putTag(Tags.Items.RAW_MATERIALS, this::rawMaterials);
         //Resource Materials
-        this.putTag(ItemTagsLGM.C.GEMS_EXAMPLITE, this::gemsExamplite);
+        this.putTag(ItemTagsLGM.C.GEMS_EXAMPLITE, ItemsLGM.EXAMPLITE_CRYSTAL);
         this.putTag(Tags.Items.GEMS, this::gems);
         this.putTag(ItemTagsLGM.C.INGOTS_EMBERIUM, this::ingotsEmberium);
         this.putTag(Tags.Items.INGOTS, this::ingots);

@@ -22,6 +22,7 @@ import java.util.Set;
 
 public class OreConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> EXAMPLITE_ORE_KEY = ConfiguredFeaturesLGM.registerKey("examplite_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> EMBERIUM_ORE_KEY = ConfiguredFeaturesLGM.registerKey("emberium_ore");
 
 
     protected static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -31,6 +32,10 @@ public class OreConfiguredFeatures {
         register(context, EXAMPLITE_ORE_KEY, targetDefaultDB(Map.of(
                 stoneReplaceables, BlocksLGM.EXAMPLITE_ORE,
                 deepslateReplaceables, BlocksLGM.DEEPSLATE_EXAMPLITE_ORE)), 5);
+
+        register(context, EMBERIUM_ORE_KEY, targetDefaultDB(Map.of(
+                stoneReplaceables, BlocksLGM.EMBERIUM_ORE,
+                deepslateReplaceables, BlocksLGM.DEEPSLATE_EMBERIUM_ORE)), 4);
     }
 
 

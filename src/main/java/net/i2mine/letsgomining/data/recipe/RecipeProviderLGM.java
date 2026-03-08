@@ -32,11 +32,33 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
     }
 
     private void smelting(Map<RecipeBuilder, String> recipes, String path) {
-
+        put(recipes, path, smelting(Ingredient.of(ItemsLGM.RAW_EMBERIUM), RecipeCategory.MISC, ItemsLGM.EMBERIUM_INGOT, 200, 1.0f)
+                .group("emberium_ingot")
+                .unlockedBy("has_raw_emberium", has(ItemsLGM.RAW_EMBERIUM)),
+                "emberium_ingot_from_raw_emberium");
+        put(recipes, path, smelting(Ingredient.of(ItemsLGM.EMBERIUM_ORE), RecipeCategory.MISC, ItemsLGM.EMBERIUM_INGOT, 200, 1.0f)
+                .group("emberium_ingot")
+                .unlockedBy("has_emberium_ore", has(ItemsLGM.EMBERIUM_ORE)),
+                "emberium_ingot_from_emberium_ore");
+        put(recipes, path, smelting(Ingredient.of(ItemsLGM.DEEPSLATE_EMBERIUM_ORE), RecipeCategory.MISC, ItemsLGM.EMBERIUM_INGOT, 200, 1.0f)
+                .group("emberium_ingot")
+                .unlockedBy("has_deepslate_emberium_ore", has(ItemsLGM.DEEPSLATE_EMBERIUM_ORE)),
+                "emberium_ingot_from_deepslate_emberium_ore");
     }
 
     private void blasting(Map<RecipeBuilder, String> recipes, String path) {
-
+        put(recipes, path, blasting(Ingredient.of(ItemsLGM.RAW_EMBERIUM), RecipeCategory.MISC, ItemsLGM.EMBERIUM_INGOT, 100, 1.0f)
+                .group("emberium_ingot")
+                .unlockedBy("has_raw_emberium", has(ItemsLGM.RAW_EMBERIUM)),
+                "emberium_ingot_from_raw_emberium");
+        put(recipes, path, blasting(Ingredient.of(ItemsLGM.EMBERIUM_ORE), RecipeCategory.MISC, ItemsLGM.EMBERIUM_INGOT, 100, 1.0f)
+                .group("emberium_ingot")
+                .unlockedBy("has_emberium_ore", has(ItemsLGM.EMBERIUM_ORE)),
+                "emberium_ingot_from_emberium_ore");
+        put(recipes, path, blasting(Ingredient.of(ItemsLGM.DEEPSLATE_EMBERIUM_ORE), RecipeCategory.MISC, ItemsLGM.EMBERIUM_INGOT, 100, 1.0f)
+                .group("emberium_ingot")
+                .unlockedBy("has_deepslate_emberium_ore", has(ItemsLGM.DEEPSLATE_EMBERIUM_ORE)),
+                "emberium_ingot_from_deepslate_emberium_ore");
     }
 
     private void submerging(Map<RecipeBuilder, String> recipes, String path) {
@@ -44,41 +66,16 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
                 .fluid(FluidTags.LAVA)
                 .time(300),
                 "emberium_ingot_from_cold");
-
         put(recipes, path, submerging(Ingredient.of(ItemsLGM.EMBERIUM_INGOT), ItemsLGM.EMBERIUM_INGOT_HOT)
                 .fluid(FluidTags.LAVA)
                 .time(300));
-
         put(recipes, path, submerging(Ingredient.of(ItemsLGM.EMBERIUM_INGOT_HOT), ItemsLGM.EMBERIUM_INGOT)
                 .fluid(FluidTags.WATER)
                 .time(240),
                 "emberium_ingot_from_hot");
-
         put(recipes, path, submerging(Ingredient.of(ItemsLGM.EMBERIUM_INGOT), ItemsLGM.EMBERIUM_INGOT_COLD)
                 .fluid(FluidTags.WATER)
                 .time(240));
-
-        put(recipes, path, submerging(Ingredient.of(ItemsLGM.RAW_EMBERIUM_COLD), ItemsLGM.RAW_EMBERIUM)
-                        .fluid(FluidTags.LAVA)
-                        .time(300)
-                        .successProbability(0.67f),
-                "raw_emberium_from_cold");
-
-        put(recipes, path, submerging(Ingredient.of(ItemsLGM.RAW_EMBERIUM), ItemsLGM.RAW_EMBERIUM_HOT)
-                .fluid(FluidTags.LAVA)
-                .time(300)
-                .successProbability(0.56f));
-
-        put(recipes, path, submerging(Ingredient.of(ItemsLGM.RAW_EMBERIUM_HOT), ItemsLGM.RAW_EMBERIUM)
-                        .fluid(FluidTags.WATER)
-                        .time(240)
-                        .successProbability(0.78f),
-                "raw_emberium_from_hot");
-
-        put(recipes, path, submerging(Ingredient.of(ItemsLGM.RAW_EMBERIUM), ItemsLGM.RAW_EMBERIUM_COLD)
-                .fluid(FluidTags.WATER)
-                .time(240)
-                .successProbability(0.89f));
     }
 
     @Override
@@ -94,6 +91,7 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
             else builder.save(recipeOutput, LGM.resourceLocation(id));
         }
     }
+
 
     private static void put(Map<RecipeBuilder, String> recipes, RecipeBuilder builder, String id) {
         recipes.put(builder, id);
@@ -133,6 +131,14 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
 
     private static ShapelessRecipeBuilder shapeless(RecipeCategory category, ItemStack result) {
         return ShapelessRecipeBuilder.shapeless(category, result);
+    }
+
+    private static SimpleCookingRecipeBuilder smelting(Ingredient input, RecipeCategory category, ItemLike result, int time, float xp) {
+        return SimpleCookingRecipeBuilder.smelting(input, category, result, xp, time);
+    }
+
+    private static SimpleCookingRecipeBuilder blasting(Ingredient input, RecipeCategory category, ItemLike result, int time, float xp) {
+        return SimpleCookingRecipeBuilder.blasting(input, category, result, xp, time);
     }
 
     private static SubmergingRecipeBuilder submerging(Ingredient input, ItemLike result) {

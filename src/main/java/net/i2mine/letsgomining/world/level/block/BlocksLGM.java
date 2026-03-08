@@ -4,11 +4,14 @@ import net.i2mine.letsgomining.LGM;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.ToIntFunction;
 
 public class BlocksLGM {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(LGM.MODID);
@@ -19,10 +22,13 @@ public class BlocksLGM {
 
     public static final DeferredBlock<Block> EMBERIUM_ORE = registerCopy("emberium_ore", Blocks.GOLD_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_EMBERIUM_ORE = registerCopy("deepslate_emberium_ore", Blocks.DEEPSLATE_GOLD_ORE);
-    public static final DeferredBlock<Block> EMBERIUM_ORE_COLD = registerCopy("emberium_ore_cold", Blocks.GOLD_ORE);
-    public static final DeferredBlock<Block> DEEPSLATE_EMBERIUM_ORE_COLD = registerCopy("deepslate_emberium_ore_cold", Blocks.DEEPSLATE_GOLD_ORE);
-    public static final DeferredBlock<Block> EMBERIUM_ORE_HOT = registerCopy("emberium_ore_hot", Blocks.GOLD_ORE);
-    public static final DeferredBlock<Block> DEEPSLATE_EMBERIUM_ORE_HOT = registerCopy("deepslate_emberium_ore_hot", Blocks.DEEPSLATE_GOLD_ORE);
+
+
+    //CLEANER PROPERTIES
+
+    private static ToIntFunction<BlockState> light(int level) {
+        return (state)->level;
+    }
 
 
     //REGISTRATION FUNCTIONS

@@ -8,9 +8,11 @@ import net.minecraft.world.level.block.Block;
 
 public class BlockTagsLGM {
     public static TagKey<Block> EXAMPLITE_ORES = bind("examplite_ores");
+    public static TagKey<Block> EMBERIUM_ORES = bind("emberium_ores");
 
     public static class C {
         public static TagKey<Block> ORES_EXAMPLITE = bind("ores/examplite");
+        public static TagKey<Block> ORES_EMBERIUM = bind("ores/emberium");
 
         //Binding
         private static TagKey<Block> bind(String path) {

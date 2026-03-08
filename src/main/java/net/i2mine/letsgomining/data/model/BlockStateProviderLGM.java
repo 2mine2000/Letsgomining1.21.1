@@ -20,10 +20,6 @@ public class BlockStateProviderLGM extends BlockStateProvider {
 
         this.blockWithItem(BlocksLGM.EMBERIUM_ORE);
         this.blockWithItem(BlocksLGM.DEEPSLATE_EMBERIUM_ORE);
-        this.blockWithItem(BlocksLGM.EMBERIUM_ORE_COLD);
-        this.blockWithItem(BlocksLGM.DEEPSLATE_EMBERIUM_ORE_COLD);
-        this.blockWithItem(BlocksLGM.EMBERIUM_ORE_HOT);
-        this.blockWithItem(BlocksLGM.DEEPSLATE_EMBERIUM_ORE_HOT);
     }
 
     private void blockWithItem(DeferredBlock<?> block) {

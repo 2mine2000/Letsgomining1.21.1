@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "emberium_ingot",
+  "ingredient": {
+    "item": "lgm:deepslate_emberium_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "lgm:emberium_ingot"
+  }
+}

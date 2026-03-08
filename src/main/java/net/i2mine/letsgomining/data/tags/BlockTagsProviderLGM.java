@@ -26,14 +26,19 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
     private void mineableWithPickaxe(Tag<Block> tag) {
         tag.add(BlocksLGM.EXAMPLE_BLOCK);
         this.exampliteOres(tag);
+        this.emberiumOres(tag);
     }
 
-    private void needsStoneTools(Tag<Block> tag) {
+    private void needsStoneTool(Tag<Block> tag) {
         tag.add(BlocksLGM.EXAMPLE_BLOCK);
     }
 
-    private void needsIronTools(Tag<Block> tag) {
+    private void needsIronTool(Tag<Block> tag) {
         this.exampliteOres(tag);
+    }
+
+    private void needsDiamondTool(Tag<Block> tag) {
+        this.emberiumOres(tag);
     }
 
     //ORES
@@ -42,40 +47,56 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
         tag.add(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE);
     }
 
+    private void emberiumOres(Tag<Block> tag) {
+        tag.add(BlocksLGM.EMBERIUM_ORE);
+        tag.add(BlocksLGM.DEEPSLATE_EMBERIUM_ORE);
+    }
+
+    //ORE TAGS
     private void oresInGroundStone(Tag<Block> tag) {
         tag.add(BlocksLGM.EXAMPLITE_ORE);
+        tag.add(BlocksLGM.EMBERIUM_ORE);
     }
 
     private void oresInGroundDeepslate(Tag<Block> tag) {
         tag.add(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE);
+        tag.add(BlocksLGM.DEEPSLATE_EMBERIUM_ORE);
     }
 
     private void ores(Tag<Block> tag) {
         tag.addTag(BlockTagsLGM.EXAMPLITE_ORES);
+        tag.addTag(BlockTagsLGM.EMBERIUM_ORES);
     }
 
     private void oreRatesSingular(Tag<Block> tag) {
         tag.addTag(BlockTagsLGM.EXAMPLITE_ORES);
+        tag.addTag(BlockTagsLGM.EMBERIUM_ORES);
     }
 
     private void overworldCarverReplaceables(Tag<Block> tag) {
         tag.addTag(BlockTagsLGM.EXAMPLITE_ORES);
+        tag.addTag(BlockTagsLGM.EMBERIUM_ORES);
     }
 
     //Entities
     private void snapsGoatHorn(Tag<Block> tag) {
         tag.addTag(BlockTagsLGM.EXAMPLITE_ORES);
+        tag.addTag(BlockTagsLGM.EMBERIUM_ORES);
     }
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         //Breaking
         this.putTag(BlockTags.MINEABLE_WITH_PICKAXE, this::mineableWithPickaxe);
-        this.putTag(BlockTags.NEEDS_STONE_TOOL, this::needsStoneTools);
-        this.putTag(BlockTags.NEEDS_IRON_TOOL, this::needsIronTools);
+        this.putTag(BlockTags.NEEDS_STONE_TOOL, this::needsStoneTool);
+        this.putTag(BlockTags.NEEDS_IRON_TOOL, this::needsIronTool);
+        this.putTag(BlockTags.NEEDS_DIAMOND_TOOL, this::needsDiamondTool);
         //Ores
         this.putTag(BlockTagsLGM.EXAMPLITE_ORES, this::exampliteOres);
         this.putTag(BlockTagsLGM.C.ORES_EXAMPLITE, BlockTagsLGM.EXAMPLITE_ORES);
+        this.putTag(BlockTagsLGM.EMBERIUM_ORES, this::emberiumOres);
+        this.putTag(BlockTagsLGM.C.ORES_EMBERIUM, BlockTagsLGM.EMBERIUM_ORES);
+        //Ore Tags
         this.putTag(Tags.Blocks.ORES_IN_GROUND_STONE, this::oresInGroundStone);
         this.putTag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, this::oresInGroundDeepslate);
         this.putTag(Tags.Blocks.ORES, this::ores);

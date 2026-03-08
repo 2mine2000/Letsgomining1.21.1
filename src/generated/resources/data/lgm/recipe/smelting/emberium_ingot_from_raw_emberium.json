@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "emberium_ingot",
+  "ingredient": {
+    "item": "lgm:raw_emberium"
+  },
+  "result": {
+    "count": 1,
+    "id": "lgm:emberium_ingot"
+  }
+}
