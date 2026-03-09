@@ -21,9 +21,15 @@ public class ItemModelProviderLGM extends ItemModelProvider {
         this.basicItem(ItemsLGM.EMBERIUM_INGOT_COLD);
         this.basicItem(ItemsLGM.EMBERIUM_INGOT_HOT);
         this.basicItem(ItemsLGM.RAW_EMBERIUM);
+        this.handheldItem(ItemsLGM.WOODEN_PESTLE);
+
     }
 
     public void basicItem(DeferredItem<?> item) {
         this.basicItem(item.get());
+    }
+
+    public void handheldItem(DeferredItem<?> item) {
+        this.handheldItem(item.get());
     }
 }

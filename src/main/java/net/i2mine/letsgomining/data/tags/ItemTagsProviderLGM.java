@@ -6,6 +6,7 @@ import net.i2mine.letsgomining.world.item.ItemsLGM;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
@@ -75,6 +76,42 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         tag.addTag(ItemTagsLGM.C.INGOTS_EMBERIUM);
     }
 
+    //TOOLS
+    private void enchantableVanishing(Tag<Item> tag) {
+        tag.add(ItemsLGM.WOODEN_PESTLE);
+    }
+
+    private void enchantableDurability(Tag<Item> tag) {
+        tag.add(ItemsLGM.WOODEN_PESTLE);
+    }
+
+    private void enchantables(Tag<Item> tag) {
+        tag.add(ItemsLGM.WOODEN_PESTLE);
+    }
+
+    private void pestle(Tag<Item> tag) {
+        tag.add(ItemsLGM.WOODEN_PESTLE);
+    }
+
+    private void tools(Tag<Item> tag) {
+        tag.addTag(ItemTagsLGM.PESTLE);
+    }
+
+    //CUSTOM
+    private void mortar(Tag<Item> tag) {
+        tag.add(ItemsLGM.OAK_MORTAR);
+        tag.add(ItemsLGM.SPRUCE_MORTAR);
+        tag.add(ItemsLGM.BIRCH_MORTAR);
+        tag.add(ItemsLGM.JUNGLE_MORTAR);
+        tag.add(ItemsLGM.ACACIA_MORTAR);
+        tag.add(ItemsLGM.DARK_OAK_MORTAR);
+        tag.add(ItemsLGM.MANGROVE_MORTAR);
+        tag.add(ItemsLGM.CHERRY_MORTAR);
+        tag.add(ItemsLGM.BAMBOO_MORTAR);
+        tag.add(ItemsLGM.CRIMSON_MORTAR);
+        tag.add(ItemsLGM.WARPED_MORTAR);
+    }
+
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         //Ores
@@ -96,7 +133,15 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         this.putTag(Tags.Items.GEMS, this::gems);
         this.putTag(ItemTagsLGM.C.INGOTS_EMBERIUM, this::ingotsEmberium);
         this.putTag(Tags.Items.INGOTS, this::ingots);
-
+        //Tools
+        this.putTag(ItemTags.VANISHING_ENCHANTABLE, this::enchantableVanishing);
+        this.putTag(ItemTags.DURABILITY_ENCHANTABLE, this::enchantableDurability);
+        this.putTag(Tags.Items.ENCHANTABLES, this::enchantables);
+        this.putTag(ItemTagsLGM.PESTLE, this::pestle);
+        this.putTag(ItemTagsLGM.C.TOOLS_PESTLE, ItemTagsLGM.PESTLE);
+        this.putTag(Tags.Items.TOOLS, this::tools);
+        //Custom
+        this.putTag(ItemTagsLGM.MORTAR, this::mortar);
     }
 
     private void putTag(TagKey<Item> key, ItemLike item) {

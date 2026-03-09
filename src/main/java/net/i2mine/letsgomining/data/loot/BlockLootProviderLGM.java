@@ -22,11 +22,22 @@ public class BlockLootProviderLGM extends BlockLootSubProvider {
         super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
     }
 
-    private void selfDropping(Set<DeferredBlock<Block>> blocks) {
+    private void selfDropping(Set<DeferredBlock<?>> blocks) {
         blocks.add(BlocksLGM.EXAMPLE_BLOCK);
+        blocks.add(BlocksLGM.OAK_MORTAR);
+        blocks.add(BlocksLGM.SPRUCE_MORTAR);
+        blocks.add(BlocksLGM.BIRCH_MORTAR);
+        blocks.add(BlocksLGM.JUNGLE_MORTAR);
+        blocks.add(BlocksLGM.ACACIA_MORTAR);
+        blocks.add(BlocksLGM.DARK_OAK_MORTAR);
+        blocks.add(BlocksLGM.MANGROVE_MORTAR);
+        blocks.add(BlocksLGM.CHERRY_MORTAR);
+        blocks.add(BlocksLGM.BAMBOO_MORTAR);
+        blocks.add(BlocksLGM.CRIMSON_MORTAR);
+        blocks.add(BlocksLGM.WARPED_MORTAR);
     }
 
-    private void advancedDrops(Map<DeferredBlock<Block>, Function<Block, LootTable.Builder>> tables) {
+    private void advancedDrops(Map<DeferredBlock<?>, Function<Block, LootTable.Builder>> tables) {
         tables.put(BlocksLGM.EXAMPLITE_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EXAMPLITE.get()));
         tables.put(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EXAMPLITE.get()));
 
@@ -36,14 +47,14 @@ public class BlockLootProviderLGM extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        Set<DeferredBlock<Block>> selfDropping = new HashSet<>();
+        Set<DeferredBlock<?>> selfDropping = new HashSet<>();
         this.selfDropping(selfDropping);
-        for (DeferredBlock<Block> block : selfDropping)
+        for (DeferredBlock<?> block : selfDropping)
             this.dropSelf(block.get());
 
-        Map<DeferredBlock<Block>, Function<Block, LootTable.Builder>> advancedDrops = new HashMap<>();
+        Map<DeferredBlock<?>, Function<Block, LootTable.Builder>> advancedDrops = new HashMap<>();
         this.advancedDrops(advancedDrops);
-        for (DeferredBlock<Block> block : advancedDrops.keySet())
+        for (DeferredBlock<?> block : advancedDrops.keySet())
             this.add(block.get(), advancedDrops.get(block).apply(block.get()));
     }
 

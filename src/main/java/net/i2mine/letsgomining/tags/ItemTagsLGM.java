@@ -9,6 +9,8 @@ import net.minecraft.world.item.Item;
 public class ItemTagsLGM {
     public static TagKey<Item> EXAMPLITE_ORES = bind("examplite_ores");
     public static TagKey<Item> EMBERIUM_ORES = bind("emberium_ores");
+    public static TagKey<Item> MORTAR = bind("mortar");
+    public static TagKey<Item> PESTLE = bind("pestle");
 
     public static class C {
         public static TagKey<Item> ORES_EXAMPLITE = bind("ores/examplite");
@@ -17,6 +19,7 @@ public class ItemTagsLGM {
         public static TagKey<Item> RAW_MATERIALS_EMBERIUM = bind("raw_materials/emberium");
         public static TagKey<Item> GEMS_EXAMPLITE = bind("gems/examplite");
         public static TagKey<Item> INGOTS_EMBERIUM = bind("ingots/emberium");
+        public static TagKey<Item> TOOLS_PESTLE = bind("tools/pestle");
 
         //Binding
         private static TagKey<Item> bind(String path) {

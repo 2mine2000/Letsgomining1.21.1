@@ -7,10 +7,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import org.jetbrains.annotations.NotNull;
 
@@ -24,11 +26,18 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
     }
 
     private void crafting(Map<RecipeBuilder, String> recipes, String path) {
-        put(recipes, path, shaped(RecipeCategory.MISC, ItemsLGM.EXAMPLE_ITEM)
-                .pattern(" # ").pattern("# #").pattern(" # ")
-                .define('#', Items.STICK)
-                .unlockedBy("has_stick", has(Items.STICK)),
-                "example_recipe");
+        mortar(recipes, path, Items.OAK_PLANKS, Items.OAK_SLAB, ItemsLGM.OAK_MORTAR);
+        mortar(recipes, path, Items.SPRUCE_PLANKS, Items.SPRUCE_SLAB, ItemsLGM.SPRUCE_MORTAR);
+        mortar(recipes, path, Items.BIRCH_PLANKS, Items.BIRCH_SLAB, ItemsLGM.BIRCH_MORTAR);
+        mortar(recipes, path, Items.JUNGLE_PLANKS, Items.JUNGLE_SLAB, ItemsLGM.JUNGLE_MORTAR);
+        mortar(recipes, path, Items.ACACIA_PLANKS, Items.ACACIA_SLAB, ItemsLGM.ACACIA_MORTAR);
+        mortar(recipes, path, Items.DARK_OAK_PLANKS, Items.DARK_OAK_SLAB, ItemsLGM.DARK_OAK_MORTAR);
+        mortar(recipes, path, Items.MANGROVE_PLANKS, Items.MANGROVE_SLAB, ItemsLGM.MANGROVE_MORTAR);
+        mortar(recipes, path, Items.CHERRY_PLANKS, Items.CHERRY_SLAB, ItemsLGM.CHERRY_MORTAR);
+        mortar(recipes, path, Items.BAMBOO_PLANKS, Items.BAMBOO_SLAB, ItemsLGM.BAMBOO_MORTAR);
+        mortar(recipes, path, Items.CRIMSON_PLANKS, Items.CRIMSON_SLAB, ItemsLGM.CRIMSON_MORTAR);
+        mortar(recipes, path, Items.WARPED_PLANKS, Items.WARPED_SLAB, ItemsLGM.WARPED_MORTAR);
+        put(recipes, path, shaped(RecipeCategory.TOOLS, ItemsLGM.WOODEN_PESTLE).pattern("P").pattern("S").define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN).unlockedBy("has_planks", has(ItemTags.PLANKS)));
     }
 
     private void smelting(Map<RecipeBuilder, String> recipes, String path) {
@@ -92,6 +101,18 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
         }
     }
 
+    //Templates
+
+    private static void mortar(Map<RecipeBuilder, String> recipes, String path, ItemLike block, ItemLike slab, ItemLike out) {
+        put(recipes, path, shaped(RecipeCategory.MISC, out)
+                .pattern("S S").pattern("BSB")
+                .define('S', slab).define('B', block)
+                .group("mortar")
+                .unlockedBy("has_" + BuiltInRegistries.ITEM.getKey(block.asItem()).getPath(), has(block)));
+    }
+
+
+    //Recipes
 
     private static void put(Map<RecipeBuilder, String> recipes, RecipeBuilder builder, String id) {
         recipes.put(builder, id);

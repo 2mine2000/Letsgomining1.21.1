@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "mortar",
+  "key": {
+    "B": {
+      "item": "minecraft:bamboo_planks"
+    },
+    "S": {
+      "item": "minecraft:bamboo_slab"
+    }
+  },
+  "pattern": [
+    "S S",
+    "BSB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lgm:bamboo_mortar"
+  }
+}

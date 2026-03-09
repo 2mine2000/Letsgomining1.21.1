@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "mortar",
+  "key": {
+    "B": {
+      "item": "minecraft:dark_oak_planks"
+    },
+    "S": {
+      "item": "minecraft:dark_oak_slab"
+    }
+  },
+  "pattern": [
+    "S S",
+    "BSB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lgm:dark_oak_mortar"
+  }
+}

@@ -1,0 +1,7 @@
+{
+	"parent": "lgm:block/mortar",
+	"textures": {
+		"side": "block/stripped_crimson_stem",
+		"top": "block/stripped_crimson_stem_top"
+	}
+}

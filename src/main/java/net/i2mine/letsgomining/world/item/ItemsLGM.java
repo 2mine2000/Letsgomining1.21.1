@@ -5,35 +5,48 @@ import net.i2mine.letsgomining.world.level.block.BlocksLGM;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.Tiers;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class ItemsLGM {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(LGM.MODID);
 
     //ITEMS
-    public static final DeferredItem<Item> EXAMPLE_ITEM = register("example_item", props -> props.food(food(f -> f.alwaysEdible().nutrition(1).saturationModifier(2f))));
+    public static final DeferredItem<Item> EXAMPLE_ITEM = register("example_item", prop().food(food(f -> f.alwaysEdible().nutrition(1).saturationModifier(2f))));
     public static final DeferredItem<Item> RAW_EXAMPLITE = register("raw_examplite");
     public static final DeferredItem<Item> EXAMPLITE_CRYSTAL = register("examplite_crystal");
-    public static final DeferredItem<Item> EMBERIUM_INGOT = register("emberium_ingot", Item.Properties::fireResistant);
-    public static final DeferredItem<Item> EMBERIUM_INGOT_COLD = register("emberium_ingot_cold", Item.Properties::fireResistant);
-    public static final DeferredItem<Item> EMBERIUM_INGOT_HOT = register("emberium_ingot_hot", Item.Properties::fireResistant);
-    public static final DeferredItem<Item> RAW_EMBERIUM = register("raw_emberium", Item.Properties::fireResistant);
+    public static final DeferredItem<Item> EMBERIUM_INGOT = register("emberium_ingot", prop().fireResistant());
+    public static final DeferredItem<Item> EMBERIUM_INGOT_COLD = register("emberium_ingot_cold", prop().fireResistant());
+    public static final DeferredItem<Item> EMBERIUM_INGOT_HOT = register("emberium_ingot_hot", prop().fireResistant());
+    public static final DeferredItem<Item> RAW_EMBERIUM = register("raw_emberium", prop().fireResistant());
+    public static final DeferredItem<PestleItem> WOODEN_PESTLE = register("wooden_pestle", ()->new PestleItem(Tiers.WOOD, prop()));
 
     //BLOCKS
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = registerBlock(BlocksLGM.EXAMPLE_BLOCK);
     public static final DeferredItem<BlockItem> EXAMPLITE_ORE = registerBlock(BlocksLGM.EXAMPLITE_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_EXAMPLITE_ORE = registerBlock(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE);
 
-    public static final DeferredItem<BlockItem> EMBERIUM_ORE = registerBlock(BlocksLGM.EMBERIUM_ORE, Item.Properties::fireResistant);
-    public static final DeferredItem<BlockItem> DEEPSLATE_EMBERIUM_ORE = registerBlock(BlocksLGM.DEEPSLATE_EMBERIUM_ORE, Item.Properties::fireResistant);
+    public static final DeferredItem<BlockItem> EMBERIUM_ORE = registerBlock(BlocksLGM.EMBERIUM_ORE, prop().fireResistant());
+    public static final DeferredItem<BlockItem> DEEPSLATE_EMBERIUM_ORE = registerBlock(BlocksLGM.DEEPSLATE_EMBERIUM_ORE, prop().fireResistant());
 
+    public static final DeferredItem<BlockItem> OAK_MORTAR = registerBlock(BlocksLGM.OAK_MORTAR);
+    public static final DeferredItem<BlockItem> SPRUCE_MORTAR = registerBlock(BlocksLGM.SPRUCE_MORTAR);
+    public static final DeferredItem<BlockItem> BIRCH_MORTAR = registerBlock(BlocksLGM.BIRCH_MORTAR);
+    public static final DeferredItem<BlockItem> JUNGLE_MORTAR = registerBlock(BlocksLGM.JUNGLE_MORTAR);
+    public static final DeferredItem<BlockItem> ACACIA_MORTAR = registerBlock(BlocksLGM.ACACIA_MORTAR);
+    public static final DeferredItem<BlockItem> DARK_OAK_MORTAR = registerBlock(BlocksLGM.DARK_OAK_MORTAR);
+    public static final DeferredItem<BlockItem> MANGROVE_MORTAR = registerBlock(BlocksLGM.MANGROVE_MORTAR);
+    public static final DeferredItem<BlockItem> CHERRY_MORTAR = registerBlock(BlocksLGM.CHERRY_MORTAR);
+    public static final DeferredItem<BlockItem> BAMBOO_MORTAR = registerBlock(BlocksLGM.BAMBOO_MORTAR);
+    public static final DeferredItem<BlockItem> CRIMSON_MORTAR = registerBlock(BlocksLGM.CRIMSON_MORTAR);
+    public static final DeferredItem<BlockItem> WARPED_MORTAR = registerBlock(BlocksLGM.WARPED_MORTAR);
 
     //CLEANER PROPERTIES
 
@@ -41,6 +54,10 @@ public class ItemsLGM {
         FoodProperties.Builder foodProps = new FoodProperties.Builder();
         props.accept(foodProps);
         return foodProps.build();
+    }
+
+    private static Item.Properties prop() {
+        return new Item.Properties();
     }
 
 
@@ -54,22 +71,24 @@ public class ItemsLGM {
         return ITEMS.registerSimpleItem(id, props);
     }
 
-    private static DeferredItem<Item> register(String id, Consumer<Item.Properties> props) {
-        Item.Properties properties = new Item.Properties();
-        props.accept(properties);
-        return register(id, properties);
+    private static <T extends Item> DeferredItem<T> register(String id, Function<Item.Properties, T> item) {
+        return ITEMS.registerItem(id, item);
     }
 
-    private static DeferredItem<BlockItem> registerBlock(String id, DeferredBlock<?> block, Consumer<Item.Properties> props) {
-        Item.Properties properties = new Item.Properties();
-        props.accept(properties);
-        return ITEMS.registerSimpleBlockItem(id, block, properties);
+    private static <T extends Item> DeferredItem<T> register(String id, Function<Item.Properties, T> item, Item.Properties props) {
+        return ITEMS.registerItem(id, item, props);
     }
 
-    private static DeferredItem<BlockItem> registerBlock(DeferredBlock<?> block, Consumer<Item.Properties> props) {
-        Item.Properties properties = new Item.Properties();
-        props.accept(properties);
-        return ITEMS.registerSimpleBlockItem(block, properties);
+    private static <T extends Item> DeferredItem<T> register(String id, Supplier<T> item) {
+        return ITEMS.register(id, item);
+    }
+
+    private static DeferredItem<BlockItem> registerBlock(String id, DeferredBlock<?> block, Item.Properties props) {
+        return ITEMS.registerSimpleBlockItem(id, block, props);
+    }
+
+    private static DeferredItem<BlockItem> registerBlock(DeferredBlock<?> block, Item.Properties props) {
+        return ITEMS.registerSimpleBlockItem(block, props);
     }
 
     private static DeferredItem<BlockItem> registerBlock(String id, DeferredBlock<?> block) {

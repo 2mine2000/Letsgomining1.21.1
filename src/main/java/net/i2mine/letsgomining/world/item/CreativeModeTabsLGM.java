@@ -28,6 +28,18 @@ public class CreativeModeTabsLGM {
         output.accept(ItemsLGM.EMBERIUM_INGOT);
         output.accept(ItemsLGM.EMBERIUM_INGOT_HOT);
         output.accept(ItemsLGM.RAW_EMBERIUM);
+        output.accept(ItemsLGM.OAK_MORTAR);
+        output.accept(ItemsLGM.SPRUCE_MORTAR);
+        output.accept(ItemsLGM.BIRCH_MORTAR);
+        output.accept(ItemsLGM.JUNGLE_MORTAR);
+        output.accept(ItemsLGM.ACACIA_MORTAR);
+        output.accept(ItemsLGM.DARK_OAK_MORTAR);
+        output.accept(ItemsLGM.MANGROVE_MORTAR);
+        output.accept(ItemsLGM.CHERRY_MORTAR);
+        output.accept(ItemsLGM.BAMBOO_MORTAR);
+        output.accept(ItemsLGM.CRIMSON_MORTAR);
+        output.accept(ItemsLGM.WARPED_MORTAR);
+        output.accept(ItemsLGM.WOODEN_PESTLE);
     });
 
 

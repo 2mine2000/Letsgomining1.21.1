@@ -34,9 +34,12 @@ public class JEIPluginLGM implements IModPlugin {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return;
         RecipeManager recipeManager = level.getRecipeManager();
+
         List<SubmergingRecipe> submergingRecipes = recipeManager.getAllRecipesFor(RecipesLGM.SUBMERGING.get()).stream().map(RecipeHolder::value).toList();
         registration.addRecipes(SubmergingRecipeCategory.RECIPE_TYPE, submergingRecipes);
     }
+
+
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {

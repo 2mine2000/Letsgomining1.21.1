@@ -29,6 +29,10 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
         this.emberiumOres(tag);
     }
 
+    private void mineableWithAxe(Tag<Block> tag) {
+        this.mortar(tag);
+    }
+
     private void needsStoneTool(Tag<Block> tag) {
         tag.add(BlocksLGM.EXAMPLE_BLOCK);
     }
@@ -84,10 +88,26 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
         tag.addTag(BlockTagsLGM.EMBERIUM_ORES);
     }
 
+    //CUSTOM
+    private void mortar(Tag<Block> tag) {
+        tag.add(BlocksLGM.OAK_MORTAR);
+        tag.add(BlocksLGM.SPRUCE_MORTAR);
+        tag.add(BlocksLGM.BIRCH_MORTAR);
+        tag.add(BlocksLGM.JUNGLE_MORTAR);
+        tag.add(BlocksLGM.ACACIA_MORTAR);
+        tag.add(BlocksLGM.DARK_OAK_MORTAR);
+        tag.add(BlocksLGM.MANGROVE_MORTAR);
+        tag.add(BlocksLGM.CHERRY_MORTAR);
+        tag.add(BlocksLGM.BAMBOO_MORTAR);
+        tag.add(BlocksLGM.CRIMSON_MORTAR);
+        tag.add(BlocksLGM.WARPED_MORTAR);
+    }
+
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         //Breaking
         this.putTag(BlockTags.MINEABLE_WITH_PICKAXE, this::mineableWithPickaxe);
+        this.putTag(BlockTags.MINEABLE_WITH_AXE, this::mineableWithAxe);
         this.putTag(BlockTags.NEEDS_STONE_TOOL, this::needsStoneTool);
         this.putTag(BlockTags.NEEDS_IRON_TOOL, this::needsIronTool);
         this.putTag(BlockTags.NEEDS_DIAMOND_TOOL, this::needsDiamondTool);
@@ -104,6 +124,8 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
         this.putTag(BlockTags.OVERWORLD_CARVER_REPLACEABLES, this::overworldCarverReplaceables);
         //Entities
         this.putTag(BlockTags.SNAPS_GOAT_HORN, this::snapsGoatHorn);
+        //CUSTOM
+        this.putTag(BlockTagsLGM.MORTAR, this::mortar);
     }
 
     private void putTag(TagKey<Block> key, DeferredBlock<?> block) {

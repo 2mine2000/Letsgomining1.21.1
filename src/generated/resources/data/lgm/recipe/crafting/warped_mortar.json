@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "mortar",
+  "key": {
+    "B": {
+      "item": "minecraft:warped_planks"
+    },
+    "S": {
+      "item": "minecraft:warped_slab"
+    }
+  },
+  "pattern": [
+    "S S",
+    "BSB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lgm:warped_mortar"
+  }
+}
