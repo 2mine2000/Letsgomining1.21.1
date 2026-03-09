@@ -5,6 +5,7 @@ import net.i2mine.letsgomining.world.item.CreativeModeTabsLGM;
 import net.i2mine.letsgomining.world.item.ItemsLGM;
 import net.i2mine.letsgomining.world.item.crafting.RecipesLGM;
 import net.i2mine.letsgomining.world.level.block.BlocksLGM;
+import net.i2mine.letsgomining.world.level.block.entity.BlockEntityTypesLGM;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -34,6 +35,7 @@ public class LGM {
         CreativeModeTabsLGM.register(modEventBus);
 
         RecipesLGM.register(modEventBus);
+        BlockEntityTypesLGM.register(modEventBus);
 
         // Note that this is necessary if and only if we want *this* class (LGM) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
