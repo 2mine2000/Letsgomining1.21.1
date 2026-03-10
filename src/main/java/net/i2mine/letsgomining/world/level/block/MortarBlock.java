@@ -1,6 +1,7 @@
 package net.i2mine.letsgomining.world.level.block;
 
 import com.mojang.serialization.MapCodec;
+import net.i2mine.letsgomining.world.item.PestleItem;
 import net.i2mine.letsgomining.world.level.block.entity.ItemStackHandler;
 import net.i2mine.letsgomining.world.level.block.entity.MortarBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -74,6 +75,15 @@ public class MortarBlock extends BaseEntityBlock {
     @Override
     public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new MortarBlockEntity(pos, state);
+    }
+
+    @Override
+    protected void attack(BlockState state, Level level, BlockPos pos, Player player) {
+        if (!level.isClientSide) {
+            ItemStack itemStack = player.getItemInHand(InteractionHand.MAIN_HAND);
+            if (level.getBlockEntity(pos) instanceof MortarBlockEntity mortar && itemStack.getItem() instanceof PestleItem pestle)
+                mortar.updateRecipe(player, level, itemStack, pestle.isStone(), this.isStone);
+        }
     }
 
     @Override

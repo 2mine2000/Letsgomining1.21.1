@@ -47,6 +47,7 @@ public class ItemsLGM {
     public static final DeferredItem<BlockItem> BAMBOO_MORTAR = registerBlock(BlocksLGM.BAMBOO_MORTAR);
     public static final DeferredItem<BlockItem> CRIMSON_MORTAR = registerBlock(BlocksLGM.CRIMSON_MORTAR);
     public static final DeferredItem<BlockItem> WARPED_MORTAR = registerBlock(BlocksLGM.WARPED_MORTAR);
+    public static final DeferredItem<BlockItem> STONE_MORTAR = registerBlock(BlocksLGM.STONE_MORTAR);
 
     //CLEANER PROPERTIES
 

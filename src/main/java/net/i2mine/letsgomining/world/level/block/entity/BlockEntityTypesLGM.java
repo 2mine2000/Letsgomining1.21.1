@@ -28,7 +28,8 @@ public class BlockEntityTypesLGM {
             BlocksLGM.CHERRY_MORTAR,
             BlocksLGM.BAMBOO_MORTAR,
             BlocksLGM.CRIMSON_MORTAR,
-            BlocksLGM.WARPED_MORTAR
+            BlocksLGM.WARPED_MORTAR,
+            BlocksLGM.STONE_MORTAR
     );
 
     private static <T extends BlockEntity> Supplier<BlockEntityType<T>> register(String id, BlockEntityType.BlockEntitySupplier<T> factory, DeferredBlock<?>... blocks) {

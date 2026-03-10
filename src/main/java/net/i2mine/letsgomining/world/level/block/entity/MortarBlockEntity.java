@@ -1,5 +1,8 @@
 package net.i2mine.letsgomining.world.level.block.entity;
 
+import net.i2mine.letsgomining.world.item.crafting.GrindingInput;
+import net.i2mine.letsgomining.world.item.crafting.GrindingRecipe;
+import net.i2mine.letsgomining.world.item.crafting.RecipesLGM;
 import net.i2mine.letsgomining.world.level.block.MortarBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -10,29 +13,39 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Clearable;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Optional;
+
 public class MortarBlockEntity extends BlockEntity implements Clearable {
+    private final RecipeManager.CachedCheck<GrindingInput, GrindingRecipe> quickCheck;
     private final ItemStackHandler items;
     private int hits = 0;
-    private int maxHits = 5;
+    private int maxHits = 0;
+    private boolean requireStone = false;
 
     public MortarBlockEntity(BlockPos pos, BlockState blockState) {
         super(BlockEntityTypesLGM.MORTAR.get(), pos, blockState);
+        this.quickCheck = RecipeManager.createCheck(RecipesLGM.GRINDING.get());
         int size = MortarBlock.WOODEN_SIZE;
         if (blockState.getBlock() instanceof MortarBlock mortar && mortar.isStone())
             size = MortarBlock.STONE_SIZE;
-        this.items = new ItemStackHandler(size, 1, this) {
+        this.items = new ItemStackHandler(size, this) {
             @Override
             protected void onContentsChanged(int slot) {
-                MortarBlockEntity.this.hits = 0;
-                MortarBlockEntity.this.maxHits = 0;
+                MortarBlockEntity.this.updateRecipeData();
                 super.onContentsChanged(slot);
             }
         };
@@ -69,6 +82,7 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
         this.items.loadAll(tag, registries);
         this.hits = tag.getInt("PerformedHits");
         this.maxHits = tag.getInt("NeededHits");
+        this.requireStone = tag.getBoolean("RequireStonePestle");
     }
 
     @Override
@@ -77,6 +91,7 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
         this.items.saveAll(tag, registries);
         tag.putInt("PerformedHits", this.hits);
         tag.putInt("NeededHits", this.maxHits);
+        tag.putBoolean("RequireStonePestle", this.requireStone);
     }
 
     @Override
@@ -102,6 +117,52 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
     protected void collectImplicitComponents(DataComponentMap.@NotNull Builder components) {
         super.collectImplicitComponents(components);
         components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.items.getItems()));
+    }
+
+    public void updateRecipeData() {
+        this.hits = 0;
+        if (this.level != null && this.getBlockState().getBlock() instanceof MortarBlock mortar) {
+            System.out.println(this.getItems());
+            System.out.println(mortar.isStone());
+            Optional<RecipeHolder<GrindingRecipe>> optionalRecipeHolder = this.quickCheck.getRecipeFor(new GrindingInput(this.getItems(), mortar.isStone()), this.level);
+            if (optionalRecipeHolder.isPresent()) {
+                RecipeHolder<GrindingRecipe> recipeHolder = optionalRecipeHolder.get();
+                GrindingRecipe recipe = recipeHolder.value();
+
+                this.maxHits = recipe.getNeededHits();
+                this.requireStone = recipe.isStoneRequired();
+                return;
+            }
+        }
+        this.maxHits = 0;
+        this.requireStone = false;
+        this.markUpdated();
+    }
+
+    public void updateRecipe(Player player, Level level, ItemStack pestle, boolean isPestleStone, boolean isMortarStone) {
+        if (level != null) {
+            if (this.requireStone && isPestleStone) {
+                pestle.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+                this.hits++;
+                if (this.hits >= this.maxHits) {
+                    Optional<RecipeHolder<GrindingRecipe>> optionalRecipeHolder = this.quickCheck.getRecipeFor(new GrindingInput(this.getItems(), isMortarStone), level);
+                    if (optionalRecipeHolder.isPresent()) {
+                        this.hits = 0;
+                        this.items.clear();
+                        GrindingRecipe recipe = optionalRecipeHolder.get().value();
+                        this.items.insertItem(0, recipe.getResult().copy());
+                        level.playSound(null, this.getBlockPos(), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS);
+                    }
+
+                }this.markUpdated();
+            }
+        }
+    }
+
+    private void markUpdated() {
+        this.setChanged();
+        if (this.level != null)
+            this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
     }
 
 }

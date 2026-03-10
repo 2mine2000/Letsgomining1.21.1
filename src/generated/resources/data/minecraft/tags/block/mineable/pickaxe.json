@@ -1,9 +1,9 @@
 {
   "values": [
-    "lgm:examplite_ore",
-    "lgm:deepslate_examplite_ore",
-    "lgm:deepslate_emberium_ore",
     "lgm:example_block",
-    "lgm:emberium_ore"
+    "lgm:deepslate_examplite_ore",
+    "lgm:emberium_ore",
+    "lgm:deepslate_emberium_ore",
+    "lgm:examplite_ore"
   ]
 }

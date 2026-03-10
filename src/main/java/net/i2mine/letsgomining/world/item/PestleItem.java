@@ -10,12 +10,23 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
 public class PestleItem extends TieredItem {
+    private final boolean isStone;
+
     public PestleItem(Tier tier, Properties properties) {
+        this(tier, properties, false);
+    }
+
+    public PestleItem(Tier tier, Properties properties, boolean isStone) {
         super(tier, properties);
+        this.isStone = isStone;
     }
 
     @Override
     public boolean canAttackBlock(BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player) {
         return !state.is(BlockTagsLGM.MORTAR);
+    }
+
+    public boolean isStone() {
+        return isStone;
     }
 }

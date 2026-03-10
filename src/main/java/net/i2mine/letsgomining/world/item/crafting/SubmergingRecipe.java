@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.NotNull;
 
-public record SubmergingRecipe(Ingredient input, int inputCount, HolderSet<Fluid> fluids, int time, ItemStack output, float successProbability) implements Recipe<SubmergingInput> {
+public record SubmergingRecipe(Ingredient input, int inputCount, HolderSet<Fluid> fluids, int time, ItemStack result, float successProbability) implements Recipe<SubmergingInput> {
     @Override
     public @NotNull NonNullList<Ingredient> getIngredients() {
         return NonNullList.of(this.input);
@@ -37,7 +37,7 @@ public record SubmergingRecipe(Ingredient input, int inputCount, HolderSet<Fluid
 
     @Override
     public @NotNull ItemStack assemble(@NotNull SubmergingInput input, HolderLookup.@NotNull Provider registries) {
-        return this.output.copy();
+        return this.result.copy();
     }
 
     @Override
@@ -47,7 +47,7 @@ public record SubmergingRecipe(Ingredient input, int inputCount, HolderSet<Fluid
 
     @Override
     public @NotNull ItemStack getResultItem(HolderLookup.@NotNull Provider registries) {
-        return this.output;
+        return this.result;
     }
 
     @Override
@@ -68,7 +68,7 @@ public record SubmergingRecipe(Ingredient input, int inputCount, HolderSet<Fluid
                 Codec.INT.optionalFieldOf("input_count", 1).forGetter(SubmergingRecipe::inputCount),
                 HolderSetCodec.create(Registries.FLUID, RegistryFixedCodec.create(Registries.FLUID), false).optionalFieldOf("fluid", HolderSet.empty()).forGetter(SubmergingRecipe::fluids),
                 Codec.INT.optionalFieldOf("time", 20).forGetter(SubmergingRecipe::time),
-                ItemStack.CODEC.fieldOf("result").forGetter(SubmergingRecipe::output),
+                ItemStack.CODEC.fieldOf("result").forGetter(SubmergingRecipe::result),
                 Codec.FLOAT.optionalFieldOf("success_probability", 1f).forGetter(SubmergingRecipe::successProbability)
         ).apply(inst, SubmergingRecipe::new));
 
@@ -91,7 +91,7 @@ public record SubmergingRecipe(Ingredient input, int inputCount, HolderSet<Fluid
                 buffer.writeVarInt(value.inputCount);
                 FLUID_STREAM_CODEC.encode(buffer, value.fluids);
                 buffer.writeVarInt(value.time);
-                ItemStack.STREAM_CODEC.encode(buffer, value.output);
+                ItemStack.STREAM_CODEC.encode(buffer, value.result);
                 buffer.writeFloat(value.successProbability);
             }
         };

@@ -1,0 +1,17 @@
+{
+  "type": "lgm:grinding",
+  "ingredients": [
+    {"item": "minecraft:stone"},
+    {"item": "minecraft:stone"},
+    {"item": "minecraft:stone"},
+    {"item": "minecraft:stone"},
+    {"item": "minecraft:stone"},
+    {"item": "minecraft:stone"},
+    {"item": "minecraft:stone"}
+  ],
+  "hits": 10,
+  "result": {
+    "count": 7,
+    "id": "minecraft:cobblestone"
+  }
+}

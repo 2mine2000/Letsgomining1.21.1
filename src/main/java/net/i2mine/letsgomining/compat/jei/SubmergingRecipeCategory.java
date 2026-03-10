@@ -58,7 +58,7 @@ public class SubmergingRecipeCategory implements IRecipeCategory<SubmergingRecip
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, SubmergingRecipe recipe, @NotNull IFocusGroup focuses) {
         builder.addInputSlot(1, 1).addItemStacks(Arrays.stream(recipe.input().getItems()).peek(item-> item.setCount(recipe.inputCount())).toList());
-        builder.addOutputSlot(109, 1).addItemStack(recipe.output());
+        builder.addOutputSlot(109, 1).addItemStack(recipe.result());
         IRecipeSlotBuilder fluidSlot = builder.addInputSlot(55, 1);
         List<Fluid> fluids = recipe.fluids().stream().map(Holder::value).toList();
         if (fluids.isEmpty()) {

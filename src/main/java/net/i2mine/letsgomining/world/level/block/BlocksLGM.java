@@ -31,9 +31,10 @@ public class BlocksLGM {
     public static final DeferredBlock<MortarBlock> DARK_OAK_MORTAR = registerCopy("dark_oak_mortar", MortarBlock::new, Blocks.DARK_OAK_PLANKS, props->props.forceSolidOn().noOcclusion());
     public static final DeferredBlock<MortarBlock> MANGROVE_MORTAR = registerCopy("mangrove_mortar", MortarBlock::new, Blocks.MANGROVE_PLANKS, props->props.forceSolidOn().noOcclusion());
     public static final DeferredBlock<MortarBlock> CHERRY_MORTAR = registerCopy("cherry_mortar", MortarBlock::new, Blocks.CHERRY_PLANKS, props->props.forceSolidOn().noOcclusion());
-    public static final DeferredBlock<MortarBlock> BAMBOO_MORTAR = registerCopy("bamboo_mortar", props->new MortarBlock(props, true), Blocks.BAMBOO_PLANKS, props->props.forceSolidOn().noOcclusion());
+    public static final DeferredBlock<MortarBlock> BAMBOO_MORTAR = registerCopy("bamboo_mortar", MortarBlock::new, Blocks.BAMBOO_PLANKS, props->props.forceSolidOn().noOcclusion());
     public static final DeferredBlock<MortarBlock> CRIMSON_MORTAR = registerCopy("crimson_mortar", MortarBlock::new, Blocks.CRIMSON_PLANKS, props->props.forceSolidOn().noOcclusion());
     public static final DeferredBlock<MortarBlock> WARPED_MORTAR = registerCopy("warped_mortar", MortarBlock::new, Blocks.WARPED_PLANKS, props->props.forceSolidOn().noOcclusion());
+    public static final DeferredBlock<MortarBlock> STONE_MORTAR = registerCopy("stone_mortar", props->new MortarBlock(props, true), Blocks.STONE, props->props.forceSolidOn().noOcclusion());
 
 
     //CLEANER PROPERTIES

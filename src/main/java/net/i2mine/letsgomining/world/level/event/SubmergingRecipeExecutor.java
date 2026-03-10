@@ -92,7 +92,7 @@ public class SubmergingRecipeExecutor {
     }
 
     private static void craft(ServerLevel level, RandomSource random, SubmergingRecipe recipe, ItemEntity itemEntity, ItemStack stack, Fluid fluid) {
-        ItemStack result = recipe.output().copy();
+        ItemStack result = recipe.result().copy();
         int inputCount = stack.getCount();
         int recipeRestCount = inputCount % recipe.inputCount();
 

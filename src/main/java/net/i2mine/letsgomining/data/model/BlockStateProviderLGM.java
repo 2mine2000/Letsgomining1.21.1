@@ -30,6 +30,7 @@ public class BlockStateProviderLGM extends BlockStateProvider {
         this.customModelBlockWithItem(BlocksLGM.BAMBOO_MORTAR);
         this.customModelBlockWithItem(BlocksLGM.CRIMSON_MORTAR);
         this.customModelBlockWithItem(BlocksLGM.WARPED_MORTAR);
+        this.customModelBlockWithItem(BlocksLGM.STONE_MORTAR);
 
         this.blockWithItem(BlocksLGM.EMBERIUM_ORE);
         this.blockWithItem(BlocksLGM.DEEPSLATE_EMBERIUM_ORE);

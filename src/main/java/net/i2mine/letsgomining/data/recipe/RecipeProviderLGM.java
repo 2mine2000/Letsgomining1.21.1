@@ -37,6 +37,7 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
         mortar(recipes, path, Items.BAMBOO_PLANKS, Items.BAMBOO_SLAB, ItemsLGM.BAMBOO_MORTAR);
         mortar(recipes, path, Items.CRIMSON_PLANKS, Items.CRIMSON_SLAB, ItemsLGM.CRIMSON_MORTAR);
         mortar(recipes, path, Items.WARPED_PLANKS, Items.WARPED_SLAB, ItemsLGM.WARPED_MORTAR);
+        mortar(recipes, path, Items.STONE, Items.STONE_SLAB, ItemsLGM.STONE_MORTAR);
         put(recipes, path, shaped(RecipeCategory.TOOLS, ItemsLGM.WOODEN_PESTLE).pattern("P").pattern("S").define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN).unlockedBy("has_planks", has(ItemTags.PLANKS)));
     }
 

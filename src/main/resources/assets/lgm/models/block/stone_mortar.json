@@ -1,0 +1,7 @@
+{
+	"parent": "lgm:block/mortar",
+	"textures": {
+		"side": "block/stone",
+		"top": "block/chiseled_stone_bricks"
+	}
+}

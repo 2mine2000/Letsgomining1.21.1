@@ -19,11 +19,13 @@ public class RecipesLGM {
     //SERIALIZERS
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SubmergingRecipe>> SUBMERGING_SERIALIZER = register("submerging", SubmergingRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<GrindingRecipe>> GRINDING_SERIALIZER = register("grinding", GrindingRecipe.Serializer::new);
 
 
     //RECIPE TYPES
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<SubmergingRecipe>> SUBMERGING = register("submerging");
+    public static final DeferredHolder<RecipeType<?>, RecipeType<GrindingRecipe>> GRINDING = register("grinding");
 
 
     //REGISTRATION
