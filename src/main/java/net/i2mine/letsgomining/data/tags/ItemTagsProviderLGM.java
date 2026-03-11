@@ -120,6 +120,12 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
 
     private void mortarStone(Tag<Item> tag) {
         tag.add(ItemsLGM.STONE_MORTAR);
+        tag.add(ItemsLGM.DEEPSLATE_MORTAR);
+        tag.add(ItemsLGM.GRANITE_MORTAR);
+        tag.add(ItemsLGM.DIORITE_MORTAR);
+        tag.add(ItemsLGM.ANDESITE_MORTAR);
+        tag.add(ItemsLGM.TUFF_MORTAR);
+        tag.add(ItemsLGM.BLACKSTONE_MORTAR);
     }
 
     @Override

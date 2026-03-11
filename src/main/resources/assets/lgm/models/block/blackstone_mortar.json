@@ -1,0 +1,7 @@
+{
+	"parent": "lgm:block/mortar",
+	"textures": {
+		"side": "block/polished_blackstone",
+		"top": "block/blackstone_top"
+	}
+}

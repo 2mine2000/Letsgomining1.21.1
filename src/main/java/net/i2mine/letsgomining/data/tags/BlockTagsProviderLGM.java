@@ -110,6 +110,12 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
 
     private void mortarStone(Tag<Block> tag) {
         tag.add(BlocksLGM.STONE_MORTAR);
+        tag.add(BlocksLGM.DEEPSLATE_MORTAR);
+        tag.add(BlocksLGM.GRANITE_MORTAR);
+        tag.add(BlocksLGM.DIORITE_MORTAR);
+        tag.add(BlocksLGM.ANDESITE_MORTAR);
+        tag.add(BlocksLGM.TUFF_MORTAR);
+        tag.add(BlocksLGM.BLACKSTONE_MORTAR);
     }
 
     @Override

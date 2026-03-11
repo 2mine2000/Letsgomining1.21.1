@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "mortar",
+  "key": {
+    "B": {
+      "item": "minecraft:diorite"
+    },
+    "C": {
+      "item": "lgm:stone_compound"
+    },
+    "S": {
+      "item": "minecraft:polished_diorite_slab"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "BSB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lgm:diorite_mortar"
+  }
+}

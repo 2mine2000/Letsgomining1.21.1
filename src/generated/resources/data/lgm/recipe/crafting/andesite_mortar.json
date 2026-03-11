@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "mortar",
+  "key": {
+    "B": {
+      "item": "minecraft:andesite"
+    },
+    "C": {
+      "item": "lgm:stone_compound"
+    },
+    "S": {
+      "item": "minecraft:polished_andesite_slab"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "BSB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lgm:andesite_mortar"
+  }
+}

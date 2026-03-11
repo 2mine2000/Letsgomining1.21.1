@@ -48,6 +48,12 @@ public class ItemsLGM {
     public static final DeferredItem<BlockItem> CRIMSON_MORTAR = registerBlock(BlocksLGM.CRIMSON_MORTAR);
     public static final DeferredItem<BlockItem> WARPED_MORTAR = registerBlock(BlocksLGM.WARPED_MORTAR);
     public static final DeferredItem<BlockItem> STONE_MORTAR = registerBlock(BlocksLGM.STONE_MORTAR);
+    public static final DeferredItem<BlockItem> DEEPSLATE_MORTAR = registerBlock(BlocksLGM.DEEPSLATE_MORTAR);
+    public static final DeferredItem<BlockItem> GRANITE_MORTAR = registerBlock(BlocksLGM.GRANITE_MORTAR);
+    public static final DeferredItem<BlockItem> DIORITE_MORTAR = registerBlock(BlocksLGM.DIORITE_MORTAR);
+    public static final DeferredItem<BlockItem> ANDESITE_MORTAR = registerBlock(BlocksLGM.ANDESITE_MORTAR);
+    public static final DeferredItem<BlockItem> TUFF_MORTAR = registerBlock(BlocksLGM.TUFF_MORTAR);
+    public static final DeferredItem<BlockItem> BLACKSTONE_MORTAR = registerBlock(BlocksLGM.BLACKSTONE_MORTAR);
 
     //CLEANER PROPERTIES
 

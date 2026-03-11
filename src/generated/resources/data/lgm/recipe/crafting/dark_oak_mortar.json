@@ -4,7 +4,7 @@
   "group": "mortar",
   "key": {
     "B": {
-      "item": "minecraft:dark_oak_planks"
+      "item": "minecraft:stripped_dark_oak_log"
     },
     "S": {
       "item": "minecraft:dark_oak_slab"

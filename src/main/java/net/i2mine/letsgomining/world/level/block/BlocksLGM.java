@@ -33,7 +33,13 @@ public class BlocksLGM {
     public static final DeferredBlock<MortarBlock> BAMBOO_MORTAR = registerCopy("bamboo_mortar", MortarBlock::new, Blocks.BAMBOO_PLANKS, props->props.forceSolidOn().noOcclusion());
     public static final DeferredBlock<MortarBlock> CRIMSON_MORTAR = registerCopy("crimson_mortar", MortarBlock::new, Blocks.CRIMSON_PLANKS, props->props.forceSolidOn().noOcclusion());
     public static final DeferredBlock<MortarBlock> WARPED_MORTAR = registerCopy("warped_mortar", MortarBlock::new, Blocks.WARPED_PLANKS, props->props.forceSolidOn().noOcclusion());
-    public static final DeferredBlock<MortarBlock> STONE_MORTAR = registerCopy("stone_mortar", props->new MortarBlock(props, true), Blocks.STONE, props->props.forceSolidOn().noOcclusion());
+    public static final DeferredBlock<MortarBlock> STONE_MORTAR = registerCopy("stone_mortar", p->new MortarBlock(p, true), Blocks.STONE, props->props.forceSolidOn().noOcclusion());
+    public static final DeferredBlock<MortarBlock> DEEPSLATE_MORTAR = registerCopy("deepslate_mortar", p->new MortarBlock(p, true), Blocks.STONE, props->props.forceSolidOn().noOcclusion());
+    public static final DeferredBlock<MortarBlock> GRANITE_MORTAR = registerCopy("granite_mortar", p->new MortarBlock(p, true), Blocks.GRANITE, props->props.forceSolidOn().noOcclusion());
+    public static final DeferredBlock<MortarBlock> DIORITE_MORTAR = registerCopy("diorite_mortar", p->new MortarBlock(p, true), Blocks.DIORITE, props->props.forceSolidOn().noOcclusion());
+    public static final DeferredBlock<MortarBlock> ANDESITE_MORTAR = registerCopy("andesite_mortar", p->new MortarBlock(p, true), Blocks.ANDESITE, props->props.forceSolidOn().noOcclusion());
+    public static final DeferredBlock<MortarBlock> TUFF_MORTAR = registerCopy("tuff_mortar", p->new MortarBlock(p, true), Blocks.ANDESITE, props->props.forceSolidOn().noOcclusion());
+    public static final DeferredBlock<MortarBlock> BLACKSTONE_MORTAR = registerCopy("blackstone_mortar", p->new MortarBlock(p, true), Blocks.ANDESITE, props->props.forceSolidOn().noOcclusion());
 
 
     //CLEANER PROPERTIES

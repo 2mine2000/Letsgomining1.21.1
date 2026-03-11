@@ -4,7 +4,7 @@
   "group": "mortar",
   "key": {
     "B": {
-      "item": "minecraft:acacia_planks"
+      "item": "minecraft:stripped_acacia_log"
     },
     "S": {
       "item": "minecraft:acacia_slab"

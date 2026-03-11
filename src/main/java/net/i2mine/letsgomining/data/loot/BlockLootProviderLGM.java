@@ -35,6 +35,12 @@ public class BlockLootProviderLGM extends BlockLootSubProvider {
         blocks.add(BlocksLGM.CRIMSON_MORTAR);
         blocks.add(BlocksLGM.WARPED_MORTAR);
         blocks.add(BlocksLGM.STONE_MORTAR);
+        blocks.add(BlocksLGM.DEEPSLATE_MORTAR);
+        blocks.add(BlocksLGM.GRANITE_MORTAR);
+        blocks.add(BlocksLGM.DIORITE_MORTAR);
+        blocks.add(BlocksLGM.ANDESITE_MORTAR);
+        blocks.add(BlocksLGM.TUFF_MORTAR);
+        blocks.add(BlocksLGM.BLACKSTONE_MORTAR);
     }
 
     private void advancedDrops(Map<DeferredBlock<?>, Function<Block, LootTable.Builder>> tables) {

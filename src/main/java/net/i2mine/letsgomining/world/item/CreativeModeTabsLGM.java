@@ -39,6 +39,13 @@ public class CreativeModeTabsLGM {
         output.accept(ItemsLGM.CRIMSON_MORTAR);
         output.accept(ItemsLGM.WARPED_MORTAR);
         output.accept(ItemsLGM.STONE_MORTAR);
+        output.accept(ItemsLGM.DEEPSLATE_MORTAR);
+        output.accept(ItemsLGM.GRANITE_MORTAR);
+        output.accept(ItemsLGM.DIORITE_MORTAR);
+        output.accept(ItemsLGM.ANDESITE_MORTAR);
+        output.accept(ItemsLGM.TUFF_MORTAR);
+        output.accept(ItemsLGM.BLACKSTONE_MORTAR);
+
         output.accept(ItemsLGM.WOODEN_PESTLE);
         output.accept(ItemsLGM.STONE_PESTLE);
         output.accept(ItemsLGM.STONE_COMPOUND);

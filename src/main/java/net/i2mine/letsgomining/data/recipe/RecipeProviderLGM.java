@@ -8,7 +8,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
@@ -26,18 +25,24 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
     }
 
     private void crafting(Map<RecipeBuilder, String> recipes, String path) {
-        mortar(recipes, path, Items.OAK_PLANKS, Items.OAK_SLAB, ItemsLGM.OAK_MORTAR);
-        mortar(recipes, path, Items.SPRUCE_PLANKS, Items.SPRUCE_SLAB, ItemsLGM.SPRUCE_MORTAR);
-        mortar(recipes, path, Items.BIRCH_PLANKS, Items.BIRCH_SLAB, ItemsLGM.BIRCH_MORTAR);
-        mortar(recipes, path, Items.JUNGLE_PLANKS, Items.JUNGLE_SLAB, ItemsLGM.JUNGLE_MORTAR);
-        mortar(recipes, path, Items.ACACIA_PLANKS, Items.ACACIA_SLAB, ItemsLGM.ACACIA_MORTAR);
-        mortar(recipes, path, Items.DARK_OAK_PLANKS, Items.DARK_OAK_SLAB, ItemsLGM.DARK_OAK_MORTAR);
-        mortar(recipes, path, Items.MANGROVE_PLANKS, Items.MANGROVE_SLAB, ItemsLGM.MANGROVE_MORTAR);
-        mortar(recipes, path, Items.CHERRY_PLANKS, Items.CHERRY_SLAB, ItemsLGM.CHERRY_MORTAR);
-        mortar(recipes, path, Items.BAMBOO_PLANKS, Items.BAMBOO_SLAB, ItemsLGM.BAMBOO_MORTAR);
-        mortar(recipes, path, Items.CRIMSON_PLANKS, Items.CRIMSON_SLAB, ItemsLGM.CRIMSON_MORTAR);
-        mortar(recipes, path, Items.WARPED_PLANKS, Items.WARPED_SLAB, ItemsLGM.WARPED_MORTAR);
-        stoneMortar(recipes, path, Items.STONE, Items.STONE_SLAB, ItemsLGM.STONE_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_OAK_LOG, Items.OAK_SLAB, ItemsLGM.OAK_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_SPRUCE_LOG, Items.SPRUCE_SLAB, ItemsLGM.SPRUCE_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_BIRCH_LOG, Items.BIRCH_SLAB, ItemsLGM.BIRCH_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_JUNGLE_LOG, Items.JUNGLE_SLAB, ItemsLGM.JUNGLE_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_ACACIA_LOG, Items.ACACIA_SLAB, ItemsLGM.ACACIA_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_DARK_OAK_LOG, Items.DARK_OAK_SLAB, ItemsLGM.DARK_OAK_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_MANGROVE_LOG, Items.MANGROVE_SLAB, ItemsLGM.MANGROVE_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_CHERRY_LOG, Items.CHERRY_SLAB, ItemsLGM.CHERRY_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_BAMBOO_BLOCK, Items.BAMBOO_SLAB, ItemsLGM.BAMBOO_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_CRIMSON_STEM, Items.CRIMSON_SLAB, ItemsLGM.CRIMSON_MORTAR);
+        mortar(recipes, path, Items.STRIPPED_WARPED_STEM, Items.WARPED_SLAB, ItemsLGM.WARPED_MORTAR);
+        stoneMortar(recipes, path, Items.CHISELED_STONE_BRICKS, Items.STONE_SLAB, ItemsLGM.STONE_MORTAR);
+        stoneMortar(recipes, path, Items.DEEPSLATE, Items.POLISHED_DEEPSLATE_SLAB, ItemsLGM.DEEPSLATE_MORTAR);
+        stoneMortar(recipes, path, Items.GRANITE, Items.POLISHED_GRANITE_SLAB, ItemsLGM.GRANITE_MORTAR);
+        stoneMortar(recipes, path, Items.DIORITE, Items.POLISHED_DIORITE_SLAB, ItemsLGM.DIORITE_MORTAR);
+        stoneMortar(recipes, path, Items.ANDESITE, Items.POLISHED_ANDESITE_SLAB, ItemsLGM.ANDESITE_MORTAR);
+        stoneMortar(recipes, path, Items.TUFF, Items.POLISHED_TUFF_SLAB, ItemsLGM.TUFF_MORTAR);
+        stoneMortar(recipes, path, Items.BLACKSTONE, Items.POLISHED_BLACKSTONE_SLAB, ItemsLGM.BLACKSTONE_MORTAR);
         put(recipes, path, shaped(RecipeCategory.TOOLS, ItemsLGM.WOODEN_PESTLE).pattern("P").pattern("S").define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN).unlockedBy("has_planks", has(ItemTags.PLANKS)));
     }
 
@@ -90,12 +95,12 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
 
     private void grinding(Map<RecipeBuilder, String> recipes, String path) {
         put(recipes, path, grinding(ItemsLGM.STONE_COMPOUND)
-                .requires(Tags.Items.STONES, 4)
-                .requires(Tags.Items.NUGGETS_IRON)
+                .requires(ItemTags.STONE_TOOL_MATERIALS, 4)
+                .requires(Tags.Items.NUGGETS)
                 .hits(40));
         put(recipes, path, grinding(ItemsLGM.STONE_COMPOUND)
-                .requires(Tags.Items.STONES, 2)
-                .requires(Tags.Items.NUGGETS_IRON)
+                .requires(ItemTags.STONE_TOOL_MATERIALS, 2)
+                .requires(Tags.Items.NUGGETS)
                 .requireStone()
                 .hits(20),
                 "stone_compound_better");

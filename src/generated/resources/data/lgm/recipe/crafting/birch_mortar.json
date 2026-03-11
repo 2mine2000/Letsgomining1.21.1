@@ -4,10 +4,10 @@
   "group": "mortar",
   "key": {
     "B": {
-      "item": "minecraft:bamboo_planks"
+      "item": "minecraft:stripped_birch_log"
     },
     "S": {
-      "item": "minecraft:bamboo_slab"
+      "item": "minecraft:birch_slab"
     }
   },
   "pattern": [

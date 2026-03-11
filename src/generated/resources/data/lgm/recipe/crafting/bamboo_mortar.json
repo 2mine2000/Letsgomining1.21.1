@@ -4,7 +4,7 @@
   "group": "mortar",
   "key": {
     "B": {
-      "item": "minecraft:bamboo_planks"
+      "item": "minecraft:stripped_bamboo_block"
     },
     "S": {
       "item": "minecraft:bamboo_slab"

@@ -4,7 +4,7 @@
   "group": "mortar",
   "key": {
     "B": {
-      "item": "minecraft:warped_planks"
+      "item": "minecraft:stripped_warped_stem"
     },
     "S": {
       "item": "minecraft:warped_slab"

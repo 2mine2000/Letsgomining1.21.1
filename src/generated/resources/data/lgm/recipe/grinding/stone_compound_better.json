@@ -3,13 +3,13 @@
   "hits": 20,
   "ingredients": [
     {
-      "tag": "c:stones"
+      "tag": "minecraft:stone_tool_materials"
     },
     {
-      "tag": "c:stones"
+      "tag": "minecraft:stone_tool_materials"
     },
     {
-      "tag": "c:nuggets/iron"
+      "tag": "c:nuggets"
     }
   ],
   "require_stone": true,
