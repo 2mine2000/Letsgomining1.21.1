@@ -78,23 +78,28 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
 
     //TOOLS
     private void enchantableVanishing(Tag<Item> tag) {
-        tag.add(ItemsLGM.WOODEN_PESTLE);
+        this.pestle(tag);
     }
 
     private void enchantableDurability(Tag<Item> tag) {
-        tag.add(ItemsLGM.WOODEN_PESTLE);
+        this.pestle(tag);
     }
 
     private void enchantables(Tag<Item> tag) {
-        tag.add(ItemsLGM.WOODEN_PESTLE);
+        this.pestle(tag);
     }
 
     private void pestle(Tag<Item> tag) {
         tag.add(ItemsLGM.WOODEN_PESTLE);
+        this.pestleStone(tag);
+    }
+
+    private void pestleStone(Tag<Item> tag){
+        tag.add(ItemsLGM.STONE_PESTLE);
     }
 
     private void tools(Tag<Item> tag) {
-        tag.addTag(ItemTagsLGM.PESTLE);
+        tag.addTag(ItemTagsLGM.C.TOOLS_PESTLE);
     }
 
     //CUSTOM
@@ -110,6 +115,11 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         tag.add(ItemsLGM.BAMBOO_MORTAR);
         tag.add(ItemsLGM.CRIMSON_MORTAR);
         tag.add(ItemsLGM.WARPED_MORTAR);
+        this.mortarStone(tag);
+    }
+
+    private void mortarStone(Tag<Item> tag) {
+        tag.add(ItemsLGM.STONE_MORTAR);
     }
 
     @Override
@@ -138,10 +148,12 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         this.putTag(ItemTags.DURABILITY_ENCHANTABLE, this::enchantableDurability);
         this.putTag(Tags.Items.ENCHANTABLES, this::enchantables);
         this.putTag(ItemTagsLGM.PESTLE, this::pestle);
+        this.putTag(ItemTagsLGM.PESTLE_STONE, this::pestleStone);
         this.putTag(ItemTagsLGM.C.TOOLS_PESTLE, ItemTagsLGM.PESTLE);
         this.putTag(Tags.Items.TOOLS, this::tools);
         //Custom
         this.putTag(ItemTagsLGM.MORTAR, this::mortar);
+        this.putTag(ItemTagsLGM.MORTAR_STONE, this::mortarStone);
     }
 
     private void putTag(TagKey<Item> key, ItemLike item) {

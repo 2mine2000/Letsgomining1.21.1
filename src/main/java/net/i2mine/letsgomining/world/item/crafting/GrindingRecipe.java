@@ -22,6 +22,7 @@ public final class GrindingRecipe implements Recipe<GrindingInput> {
     private final NonNullList<Ingredient> ingredients;
     private final int hits;
     private final boolean requireStone;
+    private final boolean needsStoneMortar;
     private final ItemStack result;
     private final boolean isSimple;
 
@@ -29,18 +30,19 @@ public final class GrindingRecipe implements Recipe<GrindingInput> {
         this.ingredients = ingredients;
         this.hits = hits;
         this.requireStone = requireStone;
+        this.needsStoneMortar = requireStone || ingredients.size() > MortarBlock.WOODEN_SIZE;
         this.result = result;
         this.isSimple = ingredients.stream().allMatch(Ingredient::isSimple);
     }
 
     @Override
     public @NotNull NonNullList<Ingredient> getIngredients() {
-        return NonNullList.copyOf(this.ingredients);
+        return this.ingredients;
     }
 
     @Override
     public boolean matches(GrindingInput input, @NotNull Level level) {
-        if (input.ingredientCount() != this.ingredients.size() || ((this.requireStone || input.ingredientCount() > MortarBlock.WOODEN_SIZE) && !input.isStone())) return false;
+        if (input.ingredientCount() != this.ingredients.size()) return false;
         if (!this.isSimple) {
             List<ItemStack> nonEmptyItems = new ArrayList<>(input.ingredientCount());
             for (ItemStack stack : input.items())
@@ -83,6 +85,10 @@ public final class GrindingRecipe implements Recipe<GrindingInput> {
 
     public boolean isStoneRequired() {
         return requireStone;
+    }
+
+    public boolean needsStoneMortar() {
+        return this.needsStoneMortar;
     }
 
     public ItemStack getResult() {

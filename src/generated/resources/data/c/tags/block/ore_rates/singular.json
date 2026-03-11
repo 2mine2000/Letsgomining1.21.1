@@ -1,6 +1,6 @@
 {
   "values": [
-    "#lgm:emberium_ores",
-    "#lgm:examplite_ores"
+    "#c:ores/emberium",
+    "#c:ores/examplite"
   ]
 }

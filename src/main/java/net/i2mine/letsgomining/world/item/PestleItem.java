@@ -22,8 +22,8 @@ public class PestleItem extends TieredItem {
     }
 
     @Override
-    public boolean canAttackBlock(BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player) {
-        return !state.is(BlockTagsLGM.MORTAR);
+    public boolean canAttackBlock(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player) {
+        return !player.isCreative() || !state.is(BlockTagsLGM.MORTAR);
     }
 
     public boolean isStone() {

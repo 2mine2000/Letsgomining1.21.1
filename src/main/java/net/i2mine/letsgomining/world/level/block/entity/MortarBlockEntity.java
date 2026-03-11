@@ -35,6 +35,7 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
     private int hits = 0;
     private int maxHits = 0;
     private boolean requireStone = false;
+    private boolean forceTakeItem = false;
 
     public MortarBlockEntity(BlockPos pos, BlockState blockState) {
         super(BlockEntityTypesLGM.MORTAR.get(), pos, blockState);
@@ -83,6 +84,7 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
         this.hits = tag.getInt("PerformedHits");
         this.maxHits = tag.getInt("NeededHits");
         this.requireStone = tag.getBoolean("RequireStonePestle");
+        this.forceTakeItem = tag.getBoolean("HasRecipeResult");
     }
 
     @Override
@@ -92,6 +94,7 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
         tag.putInt("PerformedHits", this.hits);
         tag.putInt("NeededHits", this.maxHits);
         tag.putBoolean("RequireStonePestle", this.requireStone);
+        tag.putBoolean("HasRecipeResult", this.forceTakeItem);
     }
 
     @Override
@@ -122,16 +125,20 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
     public void updateRecipeData() {
         this.hits = 0;
         if (this.level != null && this.getBlockState().getBlock() instanceof MortarBlock mortar) {
-            System.out.println(this.getItems());
-            System.out.println(mortar.isStone());
-            Optional<RecipeHolder<GrindingRecipe>> optionalRecipeHolder = this.quickCheck.getRecipeFor(new GrindingInput(this.getItems(), mortar.isStone()), this.level);
+            Optional<RecipeHolder<GrindingRecipe>> optionalRecipeHolder = this.quickCheck.getRecipeFor(new GrindingInput(this.getItems()), this.level);
+
             if (optionalRecipeHolder.isPresent()) {
                 RecipeHolder<GrindingRecipe> recipeHolder = optionalRecipeHolder.get();
                 GrindingRecipe recipe = recipeHolder.value();
 
-                this.maxHits = recipe.getNeededHits();
-                this.requireStone = recipe.isStoneRequired();
-                return;
+                if (!recipe.needsStoneMortar() || mortar.isStone()) {
+                    this.level.playSound(null, this.getBlockPos(), SoundEvents.ENDER_EYE_DEATH, SoundSource.BLOCKS, 1, 2);
+                    this.maxHits = recipe.getNeededHits();
+                    this.requireStone = recipe.isStoneRequired();
+                    this.markUpdated();
+                    return;
+                }
+
             }
         }
         this.maxHits = 0;
@@ -141,20 +148,30 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
 
     public void updateRecipe(Player player, Level level, ItemStack pestle, boolean isPestleStone, boolean isMortarStone) {
         if (level != null) {
-            if (this.requireStone && isPestleStone) {
-                pestle.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+            if (!this.requireStone || isPestleStone && isMortarStone) {
                 this.hits++;
-                if (this.hits >= this.maxHits) {
-                    Optional<RecipeHolder<GrindingRecipe>> optionalRecipeHolder = this.quickCheck.getRecipeFor(new GrindingInput(this.getItems(), isMortarStone), level);
+                boolean finished = this.hits >= this.maxHits;
+                if (finished) {
+                    Optional<RecipeHolder<GrindingRecipe>> optionalRecipeHolder = this.quickCheck.getRecipeFor(new GrindingInput(this.getItems()), level);
                     if (optionalRecipeHolder.isPresent()) {
                         this.hits = 0;
                         this.items.clear();
                         GrindingRecipe recipe = optionalRecipeHolder.get().value();
                         this.items.insertItem(0, recipe.getResult().copy());
-                        level.playSound(null, this.getBlockPos(), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS);
+                        level.playSound(null, this.getBlockPos(), SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, 1, 0.8f);
+                        pestle.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+                        this.forceTakeItem = true;
                     }
 
-                }this.markUpdated();
+                }else {
+                    level.playSound(null, this.getBlockPos(), SoundEvents.CANDLE_PLACE, SoundSource.BLOCKS, 1, 0.75f);
+                    float proba = 0.33f;
+                    if (isMortarStone) proba -= 0.05f;
+                    if (isPestleStone) proba -= 0.08f;
+                    if (level.getRandom().nextFloat() <  proba)
+                        pestle.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+                }
+                this.markUpdated();
             }
         }
     }
@@ -165,4 +182,12 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
             this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
     }
 
+    public boolean hasRecipeResult() {
+        return this.forceTakeItem;
+    }
+
+    public void markRecipeResultAsTaken() {
+        this.forceTakeItem = false;
+        this.markUpdated();
+    }
 }

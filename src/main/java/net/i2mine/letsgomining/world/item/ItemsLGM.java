@@ -19,7 +19,6 @@ public class ItemsLGM {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(LGM.MODID);
 
     //ITEMS
-    public static final DeferredItem<Item> EXAMPLE_ITEM = register("example_item", prop().food(food(f -> f.alwaysEdible().nutrition(1).saturationModifier(2f))));
     public static final DeferredItem<Item> RAW_EXAMPLITE = register("raw_examplite");
     public static final DeferredItem<Item> EXAMPLITE_CRYSTAL = register("examplite_crystal");
     public static final DeferredItem<Item> EMBERIUM_INGOT = register("emberium_ingot", prop().fireResistant());
@@ -27,9 +26,10 @@ public class ItemsLGM {
     public static final DeferredItem<Item> EMBERIUM_INGOT_HOT = register("emberium_ingot_hot", prop().fireResistant());
     public static final DeferredItem<Item> RAW_EMBERIUM = register("raw_emberium", prop().fireResistant());
     public static final DeferredItem<PestleItem> WOODEN_PESTLE = register("wooden_pestle", ()->new PestleItem(Tiers.WOOD, prop()));
+    public static final DeferredItem<PestleItem> STONE_PESTLE = register("stone_pestle", ()->new PestleItem(Tiers.STONE, prop(), true));
+    public static final DeferredItem<Item> STONE_COMPOUND = register("stone_compound");
 
     //BLOCKS
-    public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = registerBlock(BlocksLGM.EXAMPLE_BLOCK);
     public static final DeferredItem<BlockItem> EXAMPLITE_ORE = registerBlock(BlocksLGM.EXAMPLITE_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_EXAMPLITE_ORE = registerBlock(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE);
 

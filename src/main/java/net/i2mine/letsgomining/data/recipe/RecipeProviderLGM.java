@@ -37,7 +37,7 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
         mortar(recipes, path, Items.BAMBOO_PLANKS, Items.BAMBOO_SLAB, ItemsLGM.BAMBOO_MORTAR);
         mortar(recipes, path, Items.CRIMSON_PLANKS, Items.CRIMSON_SLAB, ItemsLGM.CRIMSON_MORTAR);
         mortar(recipes, path, Items.WARPED_PLANKS, Items.WARPED_SLAB, ItemsLGM.WARPED_MORTAR);
-        mortar(recipes, path, Items.STONE, Items.STONE_SLAB, ItemsLGM.STONE_MORTAR);
+        stoneMortar(recipes, path, Items.STONE, Items.STONE_SLAB, ItemsLGM.STONE_MORTAR);
         put(recipes, path, shaped(RecipeCategory.TOOLS, ItemsLGM.WOODEN_PESTLE).pattern("P").pattern("S").define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN).unlockedBy("has_planks", has(ItemTags.PLANKS)));
     }
 
@@ -88,6 +88,37 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
                 .time(240));
     }
 
+    private void grinding(Map<RecipeBuilder, String> recipes, String path) {
+        put(recipes, path, grinding(ItemsLGM.STONE_COMPOUND)
+                .requires(Tags.Items.STONES, 4)
+                .requires(Tags.Items.NUGGETS_IRON)
+                .hits(40));
+        put(recipes, path, grinding(ItemsLGM.STONE_COMPOUND)
+                .requires(Tags.Items.STONES, 2)
+                .requires(Tags.Items.NUGGETS_IRON)
+                .requireStone()
+                .hits(20),
+                "stone_compound_better");
+        put(recipes, path, grinding(ItemsLGM.STONE_PESTLE)
+                .requires(ItemsLGM.STONE_COMPOUND, 4)
+                .requires(ItemTags.STONE_BUTTONS, 2)
+                .hits(60));
+        put(recipes, path, grinding(ItemsLGM.STONE_PESTLE)
+                .requires(ItemsLGM.STONE_COMPOUND, 2)
+                .requires(ItemTags.STONE_BUTTONS)
+                .requireStone()
+                .hits(30),
+                "stone_pestle_better");
+
+        put(recipes, path, grinding(Items.SLIME_BALL)
+                .requires(Tags.Items.CROPS_WHEAT).requires(Items.KELP).requires(Tags.Items.EGGS)
+                .hits(12));
+        put(recipes, path, grinding(Items.GUNPOWDER, 2)
+                .requires(Tags.Items.DUSTS_REDSTONE, 2).requires(Items.BONE_MEAL, 2).requires(ItemTags.COALS)
+                .requireStone()
+                .hits(24));
+    }
+
     @Override
     protected void buildRecipes(@NotNull RecipeOutput recipeOutput) {
         Map<RecipeBuilder, String> recipes = new HashMap<>();
@@ -95,6 +126,7 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
         this.smelting(recipes, "smelting");
         this.blasting(recipes, "blasting");
         this.submerging(recipes, "submerging");
+        this.grinding(recipes, "grinding");
         for (RecipeBuilder builder : recipes.keySet()) {
             String id = recipes.get(builder);
             if (id.isEmpty()) builder.save(recipeOutput);
@@ -108,6 +140,14 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
         put(recipes, path, shaped(RecipeCategory.MISC, out)
                 .pattern("S S").pattern("BSB")
                 .define('S', slab).define('B', block)
+                .group("mortar")
+                .unlockedBy("has_" + BuiltInRegistries.ITEM.getKey(block.asItem()).getPath(), has(block)));
+    }
+
+    private static void stoneMortar(Map<RecipeBuilder, String> recipes, String path, ItemLike block, ItemLike slab, ItemLike out) {
+        put(recipes, path, shaped(RecipeCategory.MISC, out)
+                .pattern("SCS").pattern("BSB")
+                .define('S', slab).define('C', ItemsLGM.STONE_COMPOUND).define('B', block)
                 .group("mortar")
                 .unlockedBy("has_" + BuiltInRegistries.ITEM.getKey(block.asItem()).getPath(), has(block)));
     }
@@ -139,20 +179,12 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
         return ShapedRecipeBuilder.shaped(category, result, count);
     }
 
-    private static ShapedRecipeBuilder shaped(RecipeCategory category, ItemStack result) {
-        return ShapedRecipeBuilder.shaped(category, result);
-    }
-
     private static ShapelessRecipeBuilder shapeless(RecipeCategory category, ItemLike result) {
         return ShapelessRecipeBuilder.shapeless(category, result);
     }
 
     private static ShapelessRecipeBuilder shapeless(RecipeCategory category, ItemLike result, int count) {
         return ShapelessRecipeBuilder.shapeless(category, result, count);
-    }
-
-    private static ShapelessRecipeBuilder shapeless(RecipeCategory category, ItemStack result) {
-        return ShapelessRecipeBuilder.shapeless(category, result);
     }
 
     private static SimpleCookingRecipeBuilder smelting(Ingredient input, RecipeCategory category, ItemLike result, int time, float xp) {
@@ -171,8 +203,12 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
         return SubmergingRecipeBuilder.submerging(input, result, count);
     }
 
-    public static SubmergingRecipeBuilder submerging(Ingredient input, ItemStack result) {
-        return SubmergingRecipeBuilder.submerging(input, result);
+    private static GrindingRecipeBuilder grinding(ItemLike result) {
+        return GrindingRecipeBuilder.grinding(result);
+    }
+
+    public static GrindingRecipeBuilder grinding(ItemLike result, int count) {
+        return GrindingRecipeBuilder.grinding(result, count);
     }
 
     private static String getDefaultRecipeId(ItemLike itemLike) {

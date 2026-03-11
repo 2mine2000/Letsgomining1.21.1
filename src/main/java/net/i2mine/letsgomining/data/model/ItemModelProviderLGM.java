@@ -14,7 +14,6 @@ public class ItemModelProviderLGM extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-        this.basicItem(ItemsLGM.EXAMPLE_ITEM);
         this.basicItem(ItemsLGM.RAW_EXAMPLITE);
         this.basicItem(ItemsLGM.EXAMPLITE_CRYSTAL);
         this.basicItem(ItemsLGM.EMBERIUM_INGOT);
@@ -22,6 +21,8 @@ public class ItemModelProviderLGM extends ItemModelProvider {
         this.basicItem(ItemsLGM.EMBERIUM_INGOT_HOT);
         this.basicItem(ItemsLGM.RAW_EMBERIUM);
         this.handheldItem(ItemsLGM.WOODEN_PESTLE);
+        this.handheldItem(ItemsLGM.STONE_PESTLE);
+        this.basicItem(ItemsLGM.STONE_COMPOUND);
 
     }
 

@@ -10,6 +10,7 @@ public class BlockTagsLGM {
     public static TagKey<Block> EXAMPLITE_ORES = bind("examplite_ores");
     public static TagKey<Block> EMBERIUM_ORES = bind("emberium_ores");
     public static TagKey<Block> MORTAR = bind("mortar");
+    public static TagKey<Block> MORTAR_STONE = bind("mortar_stone");
 
     public static class C {
         public static TagKey<Block> ORES_EXAMPLITE = bind("ores/examplite");

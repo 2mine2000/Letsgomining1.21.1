@@ -1,0 +1,28 @@
+{
+  "type": "lgm:grinding",
+  "hits": 60,
+  "ingredients": [
+    {
+      "item": "lgm:stone_compound"
+    },
+    {
+      "item": "lgm:stone_compound"
+    },
+    {
+      "item": "lgm:stone_compound"
+    },
+    {
+      "item": "lgm:stone_compound"
+    },
+    {
+      "tag": "minecraft:stone_buttons"
+    },
+    {
+      "tag": "minecraft:stone_buttons"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lgm:stone_pestle"
+  }
+}

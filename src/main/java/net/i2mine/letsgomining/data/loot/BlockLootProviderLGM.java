@@ -23,7 +23,6 @@ public class BlockLootProviderLGM extends BlockLootSubProvider {
     }
 
     private void selfDropping(Set<DeferredBlock<?>> blocks) {
-        blocks.add(BlocksLGM.EXAMPLE_BLOCK);
         blocks.add(BlocksLGM.OAK_MORTAR);
         blocks.add(BlocksLGM.SPRUCE_MORTAR);
         blocks.add(BlocksLGM.BIRCH_MORTAR);

@@ -24,17 +24,17 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
 
     //BREAKING
     private void mineableWithPickaxe(Tag<Block> tag) {
-        tag.add(BlocksLGM.EXAMPLE_BLOCK);
         this.exampliteOres(tag);
         this.emberiumOres(tag);
+        this.mortarStone(tag);
     }
 
     private void mineableWithAxe(Tag<Block> tag) {
-        this.mortar(tag);
+        this.mortarWooden(tag);
     }
 
     private void needsStoneTool(Tag<Block> tag) {
-        tag.add(BlocksLGM.EXAMPLE_BLOCK);
+
     }
 
     private void needsIronTool(Tag<Block> tag) {
@@ -68,13 +68,13 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
     }
 
     private void ores(Tag<Block> tag) {
-        tag.addTag(BlockTagsLGM.EXAMPLITE_ORES);
-        tag.addTag(BlockTagsLGM.EMBERIUM_ORES);
+        tag.addTag(BlockTagsLGM.C.ORES_EXAMPLITE);
+        tag.addTag(BlockTagsLGM.C.ORES_EMBERIUM);
     }
 
     private void oreRatesSingular(Tag<Block> tag) {
-        tag.addTag(BlockTagsLGM.EXAMPLITE_ORES);
-        tag.addTag(BlockTagsLGM.EMBERIUM_ORES);
+        tag.addTag(BlockTagsLGM.C.ORES_EXAMPLITE);
+        tag.addTag(BlockTagsLGM.C.ORES_EMBERIUM);
     }
 
     private void overworldCarverReplaceables(Tag<Block> tag) {
@@ -89,7 +89,7 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
     }
 
     //CUSTOM
-    private void mortar(Tag<Block> tag) {
+    private void mortarWooden(Tag<Block> tag) {
         tag.add(BlocksLGM.OAK_MORTAR);
         tag.add(BlocksLGM.SPRUCE_MORTAR);
         tag.add(BlocksLGM.BIRCH_MORTAR);
@@ -101,6 +101,15 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
         tag.add(BlocksLGM.BAMBOO_MORTAR);
         tag.add(BlocksLGM.CRIMSON_MORTAR);
         tag.add(BlocksLGM.WARPED_MORTAR);
+    }
+
+    private void mortar(Tag<Block> tag) {
+        this.mortarWooden(tag);
+        this.mortarStone(tag);
+    }
+
+    private void mortarStone(Tag<Block> tag) {
+        tag.add(BlocksLGM.STONE_MORTAR);
     }
 
     @Override
@@ -126,6 +135,7 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
         this.putTag(BlockTags.SNAPS_GOAT_HORN, this::snapsGoatHorn);
         //CUSTOM
         this.putTag(BlockTagsLGM.MORTAR, this::mortar);
+        this.putTag(BlockTagsLGM.MORTAR_STONE, this::mortarStone);
     }
 
     private void putTag(TagKey<Block> key, DeferredBlock<?> block) {

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "lgm:item/example_item"
+    "layer0": "lgm:item/stone_compound"
   }
 }

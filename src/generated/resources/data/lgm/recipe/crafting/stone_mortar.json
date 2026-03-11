@@ -6,12 +6,15 @@
     "B": {
       "item": "minecraft:stone"
     },
+    "C": {
+      "item": "lgm:stone_compound"
+    },
     "S": {
       "item": "minecraft:stone_slab"
     }
   },
   "pattern": [
-    "S S",
+    "SCS",
     "BSB"
   ],
   "result": {

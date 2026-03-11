@@ -1,0 +1,20 @@
+{
+  "type": "lgm:grinding",
+  "hits": 20,
+  "ingredients": [
+    {
+      "tag": "c:stones"
+    },
+    {
+      "tag": "c:stones"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "require_stone": true,
+  "result": {
+    "count": 1,
+    "id": "lgm:stone_compound"
+  }
+}

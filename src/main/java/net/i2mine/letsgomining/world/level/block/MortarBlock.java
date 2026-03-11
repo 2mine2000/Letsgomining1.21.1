@@ -36,7 +36,7 @@ public class MortarBlock extends BaseEntityBlock {
     public static final MapCodec<MortarBlock> CODEC = simpleCodec(MortarBlock::new);
     protected static final VoxelShape MORTAR_AABB = box(3, 0, 3, 13, 7, 13);
 
-    public final boolean isStone;
+    private final boolean isStone;
 
     @Override
     protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
@@ -78,7 +78,7 @@ public class MortarBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected void attack(BlockState state, Level level, BlockPos pos, Player player) {
+    protected void attack(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player) {
         if (!level.isClientSide) {
             ItemStack itemStack = player.getItemInHand(InteractionHand.MAIN_HAND);
             if (level.getBlockEntity(pos) instanceof MortarBlockEntity mortar && itemStack.getItem() instanceof PestleItem pestle)
@@ -89,7 +89,7 @@ public class MortarBlock extends BaseEntityBlock {
     @Override
     protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack stack, @NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof MortarBlockEntity mortar) {
-            if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (stack.isEmpty() || mortar.hasRecipeResult()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             return placeItem(level, pos, player, stack, mortar) ? ItemInteractionResult.sidedSuccess(level.isClientSide) : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
@@ -142,6 +142,9 @@ public class MortarBlock extends BaseEntityBlock {
                     if (!player.getInventory().add(itemStack))
                         player.drop(itemStack, false);
                     level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS);
+                    if (mortar.hasRecipeResult()) {
+                        mortar.markRecipeResultAsTaken();
+                    }
                     return;
                 }
             }

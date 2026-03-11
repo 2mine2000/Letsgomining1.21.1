@@ -10,13 +10,11 @@ import java.util.Objects;
 
 public final class GrindingInput implements RecipeInput {
     private final List<ItemStack> items;
-    private final boolean isStone;
     private final StackedContents stackedContents = new StackedContents();
     private final int ingredientCount;
 
-    public GrindingInput(List<ItemStack> items, boolean isStone) {
+    public GrindingInput(List<ItemStack> items) {
         this.items = items;
-        this.isStone = isStone;
 
         int i = 0;
         for (ItemStack stack : items) {
@@ -54,30 +52,4 @@ public final class GrindingInput implements RecipeInput {
     public int ingredientCount() {
         return this.ingredientCount;
     }
-
-    public boolean isStone() {
-        return isStone;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) return true;
-        if (obj == null || obj.getClass() != this.getClass()) return false;
-        var that = (GrindingInput) obj;
-        return Objects.equals(this.items, that.items) &&
-                this.isStone == that.isStone;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(items, isStone);
-    }
-
-    @Override
-    public String toString() {
-        return "GrindingInput[" +
-                "items=" + items + ", " +
-                "isStone=" + isStone + ']';
-    }
-
 }

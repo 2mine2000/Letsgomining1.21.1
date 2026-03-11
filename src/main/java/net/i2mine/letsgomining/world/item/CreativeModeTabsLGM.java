@@ -16,8 +16,7 @@ import java.util.function.Supplier;
 public class CreativeModeTabsLGM {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, LGM.MODID);
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> LGM_TAB = register("lgm", ItemsLGM.EXAMPLE_ITEM, (parameters, output) -> {
-        output.accept(ItemsLGM.EXAMPLE_ITEM);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> LGM_TAB = register("lgm", ItemsLGM.EMBERIUM_INGOT, (parameters, output) -> {
         output.accept(ItemsLGM.EXAMPLITE_ORE);
         output.accept(ItemsLGM.DEEPSLATE_EXAMPLITE_ORE);
         output.accept(ItemsLGM.RAW_EXAMPLITE);
@@ -39,14 +38,17 @@ public class CreativeModeTabsLGM {
         output.accept(ItemsLGM.BAMBOO_MORTAR);
         output.accept(ItemsLGM.CRIMSON_MORTAR);
         output.accept(ItemsLGM.WARPED_MORTAR);
+        output.accept(ItemsLGM.STONE_MORTAR);
         output.accept(ItemsLGM.WOODEN_PESTLE);
+        output.accept(ItemsLGM.STONE_PESTLE);
+        output.accept(ItemsLGM.STONE_COMPOUND);
     });
 
 
     //ADD TO EXISTING TABS
 
     public static void addBuildingBlocks(BuildCreativeModeTabContentsEvent event) {
-        event.accept(ItemsLGM.EXAMPLE_BLOCK_ITEM);
+
     }
 
 

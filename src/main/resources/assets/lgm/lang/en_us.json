@@ -2,7 +2,6 @@
   "block.lgm.deepslate_emberium_ore": "Deepslate Emberium Ore",
   "block.lgm.deepslate_examplite_ore": "Deepslate Examplite Ore",
   "block.lgm.emberium_ore": "Emberium Ore",
-  "block.lgm.example_block": "Example Block",
   "block.lgm.examplite_ore": "Examplite Ore",
   "block.lgm.oak_mortar": "Oak Mortar",
   "block.lgm.spruce_mortar": "Spruce Mortar",
@@ -15,11 +14,13 @@
   "block.lgm.bamboo_mortar": "Bamboo Mortar",
   "block.lgm.crimson_mortar": "Crimson Mortar",
   "block.lgm.warped_mortar": "Warped Mortar",
+  "block.lgm.stone_mortar": "Stone Mortar",
   "item.lgm.emberium_ingot": "Emberium Ingot",
+  "item.lgm.stone_compound": "Stone Compound",
   "item.lgm.wooden_pestle": "Wooden Pestle",
+  "item.lgm.stone_pestle": "Stone Pestle",
   "item.lgm.emberium_ingot_cold": "Cold Emberium Ingot",
   "item.lgm.emberium_ingot_hot": "Hot Emberium Ingot",
-  "item.lgm.example_item": "Example Item",
   "item.lgm.examplite_crystal": "Examplite Crystal",
   "item.lgm.raw_emberium": "Raw Emberium",
   "item.lgm.raw_examplite": "Raw Examplite",
@@ -28,5 +29,7 @@
   "recipe.lgm.submerging.display": "%s  %s",
   "recipe.lgm.submerging.no_time": "Instant",
   "recipe.lgm.submerging.probability": "%s%%",
-  "recipe.lgm.submerging.seconds": "%ss"
+  "recipe.lgm.submerging.seconds": "%ss",
+  "recipe.lgm.grinding": "Grinding",
+  "recipe.lgm.grinding.hits": "%s hits"
 }
