@@ -10,6 +10,8 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -36,7 +38,10 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
     private final ItemStackHandler items;
     private int hits = 0;
     private boolean forceTakeItem = false;
-    private final NonNullList<Vec3> visualItemPosition;
+    private final NonNullList<Vec3> visualItemPoses;
+    public static final Vec3 DEFAULT_ITEM_POSE = new Vec3(0.5, 0.5, 0);
+    public static final float MIN_DISPLAY_POS = 5f/16f + 0.05f;
+    public static final float MAX_DISPLAY_POS = 1-MIN_DISPLAY_POS;
 
     public MortarBlockEntity(BlockPos pos, BlockState blockState) {
         super(BlockEntityTypesLGM.MORTAR.get(), pos, blockState);
@@ -50,11 +55,11 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
             @Override
             protected void onContentsChanged(int slot) {
                 MortarBlockEntity.this.detectRecipe();
-                MortarBlockEntity.this.markUpdatedContent();
+                MortarBlockEntity.this.markUpdatedContent(slot);
             }
         };
 
-        this.visualItemPosition = NonNullList.withSize(size, Vec3.ZERO);
+        this.visualItemPoses = NonNullList.withSize(size, DEFAULT_ITEM_POSE);
     }
 
     @Override
@@ -88,7 +93,13 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
         this.items.loadAll(tag, registries);
         this.hits = tag.getInt("PerformedHits");
         this.forceTakeItem = tag.getBoolean("HasRecipeResult");
-        //TODO Read item poses
+
+        this.visualItemPoses.clear();
+        ListTag itemDisplays = tag.getList("ItemDisplays", Tag.TAG_COMPOUND);
+        for (int i = 0; i < itemDisplays.size(); i++) {
+            CompoundTag pose = itemDisplays.getCompound(i);
+            this.visualItemPoses.set(i, new Vec3(pose.getDouble("x"), pose.getDouble("z"), pose.getDouble("angleDeg")));
+        }
     }
 
     @Override
@@ -97,7 +108,16 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
         this.items.saveAll(tag, registries);
         tag.putInt("PerformedHits", this.hits);
         tag.putBoolean("HasRecipeResult", this.forceTakeItem);
-        //TODO Write item poses
+
+        ListTag itemDisplays = new ListTag();
+        for (Vec3 pose : this.visualItemPoses) {
+            CompoundTag poseTag = new CompoundTag();
+            poseTag.putFloat("x", (float) pose.x);
+            poseTag.putFloat("z", (float) pose.y);
+            poseTag.putFloat("angleDeg", (float) pose.z);
+            itemDisplays.add(poseTag);
+        }
+        tag.put("ItemDisplays", itemDisplays);
     }
 
     @Override
@@ -107,11 +127,8 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
 
     @Override
     public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider registries) {
-        CompoundTag compoundTag = new CompoundTag();
-        this.items.saveAll(compoundTag, registries);
-        return compoundTag;
+        return saveWithoutMetadata(registries);
     }
-
 
     @Override
     protected void applyImplicitComponents(@NotNull DataComponentInput componentInput) {
@@ -155,13 +172,13 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
                         this.forceTakeItem = true;
                     }else {
                         level.playSound(null, this.getBlockPos(), SoundEvents.CANDLE_PLACE, SoundSource.BLOCKS, 1, 0.75f);
-                        float proba = 0.33f;
+                        float proba = 0.28f;
                         if (isMortarStone) proba -= 0.05f;
                         if (isPestleStone) proba -= 0.08f;
                         if (level.getRandom().nextFloat() <  proba)
                             pestle.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
                     }
-                    this.markUpdatedContent();
+                    this.markUpdatedContentAll();
                 }
             }else {
                 this.hits = 0;
@@ -182,32 +199,50 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
 
     public void markRecipeResultAsTaken() {
         this.forceTakeItem = false;
-        this.markUpdatedContent();
+        this.markUpdatedContentAll();
     }
 
-    private void markUpdatedContent() {
+    private void markUpdatedContentAll() {
+        this.rerollItemRenderPoses();
         this.markUpdated();
-        this.updateItemsRenderPose();
     }
 
-    public void updateItemsRenderPose() {
-        float min = 0.3125f;
-        float max = 0.6865f;
-        if (this.level == null || !this.level.isClientSide) return;
+    private void markUpdatedContent(int slot) {
+        this.rerollItemRenderPose(slot);
+        this.markUpdated();
+    }
+
+    public void rerollItemRenderPoses() {
+        if (this.level == null || this.level.isClientSide) return;
         RandomSource random = this.level.getRandom();
-        for (int i = 0; i < this.visualItemPosition.size(); i++) {
+        for (int i = 0; i < this.visualItemPoses.size(); i++) {
             if (this.items.getStackInSlot(i).isEmpty())
-                this.visualItemPosition.set(i, Vec3.ZERO);
+                this.visualItemPoses.set(i, DEFAULT_ITEM_POSE);
             else {
-                float x = min + random.nextFloat() * (max - min);
-                float y = min + random.nextFloat() * (max - min);
+                float x = MIN_DISPLAY_POS + random.nextFloat() * (MAX_DISPLAY_POS - MIN_DISPLAY_POS);
+                float z = MIN_DISPLAY_POS + random.nextFloat() * (MAX_DISPLAY_POS - MIN_DISPLAY_POS);
                 float rot = random.nextFloat() * 360f;
-                this.visualItemPosition.set(i, new Vec3(x, y, rot));
+                this.visualItemPoses.set(i, new Vec3(x, z, rot));
             }
         }
     }
 
-    public NonNullList<Vec3> getItemsRenderPose() {
-        return this.visualItemPosition;
+    public void rerollItemRenderPose(int slot) {
+        if (this.level == null || this.level.isClientSide) return;
+        if (this.items.getStackInSlot(slot).isEmpty())
+            this.visualItemPoses.set(slot, DEFAULT_ITEM_POSE);
+        else {
+            RandomSource random = this.level.getRandom();
+            float x = MIN_DISPLAY_POS + random.nextFloat() * (MAX_DISPLAY_POS - MIN_DISPLAY_POS);
+            float z = MIN_DISPLAY_POS + random.nextFloat() * (MAX_DISPLAY_POS - MIN_DISPLAY_POS);
+            float rot = random.nextFloat() * 360f;
+            this.visualItemPoses.set(slot, new Vec3(x, z, rot));
+        }
+
+
+    }
+
+    public NonNullList<Vec3> getItemRenderPoses() {
+        return this.visualItemPoses;
     }
 }
