@@ -15,6 +15,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -33,23 +35,26 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
     private final RecipeManager.CachedCheck<GrindingInput, GrindingRecipe> quickCheck;
     private final ItemStackHandler items;
     private int hits = 0;
-    private int maxHits = 0;
-    private boolean requireStone = false;
     private boolean forceTakeItem = false;
+    private final NonNullList<Vec3> visualItemPosition;
 
     public MortarBlockEntity(BlockPos pos, BlockState blockState) {
         super(BlockEntityTypesLGM.MORTAR.get(), pos, blockState);
         this.quickCheck = RecipeManager.createCheck(RecipesLGM.GRINDING.get());
+
         int size = MortarBlock.WOODEN_SIZE;
         if (blockState.getBlock() instanceof MortarBlock mortar && mortar.isStone())
             size = MortarBlock.STONE_SIZE;
+
         this.items = new ItemStackHandler(size, this) {
             @Override
             protected void onContentsChanged(int slot) {
-                MortarBlockEntity.this.updateRecipeData();
-                super.onContentsChanged(slot);
+                MortarBlockEntity.this.detectRecipe();
+                MortarBlockEntity.this.markUpdatedContent();
             }
         };
+
+        this.visualItemPosition = NonNullList.withSize(size, Vec3.ZERO);
     }
 
     @Override
@@ -82,9 +87,8 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
         super.loadAdditional(tag, registries);
         this.items.loadAll(tag, registries);
         this.hits = tag.getInt("PerformedHits");
-        this.maxHits = tag.getInt("NeededHits");
-        this.requireStone = tag.getBoolean("RequireStonePestle");
         this.forceTakeItem = tag.getBoolean("HasRecipeResult");
+        //TODO Read item poses
     }
 
     @Override
@@ -92,9 +96,8 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
         super.saveAdditional(tag, registries);
         this.items.saveAll(tag, registries);
         tag.putInt("PerformedHits", this.hits);
-        tag.putInt("NeededHits", this.maxHits);
-        tag.putBoolean("RequireStonePestle", this.requireStone);
         tag.putBoolean("HasRecipeResult", this.forceTakeItem);
+        //TODO Write item poses
     }
 
     @Override
@@ -122,55 +125,46 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
         components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.items.getItems()));
     }
 
-    public void updateRecipeData() {
+    public void detectRecipe() {
         this.hits = 0;
         if (this.level != null && this.getBlockState().getBlock() instanceof MortarBlock mortar) {
             Optional<RecipeHolder<GrindingRecipe>> optionalRecipeHolder = this.quickCheck.getRecipeFor(new GrindingInput(this.getItems()), this.level);
 
             if (optionalRecipeHolder.isPresent()) {
-                RecipeHolder<GrindingRecipe> recipeHolder = optionalRecipeHolder.get();
-                GrindingRecipe recipe = recipeHolder.value();
-
-                if (!recipe.needsStoneMortar() || mortar.isStone()) {
+                GrindingRecipe recipe = optionalRecipeHolder.get().value();
+                if (!recipe.needsStoneMortar() || mortar.isStone())
                     this.level.playSound(null, this.getBlockPos(), SoundEvents.ENDER_EYE_DEATH, SoundSource.BLOCKS, 1, 2);
-                    this.maxHits = recipe.getNeededHits();
-                    this.requireStone = recipe.isStoneRequired();
-                    this.markUpdated();
-                    return;
-                }
-
             }
         }
-        this.maxHits = 0;
-        this.requireStone = false;
-        this.markUpdated();
     }
 
     public void updateRecipe(Player player, Level level, ItemStack pestle, boolean isPestleStone, boolean isMortarStone) {
         if (level != null) {
-            if (!this.requireStone || isPestleStone && isMortarStone) {
-                this.hits++;
-                boolean finished = this.hits >= this.maxHits;
-                if (finished) {
-                    Optional<RecipeHolder<GrindingRecipe>> optionalRecipeHolder = this.quickCheck.getRecipeFor(new GrindingInput(this.getItems()), level);
-                    if (optionalRecipeHolder.isPresent()) {
+            Optional<RecipeHolder<GrindingRecipe>> optionalRecipeHolder = this.quickCheck.getRecipeFor(new GrindingInput(this.getItems()), level);
+            if (optionalRecipeHolder.isPresent()) {
+                GrindingRecipe recipe = optionalRecipeHolder.get().value();
+                if (!recipe.isStoneRequired() || (isPestleStone && isMortarStone)) {
+                    this.hits++;
+                    boolean finished = this.hits >= recipe.getNeededHits();
+                    if (finished) {
                         this.hits = 0;
                         this.items.clear();
-                        GrindingRecipe recipe = optionalRecipeHolder.get().value();
                         this.items.insertItem(0, recipe.getResult().copy());
                         level.playSound(null, this.getBlockPos(), SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, 1, 0.8f);
                         pestle.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
                         this.forceTakeItem = true;
+                    }else {
+                        level.playSound(null, this.getBlockPos(), SoundEvents.CANDLE_PLACE, SoundSource.BLOCKS, 1, 0.75f);
+                        float proba = 0.33f;
+                        if (isMortarStone) proba -= 0.05f;
+                        if (isPestleStone) proba -= 0.08f;
+                        if (level.getRandom().nextFloat() <  proba)
+                            pestle.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
                     }
-
-                }else {
-                    level.playSound(null, this.getBlockPos(), SoundEvents.CANDLE_PLACE, SoundSource.BLOCKS, 1, 0.75f);
-                    float proba = 0.33f;
-                    if (isMortarStone) proba -= 0.05f;
-                    if (isPestleStone) proba -= 0.08f;
-                    if (level.getRandom().nextFloat() <  proba)
-                        pestle.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+                    this.markUpdatedContent();
                 }
+            }else {
+                this.hits = 0;
                 this.markUpdated();
             }
         }
@@ -188,6 +182,32 @@ public class MortarBlockEntity extends BlockEntity implements Clearable {
 
     public void markRecipeResultAsTaken() {
         this.forceTakeItem = false;
+        this.markUpdatedContent();
+    }
+
+    private void markUpdatedContent() {
         this.markUpdated();
+        this.updateItemsRenderPose();
+    }
+
+    public void updateItemsRenderPose() {
+        float min = 0.3125f;
+        float max = 0.6865f;
+        if (this.level == null || !this.level.isClientSide) return;
+        RandomSource random = this.level.getRandom();
+        for (int i = 0; i < this.visualItemPosition.size(); i++) {
+            if (this.items.getStackInSlot(i).isEmpty())
+                this.visualItemPosition.set(i, Vec3.ZERO);
+            else {
+                float x = min + random.nextFloat() * (max - min);
+                float y = min + random.nextFloat() * (max - min);
+                float rot = random.nextFloat() * 360f;
+                this.visualItemPosition.set(i, new Vec3(x, y, rot));
+            }
+        }
+    }
+
+    public NonNullList<Vec3> getItemsRenderPose() {
+        return this.visualItemPosition;
     }
 }

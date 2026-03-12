@@ -25,7 +25,8 @@ public class LGMClient {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
-        LGM.LOGGER.info("HELLO FROM CLIENT SETUP");
-        LGM.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+        //LGM.LOGGER.info("HELLO FROM CLIENT SETUP");
+        //LGM.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+
     }
 }

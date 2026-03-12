@@ -79,11 +79,10 @@ public class MortarBlock extends BaseEntityBlock {
 
     @Override
     protected void attack(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player) {
-        if (!level.isClientSide) {
-            ItemStack itemStack = player.getItemInHand(InteractionHand.MAIN_HAND);
-            if (level.getBlockEntity(pos) instanceof MortarBlockEntity mortar && itemStack.getItem() instanceof PestleItem pestle)
-                mortar.updateRecipe(player, level, itemStack, pestle.isStone(), this.isStone);
-        }
+        if (level.isClientSide) return;
+        ItemStack itemStack = player.getItemInHand(InteractionHand.MAIN_HAND);
+        if (level.getBlockEntity(pos) instanceof MortarBlockEntity mortar && itemStack.getItem() instanceof PestleItem pestle)
+            mortar.updateRecipe(player, level, itemStack, pestle.isStone(), this.isStone);
     }
 
     @Override
