@@ -6,7 +6,6 @@ import net.minecraft.world.item.crafting.RecipeInput;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
-import java.util.Objects;
 
 public final class GrindingInput implements RecipeInput {
     private final List<ItemStack> items;
