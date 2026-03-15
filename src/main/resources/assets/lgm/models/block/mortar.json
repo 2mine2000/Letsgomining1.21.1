@@ -112,7 +112,7 @@
 			"children": [0, 1, 2, 3, 4]
 		},
 		{
-			"name": "group",
+			"name": "support",
 			"origin": [7, 2, 7],
 			"color": 0,
 			"children": [5, 6]
