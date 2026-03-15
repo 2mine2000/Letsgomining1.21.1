@@ -55,6 +55,8 @@ public class ItemsLGM {
     public static final DeferredItem<BlockItem> TUFF_MORTAR = registerBlock(BlocksLGM.TUFF_MORTAR);
     public static final DeferredItem<BlockItem> BLACKSTONE_MORTAR = registerBlock(BlocksLGM.BLACKSTONE_MORTAR);
 
+    public static final DeferredItem<BlockItem> CAGE = registerBlock(BlocksLGM.CAGE);
+
     //CLEANER PROPERTIES
 
     private static FoodProperties food(Consumer<FoodProperties.Builder> props) {

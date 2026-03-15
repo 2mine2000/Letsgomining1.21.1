@@ -6,6 +6,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -49,6 +51,7 @@ public class BlockLootProviderLGM extends BlockLootSubProvider {
 
         tables.put(BlocksLGM.EMBERIUM_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EMBERIUM.get()));
         tables.put(BlocksLGM.DEEPSLATE_EMBERIUM_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EMBERIUM.get()));
+        tables.put(BlocksLGM.CAGE, this::createDoorTable);
     }
 
     @Override

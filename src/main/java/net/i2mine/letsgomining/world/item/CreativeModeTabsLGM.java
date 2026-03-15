@@ -23,10 +23,10 @@ public class CreativeModeTabsLGM {
         output.accept(ItemsLGM.EXAMPLITE_CRYSTAL);
         output.accept(ItemsLGM.EMBERIUM_ORE);
         output.accept(ItemsLGM.DEEPSLATE_EMBERIUM_ORE);
+        output.accept(ItemsLGM.RAW_EMBERIUM);
         output.accept(ItemsLGM.EMBERIUM_INGOT_COLD);
         output.accept(ItemsLGM.EMBERIUM_INGOT);
         output.accept(ItemsLGM.EMBERIUM_INGOT_HOT);
-        output.accept(ItemsLGM.RAW_EMBERIUM);
         output.accept(ItemsLGM.OAK_MORTAR);
         output.accept(ItemsLGM.SPRUCE_MORTAR);
         output.accept(ItemsLGM.BIRCH_MORTAR);
@@ -49,6 +49,7 @@ public class CreativeModeTabsLGM {
         output.accept(ItemsLGM.WOODEN_PESTLE);
         output.accept(ItemsLGM.STONE_PESTLE);
         output.accept(ItemsLGM.STONE_COMPOUND);
+        output.accept(ItemsLGM.CAGE);
     });
 
 

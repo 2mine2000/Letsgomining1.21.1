@@ -1,0 +1,33 @@
+{
+	"format_version": "1.9.0",
+	"textures": {
+		"bars": "block/iron_bars",
+		"particle": "block/anvil"
+	},
+	"elements": [
+		{
+			"name": "bar",
+			"from": [9.325, 2, 0],
+			"to": [11.325, 16, 2],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.325, 2, 8]},
+			"faces": {
+				"north": {"uv": [12, 2, 14, 16], "texture": "#bars", "cullface": "north"},
+				"east": {"uv": [14, 2, 12, 16], "texture": "#bars"},
+				"south": {"uv": [12, 2, 14, 16], "texture": "#bars"},
+				"west": {"uv": [14, 2, 12, 16], "texture": "#bars"}
+			}
+		},
+		{
+			"name": "bar",
+			"from": [4.675, 2, 0],
+			"to": [6.675, 16, 2],
+			"rotation": {"angle": 0, "axis": "y", "origin": [9.425, 2, 8]},
+			"faces": {
+				"north": {"uv": [14, 2, 12, 16], "texture": "#bars", "cullface": "north"},
+				"east": {"uv": [12, 2, 14, 16], "texture": "#bars"},
+				"south": {"uv": [14, 2, 12, 16], "texture": "#bars"},
+				"west": {"uv": [12, 2, 14, 16], "texture": "#bars"}
+			}
+		}
+	]
+}

@@ -27,6 +27,7 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
         this.exampliteOres(tag);
         this.emberiumOres(tag);
         this.mortarStone(tag);
+        tag.add(BlocksLGM.CAGE);
     }
 
     private void mineableWithAxe(Tag<Block> tag) {

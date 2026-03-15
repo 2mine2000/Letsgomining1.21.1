@@ -41,6 +41,7 @@ public class BlocksLGM {
     public static final DeferredBlock<MortarBlock> TUFF_MORTAR = registerCopy("tuff_mortar", p->new MortarBlock(p, true), Blocks.ANDESITE, props->props.forceSolidOn().noOcclusion());
     public static final DeferredBlock<MortarBlock> BLACKSTONE_MORTAR = registerCopy("blackstone_mortar", p->new MortarBlock(p, true), Blocks.ANDESITE, props->props.forceSolidOn().noOcclusion());
 
+    public static final DeferredBlock<CageBlock> CAGE = registerCopy("cage", CageBlock::new, Blocks.IRON_BARS, BlockBehaviour.Properties::noOcclusion);
 
     //CLEANER PROPERTIES
 
