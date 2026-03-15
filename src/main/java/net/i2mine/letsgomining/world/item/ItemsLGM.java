@@ -6,6 +6,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tiers;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -55,7 +56,7 @@ public class ItemsLGM {
     public static final DeferredItem<BlockItem> TUFF_MORTAR = registerBlock(BlocksLGM.TUFF_MORTAR);
     public static final DeferredItem<BlockItem> BLACKSTONE_MORTAR = registerBlock(BlocksLGM.BLACKSTONE_MORTAR);
 
-    public static final DeferredItem<BlockItem> CAGE = registerBlock(BlocksLGM.CAGE);
+    public static final DeferredItem<CageItem> CAGE = registerBlock(BlocksLGM.CAGE, CageItem::new);
 
     //CLEANER PROPERTIES
 
@@ -108,7 +109,28 @@ public class ItemsLGM {
         return ITEMS.registerSimpleBlockItem(block);
     }
 
+    private static <T extends BlockItem> DeferredItem<T> registerBlock(DeferredBlock<?> block, BlockItemFactory<T> factory) {
+        return registerBlock(block, factory, prop());
+    }
+
+    private static <T extends BlockItem> DeferredItem<T> registerBlock(DeferredBlock<?> block, BlockItemFactory<T> factory, Item.Properties props) {
+        return registerBlock(block.unwrapKey().orElseThrow().location().getPath(), block, factory, props);
+    }
+
+    private static <T extends BlockItem> DeferredItem<T> registerBlock(String id, DeferredBlock<?> block, BlockItemFactory<T> factory) {
+        return registerBlock(id, block, factory, prop());
+    }
+
+    private static <T extends BlockItem> DeferredItem<T> registerBlock(String id, DeferredBlock<?> block, BlockItemFactory<T> factory, Item.Properties props) {
+        return register(id, ()-> factory.build(block.get(), props));
+    }
+
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
+    }
+
+    @FunctionalInterface
+    public interface  BlockItemFactory<T> {
+        T build(Block block, Item.Properties props);
     }
 }

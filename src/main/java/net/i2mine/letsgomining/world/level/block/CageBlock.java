@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -33,6 +35,8 @@ import java.util.Map;
 
 public class CageBlock extends Block {
     public static final MapCodec<CageBlock> CODEC = simpleCodec(CageBlock::new);
+    public static final float MAX_ENTITY_WIDTH = 0.875f;
+    public static final float MAX_ENTITY_HEIGHT = 1.975f;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final BooleanProperty UP = BlockStateProperties.UP;
     public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
@@ -168,8 +172,14 @@ public class CageBlock extends Block {
     }
 
     @Override
-    protected @NotNull InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, @NotNull BlockHitResult hitResult) {
-        boolean isInside = player.blockPosition().equals(pos) || player.blockPosition().equals(state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos.above() : pos.below());
+    public boolean onDestroyedByPlayer(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, boolean willHarvest, @NotNull FluidState fluid) {
+        if (isEntityInside(player, state, pos) && !player.isCreative()) return false;
+        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+    }
+
+    @Override
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hitResult) {
+        boolean isInside = isEntityInside(player, state, pos);
         if (!player.isCreative() && isInside) return InteractionResult.PASS;
 
         Direction direction = hitResult.getDirection();
@@ -188,6 +198,11 @@ public class CageBlock extends Block {
             case WEST -> state.setValue(WEST, !state.getValue(WEST));
             case EAST -> state.setValue(EAST, !state.getValue(EAST));
         };
+    }
+
+    public static boolean isEntityInside(Entity entity, BlockState state, BlockPos pos) {
+        BlockPos entityPos = entity.blockPosition();
+        return entityPos.equals(pos) || entityPos.equals(state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos.above() : pos.below());
     }
 
     @Override
