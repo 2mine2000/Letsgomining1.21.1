@@ -3,6 +3,7 @@ package net.i2mine.letsgomining.world.item;
 import net.i2mine.letsgomining.ConfigLGM;
 import net.i2mine.letsgomining.world.level.block.BlocksLGM;
 import net.i2mine.letsgomining.world.level.block.CageBlock;
+import net.i2mine.letsgomining.world.level.block.entity.CageBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.UUID;
 
 public class CageItem extends BlockItem {
     public CageItem(Block block, Properties properties) {
@@ -62,7 +64,7 @@ public class CageItem extends BlockItem {
 
     public InteractionResult onEntityInteraction(Level level, Player player, LivingEntity target, ItemStack stack) {
         if (level.isClientSide) return InteractionResult.PASS;
-        if (!CageBlock.isEntityBbSmallEnough(target) || (!ConfigLGM.CAGE_TRAPS_PLAYERS.get() && target instanceof Player)) return InteractionResult.FAIL;
+        if (stack.has(DataComponents.ENTITY_DATA) || !CageBlock.isEntityBbSmallEnough(target) || (!ConfigLGM.CAGE_TRAPS_PLAYERS.get() && target instanceof Player)) return InteractionResult.FAIL;
 
         BlockPos targetPos = target.blockPosition();
         boolean posReplaceable = level.getBlockState(targetPos).canBeReplaced();
@@ -91,6 +93,9 @@ public class CageItem extends BlockItem {
             level.setBlock(pos, defaultState.setValue(CageBlock.HALF, DoubleBlockHalf.UPPER), 3);
             level.setBlock(pos.below(), defaultState.setValue(CageBlock.HALF, DoubleBlockHalf.LOWER), 3);
         }
+        UUID uuid = player.getUUID();
+        if (level.getBlockEntity(pos) instanceof CageBlockEntity cage) cage.setOwner(uuid);
+        if (level.getBlockEntity(placeAbove ? pos.above() : pos.below()) instanceof CageBlockEntity cage) cage.setOwner(uuid);
         this.playPlaceSound(level, defaultState, pos, player);
         stack.consume(1, player);
     }

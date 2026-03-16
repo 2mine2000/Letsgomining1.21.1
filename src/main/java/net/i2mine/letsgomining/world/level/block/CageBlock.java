@@ -3,6 +3,7 @@ package net.i2mine.letsgomining.world.level.block;
 import com.mojang.serialization.MapCodec;
 import net.i2mine.letsgomining.ConfigLGM;
 import net.i2mine.letsgomining.world.item.ItemsLGM;
+import net.i2mine.letsgomining.world.level.block.entity.CageBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,9 +21,11 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -39,7 +42,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Objects;
 
-public class CageBlock extends Block {
+public class CageBlock extends BaseEntityBlock {
     public static final MapCodec<CageBlock> CODEC = simpleCodec(CageBlock::new);
     public static final float MAX_ENTITY_WIDTH = 0.875f;
     public static final float MAX_ENTITY_HEIGHT = 1.975f;
@@ -49,7 +52,7 @@ public class CageBlock extends Block {
     private static final VoxelShape UPPER_SHAPE = Shapes.or(BARS, box(0, 15.8, 0, 16, 16, 16));
 
     @Override
-    protected @NotNull MapCodec<? extends Block> codec() {
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
 
@@ -130,10 +133,17 @@ public class CageBlock extends Block {
     }
 
     @Override
-    public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, BlockState state, @Nullable LivingEntity placer, @NotNull ItemStack stack) {
-        if (state.getValue(HALF) == DoubleBlockHalf.LOWER)
+    public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @Nullable LivingEntity placer, @NotNull ItemStack stack) {
+        BlockEntity entity = level.getBlockEntity(pos);
+        if (placer != null && entity instanceof CageBlockEntity cage) cage.setOwner(placer.getUUID());
+        if (state.getValue(HALF) == DoubleBlockHalf.LOWER) {
             level.setBlock(pos.above(), state.setValue(HALF, DoubleBlockHalf.UPPER), 3);
-        else level.setBlock(pos.below(), state.setValue(HALF, DoubleBlockHalf.LOWER), 3);
+            if (placer != null && level.getBlockEntity(pos.above()) instanceof CageBlockEntity cage) cage.setOwner(placer.getUUID());
+        }
+        else{
+            level.setBlock(pos.below(), state.setValue(HALF, DoubleBlockHalf.LOWER), 3);
+            if (placer != null && level.getBlockEntity(pos.below()) instanceof CageBlockEntity cage) cage.setOwner(placer.getUUID());
+        }
 
         if (!level.isClientSide) {
             this.loadCapturedEntity(level, pos, stack);
@@ -141,9 +151,10 @@ public class CageBlock extends Block {
     }
 
     @Override
-    public @NotNull BlockState playerWillDestroy(Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
+    public @NotNull BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
         boolean playerInside = isEntityInside(player, state, pos);
         boolean isCreative = player.isCreative();
+        boolean isOwner = isOwner(level, pos, player);
 
         if (!level.isClientSide) {
             boolean isLower = state.getValue(HALF) == DoubleBlockHalf.LOWER;
@@ -161,17 +172,25 @@ public class CageBlock extends Block {
                 }
 
                 boolean correctContext = !isCreative && correctTool;
-                boolean shouldDrop = !playerInside ? correctContext : (!ConfigLGM.CAGE_TRAPS_PLAYERS.get() && correctContext);
+                boolean shouldDrop = !playerInside ? correctContext : ((!ConfigLGM.CAGE_TRAPS_PLAYERS.get() || isOwner) && correctContext);
                 if (captured || shouldDrop)
                     popResource(level, lowerPos, drop);
             }
-        }return (playerInside && !isCreative) ? state : super.playerWillDestroy(level, pos, state, player);
+        }
+        return (ConfigLGM.CAGE_TRAPS_PLAYERS.get() && playerInside && !isCreative && !isOwner) ? state : super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
     public boolean onDestroyedByPlayer(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, boolean willHarvest, @NotNull FluidState fluid) {
-        if (ConfigLGM.CAGE_TRAPS_PLAYERS.get() && isEntityInside(player, state, pos) && !player.isCreative()) return false;
+        boolean isOwner = isOwner(level, pos, player);
+        if (ConfigLGM.CAGE_TRAPS_PLAYERS.get() && isEntityInside(player, state, pos) && !player.isCreative() && !isOwner) return false;
         return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+    }
+
+    public boolean isOwner(Level level, BlockPos pos, Player player) {
+        if (level.getBlockEntity(pos) instanceof CageBlockEntity cage)
+            return player.getUUID().equals(cage.getOwner());
+        return false;
     }
 
     public static boolean isEntityInside(Entity entity, BlockState state, BlockPos pos) {
@@ -192,5 +211,10 @@ public class CageBlock extends Block {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(HALF);
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
+        return new CageBlockEntity(pos, state);
     }
 }

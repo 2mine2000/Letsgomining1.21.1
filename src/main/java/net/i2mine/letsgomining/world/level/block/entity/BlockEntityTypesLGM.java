@@ -38,6 +38,8 @@ public class BlockEntityTypesLGM {
             BlocksLGM.BLACKSTONE_MORTAR
     );
 
+    public static final Supplier<BlockEntityType<CageBlockEntity>> CAGE = register("cage", CageBlockEntity::new, BlocksLGM.CAGE);
+
     private static <T extends BlockEntity> Supplier<BlockEntityType<T>> register(String id, BlockEntityType.BlockEntitySupplier<T> factory, DeferredBlock<?>... blocks) {
         return TYPES.register(id, ()-> BlockEntityType.Builder.of(factory, Arrays.stream(blocks).map(DeferredHolder::get).toArray(Block[]::new)).build(null));
     }
