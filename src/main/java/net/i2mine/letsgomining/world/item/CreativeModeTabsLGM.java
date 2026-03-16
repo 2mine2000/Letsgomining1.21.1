@@ -50,6 +50,7 @@ public class CreativeModeTabsLGM {
         output.accept(ItemsLGM.STONE_PESTLE);
         output.accept(ItemsLGM.STONE_COMPOUND);
         output.accept(ItemsLGM.CAGE);
+        output.accept(ItemsLGM.HAMMER);
     });
 
 

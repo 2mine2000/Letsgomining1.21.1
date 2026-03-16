@@ -26,9 +26,12 @@ public class ItemsLGM {
     public static final DeferredItem<Item> EMBERIUM_INGOT_COLD = register("emberium_ingot_cold", prop().fireResistant());
     public static final DeferredItem<Item> EMBERIUM_INGOT_HOT = register("emberium_ingot_hot", prop().fireResistant());
     public static final DeferredItem<Item> RAW_EMBERIUM = register("raw_emberium", prop().fireResistant());
+
     public static final DeferredItem<PestleItem> WOODEN_PESTLE = register("wooden_pestle", ()->new PestleItem(Tiers.WOOD, prop()));
     public static final DeferredItem<PestleItem> STONE_PESTLE = register("stone_pestle", ()->new PestleItem(Tiers.STONE, prop(), true));
     public static final DeferredItem<Item> STONE_COMPOUND = register("stone_compound");
+
+    public static final DeferredItem<HammerItem> HAMMER = register("iron_hammer", props->new HammerItem(Tiers.IRON, props));
 
     //BLOCKS
     public static final DeferredItem<BlockItem> EXAMPLITE_ORE = registerBlock(BlocksLGM.EXAMPLITE_ORE);
@@ -57,6 +60,7 @@ public class ItemsLGM {
     public static final DeferredItem<BlockItem> BLACKSTONE_MORTAR = registerBlock(BlocksLGM.BLACKSTONE_MORTAR);
 
     public static final DeferredItem<CageItem> CAGE = registerBlock(BlocksLGM.CAGE, CageItem::new);
+
 
     //CLEANER PROPERTIES
 

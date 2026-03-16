@@ -100,14 +100,6 @@ public class CageBlock extends Block {
             level.addFreshEntity(entity);
     }
 
-    protected void freeCapturedEntity(Level level, BlockPos pos) {
-        List<LivingEntity> entities = this.getAllEntitiesInside(level, pos);
-        for (LivingEntity entity : entities) {
-            if (entity instanceof Mob mob)
-                mob.setNoAi(false);
-        }
-    }
-
     public static boolean isEntityBbSmallEnough(Entity entity) {
         return entity.getBbWidth() <= MAX_ENTITY_WIDTH && entity.getBbHeight() <= MAX_ENTITY_HEIGHT;
     }
@@ -166,7 +158,6 @@ public class CageBlock extends Block {
                 if (!playerInside) {
                     if (!player.isShiftKeyDown() && (isCreative || correctTool))
                         captured = this.captureEntity(level, lowerPos, drop);
-                    else this.freeCapturedEntity(level, lowerPos);
                 }
 
                 boolean correctContext = !isCreative && correctTool;

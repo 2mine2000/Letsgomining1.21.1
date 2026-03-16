@@ -75,7 +75,6 @@ public class CageItem extends BlockItem {
 
             if (target instanceof Mob mob) {
                 mob.setPersistenceRequired();
-                mob.setNoAi(true);
             }
             return InteractionResult.SUCCESS;
         }
