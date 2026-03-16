@@ -44,8 +44,14 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
         stoneMortar(recipes, path, Items.TUFF, Items.POLISHED_TUFF_SLAB, ItemsLGM.TUFF_MORTAR);
         stoneMortar(recipes, path, Items.BLACKSTONE, Items.POLISHED_BLACKSTONE_SLAB, ItemsLGM.BLACKSTONE_MORTAR);
         put(recipes, path, shaped(RecipeCategory.TOOLS, ItemsLGM.WOODEN_PESTLE).pattern("P").pattern("S").define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN).unlockedBy("has_planks", has(ItemTags.PLANKS)));
+
         put(recipes, path, shapeless(RecipeCategory.FOOD, Items.BREAD, 3).requires(Tags.Items.CROPS_WHEAT).requires(Tags.Items.CROPS_WHEAT).requires(Tags.Items.CROPS_WHEAT).requires(Tags.Items.BUCKETS_MILK).group("bread").unlockedBy("has_milk", has(Tags.Items.BUCKETS_MILK)), "bread_triple");
         put(recipes, path, shapeless(RecipeCategory.FOOD, Items.BREAD).requires(Tags.Items.CROPS_WHEAT).requires(Tags.Items.CROPS_WHEAT).requires(Tags.Items.CROPS_WHEAT).group("bread").unlockedBy("has_milk", has(Tags.Items.BUCKETS_MILK)));
+
+        put(recipes, path, shaped(RecipeCategory.MISC, ItemsLGM.CAGE)
+                .pattern("BBB").pattern("III").pattern("BBB")
+                .define('B', Items.IRON_BLOCK).define('I', Items.IRON_BARS)
+                .unlockedBy("has_bars", has(Items.IRON_BARS)));
     }
 
     private void smelting(Map<RecipeBuilder, String> recipes, String path) {

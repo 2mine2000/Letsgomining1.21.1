@@ -1,16 +1,16 @@
 {
   "values": [
     "lgm:andesite_mortar",
-    "lgm:deepslate_mortar",
-    "lgm:granite_mortar",
-    "lgm:diorite_mortar",
+    "lgm:emberium_ore",
     "lgm:tuff_mortar",
+    "lgm:deepslate_examplite_ore",
     "lgm:cage",
-    "lgm:examplite_ore",
     "lgm:deepslate_emberium_ore",
     "lgm:blackstone_mortar",
     "lgm:stone_mortar",
-    "lgm:deepslate_examplite_ore",
-    "lgm:emberium_ore"
+    "lgm:diorite_mortar",
+    "lgm:deepslate_mortar",
+    "lgm:granite_mortar",
+    "lgm:examplite_ore"
   ]
 }

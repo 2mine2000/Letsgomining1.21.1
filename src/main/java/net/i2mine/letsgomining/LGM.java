@@ -15,6 +15,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -43,19 +44,19 @@ public class LGM {
         modEventBus.addListener(this::addCreative);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
-        //modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        modContainer.registerConfig(ModConfig.Type.COMMON, ConfigLGM.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-        LOGGER.info("HELLO FROM COMMON SETUP");
+        //LOGGER.info("HELLO FROM COMMON SETUP");
 
-        /*if (Config.LOG_DIRT_BLOCK.getAsBoolean()) {
+        /*if (ConfigLGM.LOG_DIRT_BLOCK.getAsBoolean()) {
             LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
         }*/
 
-        //LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
+        //LOGGER.info("{}{}", ConfigLGM.MAGIC_NUMBER_INTRODUCTION.get(), ConfigLGM.MAGIC_NUMBER.getAsInt());
 
-        //Config.ITEM_STRINGS.get().forEach((input) -> LOGGER.info("ITEM >> {}", input));
+        //ConfigLGM.ITEM_STRINGS.get().forEach((input) -> LOGGER.info("ITEM >> {}", input));
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -65,7 +66,7 @@ public class LGM {
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
-        LOGGER.info("HELLO from server starting");
+        //LOGGER.info("HELLO from server starting");
     }
 
     public static ResourceLocation resourceLocation(String path) {
