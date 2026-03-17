@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": {
+      "tag": "c:rods/wooden"
+    },
+    "M": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "MMM",
+    "MHM",
+    " H "
+  ],
+  "result": {
+    "count": 1,
+    "id": "lgm:iron_hammer"
+  }
+}

@@ -1,6 +1,7 @@
 package net.i2mine.letsgomining.data.recipe;
 
 import net.i2mine.letsgomining.LGM;
+import net.i2mine.letsgomining.data.tags.Tag;
 import net.i2mine.letsgomining.world.item.ItemsLGM;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -8,8 +9,11 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
@@ -18,6 +22,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 
 public class RecipeProviderLGM extends RecipeProvider implements IConditionBuilder {
     public RecipeProviderLGM(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -52,6 +57,12 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
                 .pattern("BBB").pattern("III").pattern("BBB")
                 .define('B', Items.IRON_BLOCK).define('I', Items.IRON_BARS)
                 .unlockedBy("has_bars", has(Items.IRON_BARS)));
+
+        hammer(recipes, path, ItemTags.PLANKS, ItemsLGM.WOODEN_HAMMER);
+        hammer(recipes, path, ItemTags.STONE_TOOL_MATERIALS, ItemsLGM.STONE_HAMMER);
+        hammer(recipes, path, Tags.Items.INGOTS_IRON, ItemsLGM.IRON_HAMMER);
+        hammer(recipes, path, Tags.Items.INGOTS_GOLD, ItemsLGM.GOLDEN_HAMMER);
+        hammer(recipes, path, Tags.Items.GEMS_DIAMOND, ItemsLGM.DIAMOND_HAMMER);
     }
 
     private void smelting(Map<RecipeBuilder, String> recipes, String path) {
@@ -82,6 +93,12 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
                 .group("emberium_ingot")
                 .unlockedBy("has_deepslate_emberium_ore", has(ItemsLGM.DEEPSLATE_EMBERIUM_ORE)),
                 "emberium_ingot_from_deepslate_emberium_ore");
+    }
+
+    private void smithing(RecipeOutput recipes, String path) {
+        smithingTransform(recipes, path, Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(ItemsLGM.DIAMOND_HAMMER),
+                Ingredient.of(Tags.Items.INGOTS_NETHERITE), RecipeCategory.TOOLS, ItemsLGM.NETHERITE_HAMMER,
+                b->b.unlocks("has_netherite_ingot", has(Tags.Items.INGOTS_NETHERITE)));
     }
 
     private void submerging(Map<RecipeBuilder, String> recipes, String path) {
@@ -145,6 +162,7 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
             if (id.isEmpty()) builder.save(recipeOutput);
             else builder.save(recipeOutput, LGM.resourceLocation(id));
         }
+        this.smithing(recipeOutput, "smithing");
     }
 
     //Templates
@@ -163,6 +181,13 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
                 .define('S', slab).define('C', ItemsLGM.STONE_COMPOUND).define('B', block)
                 .group("mortar")
                 .unlockedBy("has_" + BuiltInRegistries.ITEM.getKey(block.asItem()).getPath(), has(block)));
+    }
+
+    private static void hammer(Map<RecipeBuilder, String> recipes, String path, TagKey<Item> material, ItemLike out) {
+        put(recipes, path, shaped(RecipeCategory.TOOLS, out)
+                .pattern("MMM").pattern("MHM").pattern(" H ")
+                .define('M', material).define('H', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_" + material.location().getPath(), has(material)));
     }
 
 
@@ -207,6 +232,25 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
     private static SimpleCookingRecipeBuilder blasting(Ingredient input, RecipeCategory category, ItemLike result, int time, float xp) {
         return SimpleCookingRecipeBuilder.blasting(input, category, result, xp, time);
     }
+
+    private static void smithingTransform(RecipeOutput recipeOutput, Ingredient template, Ingredient base, Ingredient addition, RecipeCategory category, ItemLike out, Consumer<SmithingTransformRecipeBuilder> unlocks) {
+        smithingTransform(recipeOutput, template, base, addition, category, out, unlocks, getDefaultRecipeId(out));
+    }
+
+    private static void smithingTransform(RecipeOutput recipeOutput, String path, Ingredient template, Ingredient base, Ingredient addition, RecipeCategory category, ItemLike out, Consumer<SmithingTransformRecipeBuilder> unlocks) {
+        smithingTransform(recipeOutput, path, template, base, addition, category, out, unlocks, getDefaultRecipeId(out));
+    }
+
+    private static void smithingTransform(RecipeOutput recipeOutput, String path, Ingredient template, Ingredient base, Ingredient addition, RecipeCategory category, ItemLike out, Consumer<SmithingTransformRecipeBuilder> unlocks, String id) {
+        smithingTransform(recipeOutput, template, base, addition, category, out, unlocks, path + "/" + id);
+    }
+
+    private static void smithingTransform(RecipeOutput recipeOutput, Ingredient template, Ingredient base, Ingredient addition, RecipeCategory category, ItemLike out, Consumer<SmithingTransformRecipeBuilder> unlocks, String id) {
+        SmithingTransformRecipeBuilder builder = SmithingTransformRecipeBuilder.smithing(template, base, addition, category, out.asItem());
+        unlocks.accept(builder);
+        builder.save(recipeOutput, LGM.resourceLocation(id));
+    }
+
 
     private static SubmergingRecipeBuilder submerging(Ingredient input, ItemLike result) {
         return SubmergingRecipeBuilder.submerging(input, result);

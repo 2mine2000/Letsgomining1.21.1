@@ -27,6 +27,7 @@ public class CreativeModeTabsLGM {
         output.accept(ItemsLGM.EMBERIUM_INGOT_COLD);
         output.accept(ItemsLGM.EMBERIUM_INGOT);
         output.accept(ItemsLGM.EMBERIUM_INGOT_HOT);
+
         output.accept(ItemsLGM.OAK_MORTAR);
         output.accept(ItemsLGM.SPRUCE_MORTAR);
         output.accept(ItemsLGM.BIRCH_MORTAR);
@@ -49,8 +50,15 @@ public class CreativeModeTabsLGM {
         output.accept(ItemsLGM.WOODEN_PESTLE);
         output.accept(ItemsLGM.STONE_PESTLE);
         output.accept(ItemsLGM.STONE_COMPOUND);
+
         output.accept(ItemsLGM.CAGE);
-        output.accept(ItemsLGM.HAMMER);
+
+        output.accept(ItemsLGM.WOODEN_HAMMER);
+        output.accept(ItemsLGM.STONE_HAMMER);
+        output.accept(ItemsLGM.IRON_HAMMER);
+        output.accept(ItemsLGM.GOLDEN_HAMMER);
+        output.accept(ItemsLGM.DIAMOND_HAMMER);
+        output.accept(ItemsLGM.NETHERITE_HAMMER);
     });
 
 

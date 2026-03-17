@@ -76,19 +76,31 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         tag.addTag(ItemTagsLGM.C.INGOTS_EMBERIUM);
     }
 
-    //TOOLS
+    //ENCHANTS
     private void enchantableVanishing(Tag<Item> tag) {
         this.pestle(tag);
+        this.hammer(tag);
     }
 
     private void enchantableDurability(Tag<Item> tag) {
         this.pestle(tag);
+        this.hammer(tag);
+    }
+
+    private void enchantableMining(Tag<Item> tag) {
+        this.hammer(tag);
+    }
+
+    private void enchantableMiningLoot(Tag<Item> tag) {
+        this.hammer(tag);
     }
 
     private void enchantables(Tag<Item> tag) {
         this.pestle(tag);
+        this.hammer(tag);
     }
 
+    //TOOLS
     private void pestle(Tag<Item> tag) {
         tag.add(ItemsLGM.WOODEN_PESTLE);
         this.pestleStone(tag);
@@ -98,8 +110,31 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         tag.add(ItemsLGM.STONE_PESTLE);
     }
 
+    private void hammer(Tag<Item> tag) {
+        tag.add(ItemsLGM.WOODEN_HAMMER);
+        tag.add(ItemsLGM.STONE_HAMMER);
+        tag.add(ItemsLGM.IRON_HAMMER);
+        tag.add(ItemsLGM.GOLDEN_HAMMER);
+        tag.add(ItemsLGM.DIAMOND_HAMMER);
+        tag.add(ItemsLGM.NETHERITE_HAMMER);
+    }
+
+    //TOOLS PLUS
+    private void toolsMiningTool(Tag<Item> tag) {
+        this.hammer(tag);
+    }
+
+    private void clusterMaxHarvestables(Tag<Item> tag) {
+        this.hammer(tag);
+    }
+
+    private void breaksDecoratedPots(Tag<Item> tag) {
+        this.hammer(tag);
+    }
+
     private void tools(Tag<Item> tag) {
         tag.addTag(ItemTagsLGM.C.TOOLS_PESTLE);
+        tag.addTag(ItemTagsLGM.C.TOOLS_HAMMER);
     }
 
     //CUSTOM
@@ -149,13 +184,22 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         this.putTag(Tags.Items.GEMS, this::gems);
         this.putTag(ItemTagsLGM.C.INGOTS_EMBERIUM, this::ingotsEmberium);
         this.putTag(Tags.Items.INGOTS, this::ingots);
-        //Tools
+        //Enchants
         this.putTag(ItemTags.VANISHING_ENCHANTABLE, this::enchantableVanishing);
         this.putTag(ItemTags.DURABILITY_ENCHANTABLE, this::enchantableDurability);
+        this.putTag(ItemTags.MINING_ENCHANTABLE, this::enchantableMining);
+        this.putTag(ItemTags.MINING_LOOT_ENCHANTABLE, this::enchantableMiningLoot);
         this.putTag(Tags.Items.ENCHANTABLES, this::enchantables);
+        //Tools
         this.putTag(ItemTagsLGM.PESTLE, this::pestle);
         this.putTag(ItemTagsLGM.PESTLE_STONE, this::pestleStone);
         this.putTag(ItemTagsLGM.C.TOOLS_PESTLE, ItemTagsLGM.PESTLE);
+        this.putTag(ItemTagsLGM.HAMMER, this::hammer);
+        this.putTag(ItemTagsLGM.C.TOOLS_HAMMER, ItemTagsLGM.HAMMER);
+        //Tools Plus
+        this.putTag(Tags.Items.MINING_TOOL_TOOLS, this::toolsMiningTool);
+        this.putTag(ItemTags.CLUSTER_MAX_HARVESTABLES, this::clusterMaxHarvestables);
+        this.putTag(ItemTags.BREAKS_DECORATED_POTS, this::breaksDecoratedPots);
         this.putTag(Tags.Items.TOOLS, this::tools);
         //Custom
         this.putTag(ItemTagsLGM.MORTAR, this::mortar);

@@ -29,6 +29,12 @@ public class ItemModelProviderLGM extends ItemModelProvider {
         this.handheldItem(ItemsLGM.WOODEN_PESTLE);
         this.handheldItem(ItemsLGM.STONE_PESTLE);
         this.basicItem(ItemsLGM.STONE_COMPOUND);
+        this.handheldItem(ItemsLGM.WOODEN_HAMMER);
+        this.handheldItem(ItemsLGM.STONE_HAMMER);
+        this.handheldItem(ItemsLGM.IRON_HAMMER);
+        this.handheldItem(ItemsLGM.GOLDEN_HAMMER);
+        this.handheldItem(ItemsLGM.DIAMOND_HAMMER);
+        this.handheldItem(ItemsLGM.NETHERITE_HAMMER);
     }
 
     public void basicItem(DeferredItem<?> item) {

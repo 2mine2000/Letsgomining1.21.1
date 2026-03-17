@@ -31,7 +31,12 @@ public class ItemsLGM {
     public static final DeferredItem<PestleItem> STONE_PESTLE = register("stone_pestle", ()->new PestleItem(Tiers.STONE, prop(), true));
     public static final DeferredItem<Item> STONE_COMPOUND = register("stone_compound");
 
-    public static final DeferredItem<HammerItem> HAMMER = register("iron_hammer", props->new HammerItem(Tiers.IRON, props));
+    public static final DeferredItem<HammerItem> WOODEN_HAMMER = register("wooden_hammer", props->new HammerItem(Tiers.WOOD, props, 1.5f, -3f));
+    public static final DeferredItem<HammerItem> STONE_HAMMER = register("stone_hammer", props->new HammerItem(Tiers.STONE, props, 1.5f, -3f));
+    public static final DeferredItem<HammerItem> GOLDEN_HAMMER = register("golden_hammer", props->new HammerItem(Tiers.GOLD, props, 1.5f, -3f));
+    public static final DeferredItem<HammerItem> IRON_HAMMER = register("iron_hammer", props->new HammerItem(Tiers.IRON, props, 1.5f, -3f));
+    public static final DeferredItem<HammerItem> DIAMOND_HAMMER = register("diamond_hammer", props->new HammerItem(Tiers.DIAMOND, props, 1.5f, -3f));
+    public static final DeferredItem<HammerItem> NETHERITE_HAMMER = register("netherite_hammer", props->new HammerItem(Tiers.NETHERITE, props, 1.5f, -3f));
 
     //BLOCKS
     public static final DeferredItem<BlockItem> EXAMPLITE_ORE = registerBlock(BlocksLGM.EXAMPLITE_ORE);
