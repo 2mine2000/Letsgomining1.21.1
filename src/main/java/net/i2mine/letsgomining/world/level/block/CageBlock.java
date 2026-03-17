@@ -13,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -29,9 +28,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -41,12 +42,14 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 public class CageBlock extends BaseEntityBlock {
     public static final MapCodec<CageBlock> CODEC = simpleCodec(CageBlock::new);
     public static final float MAX_ENTITY_WIDTH = 0.875f;
     public static final float MAX_ENTITY_HEIGHT = 1.975f;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final VoxelShape BARS = Shapes.or(box(0, 0, 0, 2, 16, 16), box(14, 0, 0, 16, 16, 16), box(0, 0, 0, 16, 16, 2), box(0, 0, 14, 16, 16, 16));
     private static final VoxelShape LOWER_SHAPE = Shapes.or(BARS, box(0, 0, 0, 16, 0.2, 16));
     private static final VoxelShape UPPER_SHAPE = Shapes.or(BARS, box(0, 15.8, 0, 16, 16, 16));
@@ -58,7 +61,7 @@ public class CageBlock extends BaseEntityBlock {
 
     public CageBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(HALF, DoubleBlockHalf.LOWER));
+        this.registerDefaultState(this.stateDefinition.any().setValue(HALF, DoubleBlockHalf.LOWER).setValue(WATERLOGGED, false));
     }
 
     protected List<LivingEntity> getAllEntitiesInside(Level level, BlockPos pos) {
@@ -109,21 +112,26 @@ public class CageBlock extends BaseEntityBlock {
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockPos blockPos = context.getClickedPos();
+        BlockPos pos = context.getClickedPos();
         Level level = context.getLevel();
 
-        if (context.getClickedFace() == Direction.DOWN || !level.getBlockState(blockPos.above()).canBeReplaced(context)) {
-            if (blockPos.getY() < level.getMaxBuildHeight() && level.getBlockState(blockPos.below()).canBeReplaced(context))
-                return this.defaultBlockState().setValue(HALF, DoubleBlockHalf.UPPER);
+        FluidState fluidstate = level.getFluidState(pos);
+
+        if (context.getClickedFace() == Direction.DOWN || !level.getBlockState(pos.above()).canBeReplaced(context)) {
+            if (pos.getY() < level.getMaxBuildHeight() && level.getBlockState(pos.below()).canBeReplaced(context))
+                return this.defaultBlockState().setValue(WATERLOGGED, fluidstate.is(Fluids.WATER)).setValue(HALF, DoubleBlockHalf.UPPER);
         }
-        else if (blockPos.getY() < level.getMaxBuildHeight()-1)
-            return this.defaultBlockState().setValue(HALF, DoubleBlockHalf.LOWER);
+        else if (pos.getY() < level.getMaxBuildHeight()-1)
+            return this.defaultBlockState().setValue(WATERLOGGED, fluidstate.is(Fluids.WATER) || level.getFluidState(pos.above()).is(Fluids.WATER)).setValue(HALF, DoubleBlockHalf.LOWER);
 
         return null;
     }
 
     @Override
     protected @NotNull BlockState updateShape(BlockState state, @NotNull Direction facing, @NotNull BlockState facingState, @NotNull LevelAccessor level, @NotNull BlockPos pos, @NotNull BlockPos facingPos) {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
         DoubleBlockHalf doubleblockhalf = state.getValue(HALF);
         if ((facing == Direction.UP && doubleblockhalf == DoubleBlockHalf.LOWER) || (facing == Direction.DOWN && doubleblockhalf == DoubleBlockHalf.UPPER)) {
             if (!(facingState.getBlock() instanceof CageBlock) || facingState.getValue(HALF) == doubleblockhalf) {
@@ -137,12 +145,14 @@ public class CageBlock extends BaseEntityBlock {
         BlockEntity entity = level.getBlockEntity(pos);
         if (placer != null && entity instanceof CageBlockEntity cage) cage.setOwner(placer.getUUID());
         if (state.getValue(HALF) == DoubleBlockHalf.LOWER) {
-            level.setBlock(pos.above(), state.setValue(HALF, DoubleBlockHalf.UPPER), 3);
-            if (placer != null && level.getBlockEntity(pos.above()) instanceof CageBlockEntity cage) cage.setOwner(placer.getUUID());
+            BlockPos above = pos.above();
+            level.setBlock(above, state.setValue(HALF, DoubleBlockHalf.UPPER).setValue(WATERLOGGED, level.getFluidState(above).is(Fluids.WATER)), 3);
+            if (placer != null && level.getBlockEntity(above) instanceof CageBlockEntity cage) cage.setOwner(placer.getUUID());
         }
         else{
-            level.setBlock(pos.below(), state.setValue(HALF, DoubleBlockHalf.LOWER), 3);
-            if (placer != null && level.getBlockEntity(pos.below()) instanceof CageBlockEntity cage) cage.setOwner(placer.getUUID());
+            BlockPos below = pos.below();
+            level.setBlock(below, state.setValue(HALF, DoubleBlockHalf.LOWER).setValue(WATERLOGGED, level.getFluidState(below).is(Fluids.WATER) || level.getFluidState(pos).is(Fluids.WATER)), 3);
+            if (placer != null && level.getBlockEntity(below) instanceof CageBlockEntity cage) cage.setOwner(placer.getUUID());
         }
 
         if (!level.isClientSide) {
@@ -188,8 +198,10 @@ public class CageBlock extends BaseEntityBlock {
     }
 
     public boolean isOwner(Level level, BlockPos pos, Player player) {
-        if (level.getBlockEntity(pos) instanceof CageBlockEntity cage)
-            return player.getUUID().equals(cage.getOwner());
+        if (level.getBlockEntity(pos) instanceof CageBlockEntity cage) {
+            UUID owner = cage.getOwner();
+            return owner == null || player.getUUID().equals(owner);
+        }
         return false;
     }
 
@@ -209,8 +221,18 @@ public class CageBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected @NotNull FluidState getFluidState(BlockState state) {
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
+    @Override
+    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+        return !state.getValue(WATERLOGGED) && super.propagatesSkylightDown(state, level, pos);
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(HALF);
+        builder.add(HALF, WATERLOGGED);
     }
 
     @Override

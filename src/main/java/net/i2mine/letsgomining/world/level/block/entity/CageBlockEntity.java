@@ -23,13 +23,15 @@ public class CageBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
-        this.owner = tag.getUUID("Owner");
+        if (tag.contains("Owner"))
+            this.owner = tag.getUUID("Owner");
     }
 
     @Override
     protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putUUID("Owner", this.owner);
+        if (this.owner != null)
+            tag.putUUID("Owner", this.owner);
     }
 
     @Override
@@ -53,6 +55,7 @@ public class CageBlockEntity extends BlockEntity {
         this.markUpdated();
     }
 
+    @Nullable
     public UUID getOwner() {
         return this.owner;
     }
