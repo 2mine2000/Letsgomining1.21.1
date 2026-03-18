@@ -226,7 +226,7 @@ public class CageBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    protected boolean propagatesSkylightDown(BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
         return !state.getValue(WATERLOGGED) && super.propagatesSkylightDown(state, level, pos);
     }
 

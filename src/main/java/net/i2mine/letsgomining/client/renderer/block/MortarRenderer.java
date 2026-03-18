@@ -1,4 +1,4 @@
-package net.i2mine.letsgomining.client.renderer;
+package net.i2mine.letsgomining.client.renderer.block;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
