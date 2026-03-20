@@ -12,7 +12,7 @@ import java.util.function.Supplier;
 public class EntityTypesLGM {
     public static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, LGM.MODID);
 
-    public static final Supplier<EntityType<FlareProjectile>> FLARE = TYPES.register("flare", ()-> EntityType.Builder.<FlareProjectile>of((FlareProjectile::new), MobCategory.MISC).sized(0.1f, 0.1f).fireImmune().build("flare"));
+    public static final Supplier<EntityType<FlareProjectile>> FLARE = TYPES.register("flare", ()-> EntityType.Builder.<FlareProjectile>of((FlareProjectile::new), MobCategory.MISC).sized(0.1f, 0.1f).fireImmune().clientTrackingRange(1024).updateInterval(1).build("flare"));
 
     public static void register(IEventBus bus) {
         TYPES.register(bus);

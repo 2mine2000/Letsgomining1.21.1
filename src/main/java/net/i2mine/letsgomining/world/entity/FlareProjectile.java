@@ -10,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -17,6 +18,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class FlareProjectile extends Projectile {
     private int life = 0;
+    private final int maxLife = 160;
 
     public FlareProjectile(EntityType<? extends FlareProjectile> entityType, Level level) {
         super(entityType, level);
@@ -55,7 +57,7 @@ public class FlareProjectile extends Projectile {
     @Override
     public void tick() {
         this.life++;
-        if (this.life > 160) {
+        if (this.life > this.maxLife) {
             this.discard();
             return;
         }
@@ -105,5 +107,24 @@ public class FlareProjectile extends Projectile {
     @Override
     protected void onHitBlock(@NotNull BlockHitResult result) {
         this.discard();
+    }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distance) {
+        double d0 = 1024.0 * getViewScale();
+        return distance < d0 * d0;
+    }
+
+    @Override
+    public @NotNull AABB getBoundingBoxForCulling() {
+        return super.getBoundingBoxForCulling().inflate(10);
+    }
+
+    public int getLifetime() {
+        return life;
+    }
+
+    public int getMaxLifetime() {
+        return maxLife;
     }
 }
