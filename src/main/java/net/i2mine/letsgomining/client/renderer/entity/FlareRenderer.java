@@ -6,7 +6,6 @@ import net.i2mine.letsgomining.LGM;
 import net.i2mine.letsgomining.world.entity.FlareProjectile;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -15,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
 public class FlareRenderer extends EntityRenderer<FlareProjectile> {
-    private static final ResourceLocation TEXTURE = LGM.resourceLocation("textures/particle/flare.png");
+    private static final ResourceLocation TEXTURE = LGM.resourceLocation("textures/entity/flare.png");
 
     public FlareRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -31,7 +30,7 @@ public class FlareRenderer extends EntityRenderer<FlareProjectile> {
     }
 
     @Override
-    public void render(@NotNull FlareProjectile entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
+    public void render(@NotNull FlareProjectile entity, float entityYaw, float partialTick, PoseStack poseStack, @NotNull MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
 
         poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
@@ -45,7 +44,7 @@ public class FlareRenderer extends EntityRenderer<FlareProjectile> {
 
         poseStack.scale(scale, scale, scale);
 
-        VertexConsumer vertex = bufferSource.getBuffer(RenderType.entityCutout(TEXTURE));
+        VertexConsumer vertex = buffer.getBuffer(RenderType.entityCutout(TEXTURE));
         Matrix4f matrix = poseStack.last().pose();
 
         vertex.addVertex(matrix, -0.5f, -0.5f, 0).setUv(0, 1).setLight(packedLight)
@@ -59,6 +58,6 @@ public class FlareRenderer extends EntityRenderer<FlareProjectile> {
 
         poseStack.popPose();
 
-        super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+        super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
     }
 }
