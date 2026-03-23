@@ -4,6 +4,7 @@ import net.i2mine.letsgomining.LGM;
 import net.i2mine.letsgomining.data.loot.BlockLootProviderLGM;
 import net.i2mine.letsgomining.data.model.BlockStateProviderLGM;
 import net.i2mine.letsgomining.data.model.ItemModelProviderLGM;
+import net.i2mine.letsgomining.data.particle.ParticleDescriptionProviderLGM;
 import net.i2mine.letsgomining.data.recipe.RecipeProviderLGM;
 import net.i2mine.letsgomining.data.tags.BlockTagsProviderLGM;
 import net.i2mine.letsgomining.data.tags.ItemTagsProviderLGM;
@@ -43,6 +44,8 @@ public class DataGeneratorLGM {
 
         generator.addProvider(event.includeClient(), new ItemModelProviderLGM(output, existingFileHelper));
         generator.addProvider(event.includeClient(), new BlockStateProviderLGM(output, existingFileHelper));
+
+        generator.addProvider(event.includeClient(), new ParticleDescriptionProviderLGM(output, existingFileHelper));
 
         generator.addProvider(event.includeServer(), new DatapackProviderLGM(output, lookupProvider));
     }

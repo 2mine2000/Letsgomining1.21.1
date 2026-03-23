@@ -1,5 +1,7 @@
 package net.i2mine.letsgomining.world.entity;
 
+import net.i2mine.letsgomining.particles.ParticleTypesLGM;
+import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -89,7 +91,7 @@ public class FlareProjectile extends Projectile {
                 double dy = random.nextFloat()-0.49;
                 double dz = random.nextFloat()-0.49;
                 for (ServerPlayer player : level.players())
-                    level.sendParticles(player, ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, this.getX() + dx, this.getY() + dy, this.getZ() + dz, 0, 0, 0, 0, 0);
+                    level.sendParticles(player, ColorParticleOption.create(ParticleTypesLGM.FLARE_SMOKE.get(), 1, 0, 0), true, this.getX() + dx, this.getY() + dy, this.getZ() + dz, 0, 0, 0, 0, 0);
             }
         }
     }

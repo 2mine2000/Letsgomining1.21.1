@@ -2,6 +2,7 @@ package net.i2mine.letsgomining;
 
 import com.mojang.logging.LogUtils;
 import net.i2mine.letsgomining.world.entity.EntityTypesLGM;
+import net.i2mine.letsgomining.particles.ParticleTypesLGM;
 import net.i2mine.letsgomining.world.item.CreativeModeTabsLGM;
 import net.i2mine.letsgomining.world.item.ItemsLGM;
 import net.i2mine.letsgomining.world.item.crafting.RecipesLGM;
@@ -39,6 +40,7 @@ public class LGM {
         RecipesLGM.register(modEventBus);
         BlockEntityTypesLGM.register(modEventBus);
         EntityTypesLGM.register(modEventBus);
+        ParticleTypesLGM.register(modEventBus);
 
         // Note that this is necessary if and only if we want *this* class (LGM) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
