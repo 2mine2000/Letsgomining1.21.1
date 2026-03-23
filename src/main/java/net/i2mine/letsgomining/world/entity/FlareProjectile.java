@@ -2,7 +2,9 @@ package net.i2mine.letsgomining.world.entity;
 
 import net.i2mine.letsgomining.particles.ParticleTypesLGM;
 import net.minecraft.core.particles.ColorParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,8 +21,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class FlareProjectile extends Projectile {
+    private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(FlareProjectile.class, EntityDataSerializers.INT);
     private int life = 0;
-    private final int maxLife = 160;
+    private final int maxLife = 180;
 
     public FlareProjectile(EntityType<? extends FlareProjectile> entityType, Level level) {
         super(entityType, level);
@@ -52,8 +55,29 @@ public class FlareProjectile extends Projectile {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.@NotNull Builder builder) {
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(COLOR, 0xFF0000);
+    }
 
+    public int getColor() {
+        return this.entityData.get(COLOR);
+    }
+
+    public void setColor(int color) {
+        this.entityData.set(COLOR, color);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(@NotNull CompoundTag compound) {
+        super.addAdditionalSaveData(compound);
+        compound.putInt("Color", this.getColor());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(@NotNull CompoundTag compound) {
+        super.readAdditionalSaveData(compound);
+        if (compound.contains("Color"))
+            this.setColor(compound.getInt("Color"));
     }
 
     @Override
@@ -86,12 +110,13 @@ public class FlareProjectile extends Projectile {
         this.setPos(d0, d1, d2);
         if (this.level() instanceof ServerLevel level) {
             RandomSource random = level.getRandom();
-            for (int i = 0; i < 8; i++) {
+            int color = this.smokeColor();
+            for (int i = 0; i < 3; i++) {
                 double dx = random.nextFloat()-0.49;
                 double dy = random.nextFloat()-0.49;
                 double dz = random.nextFloat()-0.49;
                 for (ServerPlayer player : level.players())
-                    level.sendParticles(player, ColorParticleOption.create(ParticleTypesLGM.FLARE_SMOKE.get(), 1, 0, 0), true, this.getX() + dx, this.getY() + dy, this.getZ() + dz, 0, 0, 0, 0, 0);
+                    level.sendParticles(player, ColorParticleOption.create(ParticleTypesLGM.FLARE_SMOKE.get(), color), true, this.getX() + dx, this.getY() + dy, this.getZ() + dz, 0, 0, 0, 0, 0);
             }
         }
     }
@@ -103,7 +128,7 @@ public class FlareProjectile extends Projectile {
 
     @Override
     protected double getDefaultGravity() {
-        return 0.003;
+        return 0.0025;
     }
 
     @Override
@@ -128,5 +153,19 @@ public class FlareProjectile extends Projectile {
 
     public int getMaxLifetime() {
         return maxLife;
+    }
+
+    public int smokeColor() {
+        int color = this.getColor();
+        float factor = 0.8f;
+        int r = (int)(((color >> 16) & 0xFF) * factor);
+        int g = (int)(((color >> 8) & 0xFF) * factor);
+        int b = (int)((color & 0xFF) * factor);
+
+        r = Math.min(255, Math.max(0, r));
+        g = Math.min(255, Math.max(0, g));
+        b = Math.min(255, Math.max(0, b));
+
+        return (r << 16) | (g << 8) | b;
     }
 }

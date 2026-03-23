@@ -15,6 +15,8 @@ public class FlareSmokeParticle extends CampfireSmokeParticle {
     protected FlareSmokeParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, float red, float green, float blue) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed, true);
         this.setColor(red, green, blue);
+        this.scale(3f);
+        this.setSize(0.99f, 0.99f);
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -28,7 +30,6 @@ public class FlareSmokeParticle extends CampfireSmokeParticle {
         @Override
         public @Nullable Particle createParticle(ColorParticleOption type, @NotNull ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             FlareSmokeParticle flareSmokeParticle = new FlareSmokeParticle(level, x, y, z, xSpeed, ySpeed, zSpeed, type.getRed(), type.getGreen(), type.getBlue());
-            flareSmokeParticle.setSize(1f, 1f);
             flareSmokeParticle.pickSprite(this.sprites);
             return flareSmokeParticle;
         }
