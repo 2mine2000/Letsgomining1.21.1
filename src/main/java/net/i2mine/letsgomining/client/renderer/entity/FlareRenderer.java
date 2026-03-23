@@ -26,16 +26,17 @@ public class FlareRenderer extends EntityRenderer<FlareProjectile> {
     }
 
     public int deathDuration() {
-        return 12;
+        return 30;
     }
 
     @Override
     public void render(@NotNull FlareProjectile entity, float entityYaw, float partialTick, PoseStack poseStack, @NotNull MultiBufferSource buffer, int packedLight) {
+        System.out.println(packedLight);
         poseStack.pushPose();
 
         poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
 
-        float scale = (float)(0.3 * Math.sqrt(entity.distanceToSqr(this.entityRenderDispatcher.camera.getPosition())));
+        float scale = (float)(0.2 * Math.sqrt(entity.distanceToSqr(this.entityRenderDispatcher.camera.getPosition())));
 
         int finalTime = entity.getLifetime() - entity.getMaxLifetime() + this.deathDuration();
         if (finalTime > 0) {
@@ -53,13 +54,13 @@ public class FlareRenderer extends EntityRenderer<FlareProjectile> {
         float g = ((color >> 8) & 0xFF) / 255f;
         float b = (color & 0xFF) / 255f;
 
-        vertex.addVertex(matrix, -0.5f, -0.5f, 0).setUv(0, 1).setLight(packedLight)
+        vertex.addVertex(matrix, -0.5f, -0.5f, 0).setUv(0, 1).setLight(0xF000F0)
                 .setColor(r, g, b, 1f).setOverlay(OverlayTexture.NO_OVERLAY).setNormal(0, 1, 0);
-        vertex.addVertex(matrix, 0.5f, -0.5f, 0).setUv(1, 1).setLight(packedLight)
+        vertex.addVertex(matrix, 0.5f, -0.5f, 0).setUv(1, 1).setLight(0xF000F0)
                 .setColor(r, g, b, 1f).setOverlay(OverlayTexture.NO_OVERLAY).setNormal(0, 1, 0);
-        vertex.addVertex(matrix, 0.5f, 0.5f, 0).setUv(1, 0).setLight(packedLight)
+        vertex.addVertex(matrix, 0.5f, 0.5f, 0).setUv(1, 0).setLight(0xF000F0)
                 .setColor(r, g, b, 1f).setOverlay(OverlayTexture.NO_OVERLAY).setNormal(0, 1, 0);
-        vertex.addVertex(matrix, -0.5f, 0.5f, 0).setUv(0, 0).setLight(packedLight)
+        vertex.addVertex(matrix, -0.5f, 0.5f, 0).setUv(0, 0).setLight(0xF000F0)
                 .setColor(r, g, b, 1f).setOverlay(OverlayTexture.NO_OVERLAY).setNormal(0, 1, 0);
 
         poseStack.popPose();

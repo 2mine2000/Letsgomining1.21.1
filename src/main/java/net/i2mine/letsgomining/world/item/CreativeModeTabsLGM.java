@@ -59,6 +59,9 @@ public class CreativeModeTabsLGM {
         output.accept(ItemsLGM.GOLDEN_HAMMER);
         output.accept(ItemsLGM.DIAMOND_HAMMER);
         output.accept(ItemsLGM.NETHERITE_HAMMER);
+
+        output.accept(ItemsLGM.FLARE_GUN);
+        output.accept(ItemsLGM.FLARE_BULLET);
     });
 
 

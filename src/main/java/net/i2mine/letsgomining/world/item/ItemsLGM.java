@@ -38,7 +38,8 @@ public class ItemsLGM {
     public static final DeferredItem<HammerItem> DIAMOND_HAMMER = register("diamond_hammer", props->new HammerItem(Tiers.DIAMOND, props, 1.5f, -3f));
     public static final DeferredItem<HammerItem> NETHERITE_HAMMER = register("netherite_hammer", props->new HammerItem(Tiers.NETHERITE, props, 1.5f, -3f));
 
-    public static final DeferredItem<FlareGunItem> FLARE_GUN = register("flare_gun", FlareGunItem::new);
+    public static final DeferredItem<FlareGunItem> FLARE_GUN = register("flare_gun", FlareGunItem::new, prop().durability(64));
+    public static final DeferredItem<Item> FLARE_BULLET = register("flare_bullet", prop().stacksTo(16));
 
     //BLOCKS
     public static final DeferredItem<BlockItem> EXAMPLITE_ORE = registerBlock(BlocksLGM.EXAMPLITE_ORE);

@@ -17,6 +17,7 @@ public class FlareSmokeParticle extends CampfireSmokeParticle {
         this.setColor(red, green, blue);
         this.scale(3f);
         this.setSize(0.99f, 0.99f);
+        this.lifetime = this.random.nextInt(50) + 750 ;
     }
 
     @OnlyIn(Dist.CLIENT)

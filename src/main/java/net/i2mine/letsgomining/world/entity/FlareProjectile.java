@@ -23,7 +23,7 @@ import org.jetbrains.annotations.NotNull;
 public class FlareProjectile extends Projectile {
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(FlareProjectile.class, EntityDataSerializers.INT);
     private int life = 0;
-    private final int maxLife = 180;
+    private final int maxLife = 200;
 
     public FlareProjectile(EntityType<? extends FlareProjectile> entityType, Level level) {
         super(entityType, level);

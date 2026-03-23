@@ -63,6 +63,16 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
         hammer(recipes, path, Tags.Items.INGOTS_IRON, ItemsLGM.IRON_HAMMER);
         hammer(recipes, path, Tags.Items.INGOTS_GOLD, ItemsLGM.GOLDEN_HAMMER);
         hammer(recipes, path, Tags.Items.GEMS_DIAMOND, ItemsLGM.DIAMOND_HAMMER);
+
+        put(recipes, path, shaped(RecipeCategory.TOOLS, ItemsLGM.FLARE_GUN)
+                .pattern("NII").pattern("IN ")
+                .define('N', Tags.Items.NUGGETS_IRON)
+                .define('I', Tags.Items.INGOTS_COPPER)
+                .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER)));
+
+        put(recipes, path, shapeless(RecipeCategory.TOOLS, ItemsLGM.FLARE_BULLET)
+                .requires(Tags.Items.INGOTS_COPPER).requires(Tags.Items.GUNPOWDERS).requires(Tags.Items.DYES_RED)
+                .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER)));
     }
 
     private void smelting(Map<RecipeBuilder, String> recipes, String path) {
