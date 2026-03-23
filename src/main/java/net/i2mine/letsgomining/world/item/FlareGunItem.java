@@ -25,19 +25,8 @@ public class FlareGunItem extends ProjectileWeaponItem {
         super(properties);
     }
 
-    /*@Override
-    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
-        if (level instanceof ServerLevel serverLevel) {
-            ItemStack stack = player.getItemInHand(usedHand);
-             player.getProjectile(stack);
-            List<ItemStack> list = draw(stack, Items.SNOWBALL.getDefaultInstance(), player);
-            this.shoot(serverLevel, player, usedHand, stack, list, 1f, 1f, false, null);
-        }
-        return super.use(level, player, usedHand);
-    }*/
-
     @Override
-    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
+    public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity livingEntity) {
         if (livingEntity instanceof Player player) {
             ItemStack itemstack = player.getProjectile(stack);
             if (!itemstack.isEmpty()) {
@@ -53,7 +42,7 @@ public class FlareGunItem extends ProjectileWeaponItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         boolean flag = !player.getProjectile(itemstack).isEmpty();
 

@@ -80,11 +80,13 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
     private void enchantableVanishing(Tag<Item> tag) {
         this.pestle(tag);
         this.hammer(tag);
+        tag.add(ItemsLGM.FLARE_GUN);
     }
 
     private void enchantableDurability(Tag<Item> tag) {
         this.pestle(tag);
         this.hammer(tag);
+        tag.add(ItemsLGM.FLARE_GUN);
     }
 
     private void enchantableMining(Tag<Item> tag) {
@@ -98,6 +100,7 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
     private void enchantables(Tag<Item> tag) {
         this.pestle(tag);
         this.hammer(tag);
+        tag.add(ItemsLGM.FLARE_GUN);
     }
 
     //TOOLS
