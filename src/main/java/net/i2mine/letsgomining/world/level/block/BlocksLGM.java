@@ -16,8 +16,8 @@ import java.util.function.ToIntFunction;
 public class BlocksLGM {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(LGM.MODID);
 
-    public static final DeferredBlock<Block> EXAMPLITE_ORE = registerCopy("examplite_ore", Blocks.IRON_ORE);
-    public static final DeferredBlock<Block> DEEPSLATE_EXAMPLITE_ORE = registerCopy("deepslate_examplite_ore", Blocks.DEEPSLATE_IRON_ORE);
+    //public static final DeferredBlock<Block> EXAMPLITE_ORE = registerCopy("examplite_ore", Blocks.IRON_ORE);
+    //public static final DeferredBlock<Block> DEEPSLATE_EXAMPLITE_ORE = registerCopy("deepslate_examplite_ore", Blocks.DEEPSLATE_IRON_ORE);
 
     public static final DeferredBlock<Block> EMBERIUM_ORE = registerCopy("emberium_ore", Blocks.GOLD_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_EMBERIUM_ORE = registerCopy("deepslate_emberium_ore", Blocks.DEEPSLATE_GOLD_ORE);

@@ -24,7 +24,7 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
 
     //BREAKING
     private void mineableWithPickaxe(Tag<Block> tag) {
-        this.exampliteOres(tag);
+        //this.exampliteOres(tag);
         this.emberiumOres(tag);
         this.mortarStone(tag);
         tag.add(BlocksLGM.CAGE);
@@ -39,7 +39,7 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
     }
 
     private void needsIronTool(Tag<Block> tag) {
-        this.exampliteOres(tag);
+        //this.exampliteOres(tag);
     }
 
     private void needsDiamondTool(Tag<Block> tag) {
@@ -47,10 +47,10 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
     }
 
     //ORES
-    private void exampliteOres(Tag<Block> tag) {
+    /*private void exampliteOres(Tag<Block> tag) {
         tag.add(BlocksLGM.EXAMPLITE_ORE);
         tag.add(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE);
-    }
+    }*/
 
     private void emberiumOres(Tag<Block> tag) {
         tag.add(BlocksLGM.EMBERIUM_ORE);
@@ -59,33 +59,33 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
 
     //ORE TAGS
     private void oresInGroundStone(Tag<Block> tag) {
-        tag.add(BlocksLGM.EXAMPLITE_ORE);
+        //tag.add(BlocksLGM.EXAMPLITE_ORE);
         tag.add(BlocksLGM.EMBERIUM_ORE);
     }
 
     private void oresInGroundDeepslate(Tag<Block> tag) {
-        tag.add(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE);
+        //tag.add(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE);
         tag.add(BlocksLGM.DEEPSLATE_EMBERIUM_ORE);
     }
 
     private void ores(Tag<Block> tag) {
-        tag.addTag(BlockTagsLGM.C.ORES_EXAMPLITE);
+        //tag.addTag(BlockTagsLGM.C.ORES_EXAMPLITE);
         tag.addTag(BlockTagsLGM.C.ORES_EMBERIUM);
     }
 
     private void oreRatesSingular(Tag<Block> tag) {
-        tag.addTag(BlockTagsLGM.C.ORES_EXAMPLITE);
+        //tag.addTag(BlockTagsLGM.C.ORES_EXAMPLITE);
         tag.addTag(BlockTagsLGM.C.ORES_EMBERIUM);
     }
 
     private void overworldCarverReplaceables(Tag<Block> tag) {
-        tag.addTag(BlockTagsLGM.EXAMPLITE_ORES);
+        //tag.addTag(BlockTagsLGM.EXAMPLITE_ORES);
         tag.addTag(BlockTagsLGM.EMBERIUM_ORES);
     }
 
     //Entities
     private void snapsGoatHorn(Tag<Block> tag) {
-        tag.addTag(BlockTagsLGM.EXAMPLITE_ORES);
+        //tag.addTag(BlockTagsLGM.EXAMPLITE_ORES);
         tag.addTag(BlockTagsLGM.EMBERIUM_ORES);
     }
 
@@ -128,8 +128,8 @@ public class BlockTagsProviderLGM extends BlockTagsProvider {
         this.putTag(BlockTags.NEEDS_IRON_TOOL, this::needsIronTool);
         this.putTag(BlockTags.NEEDS_DIAMOND_TOOL, this::needsDiamondTool);
         //Ores
-        this.putTag(BlockTagsLGM.EXAMPLITE_ORES, this::exampliteOres);
-        this.putTag(BlockTagsLGM.C.ORES_EXAMPLITE, BlockTagsLGM.EXAMPLITE_ORES);
+        //this.putTag(BlockTagsLGM.EXAMPLITE_ORES, this::exampliteOres);
+        //this.putTag(BlockTagsLGM.C.ORES_EXAMPLITE, BlockTagsLGM.EXAMPLITE_ORES);
         this.putTag(BlockTagsLGM.EMBERIUM_ORES, this::emberiumOres);
         this.putTag(BlockTagsLGM.C.ORES_EMBERIUM, BlockTagsLGM.EMBERIUM_ORES);
         //Ore Tags

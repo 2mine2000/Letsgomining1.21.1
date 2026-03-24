@@ -1,10 +1,10 @@
 {
   "values": [
-    "lgm:diamond_hammer",
-    "lgm:iron_hammer",
     "lgm:golden_hammer",
-    "lgm:netherite_hammer",
+    "lgm:wooden_hammer",
     "lgm:stone_hammer",
-    "lgm:wooden_hammer"
+    "lgm:iron_hammer",
+    "lgm:netherite_hammer",
+    "lgm:diamond_hammer"
   ]
 }

@@ -6,7 +6,6 @@ import net.i2mine.letsgomining.client.renderer.entity.FlareRenderer;
 import net.i2mine.letsgomining.world.entity.EntityTypesLGM;
 import net.i2mine.letsgomining.world.level.block.entity.BlockEntityTypesLGM;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.entity.Entity;

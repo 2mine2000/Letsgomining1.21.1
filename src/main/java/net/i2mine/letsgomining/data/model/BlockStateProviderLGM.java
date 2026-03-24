@@ -18,8 +18,8 @@ public class BlockStateProviderLGM extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        this.blockWithItem(BlocksLGM.EXAMPLITE_ORE);
-        this.blockWithItem(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE);
+        //this.blockWithItem(BlocksLGM.EXAMPLITE_ORE);
+        //this.blockWithItem(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE);
 
         this.customModelBlockWithItem(BlocksLGM.OAK_MORTAR);
         this.customModelBlockWithItem(BlocksLGM.SPRUCE_MORTAR);

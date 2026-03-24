@@ -20,6 +20,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
@@ -37,7 +38,7 @@ public class SubmergingRecipeCategory implements IRecipeCategory<SubmergingRecip
 
     public SubmergingRecipeCategory(IGuiHelper helper) {
         this.background = helper.createDrawable(TEXTURE, 0, 0, this.getWidth(), this.getHeight());
-        this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, ItemsLGM.RAW_EXAMPLITE.toStack());
+        this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, Items.WATER_BUCKET.getDefaultInstance());
     }
 
     @Override

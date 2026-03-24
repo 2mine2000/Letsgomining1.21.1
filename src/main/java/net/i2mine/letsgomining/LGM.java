@@ -1,8 +1,8 @@
 package net.i2mine.letsgomining;
 
 import com.mojang.logging.LogUtils;
-import net.i2mine.letsgomining.world.entity.EntityTypesLGM;
 import net.i2mine.letsgomining.particles.ParticleTypesLGM;
+import net.i2mine.letsgomining.world.entity.EntityTypesLGM;
 import net.i2mine.letsgomining.world.item.CreativeModeTabsLGM;
 import net.i2mine.letsgomining.world.item.ItemsLGM;
 import net.i2mine.letsgomining.world.item.crafting.RecipesLGM;

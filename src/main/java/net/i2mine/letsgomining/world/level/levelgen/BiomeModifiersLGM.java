@@ -26,7 +26,7 @@ public class BiomeModifiersLGM {
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         context.register(GLOBAL_OVERWORLD_ORES, new BiomeModifiers.AddFeaturesBiomeModifier(
-                biomes.getOrThrow(BiomeTags.IS_OVERWORLD), features(placedFeatures, OrePlacedFeatures.EXAMPLITE_ORE_KEY, OrePlacedFeatures.EMBERIUM_ORE_KEY) , GenerationStep.Decoration.UNDERGROUND_ORES
+                biomes.getOrThrow(BiomeTags.IS_OVERWORLD), features(placedFeatures/*, OrePlacedFeatures.EXAMPLITE_ORE_KEY*/, OrePlacedFeatures.EMBERIUM_ORE_KEY) , GenerationStep.Decoration.UNDERGROUND_ORES
         ));
     }
 

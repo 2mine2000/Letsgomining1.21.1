@@ -1,15 +1,15 @@
 {
   "values": [
-    "lgm:dark_oak_mortar",
-    "lgm:warped_mortar",
+    "lgm:cherry_mortar",
     "lgm:birch_mortar",
-    "lgm:acacia_mortar",
+    "lgm:dark_oak_mortar",
+    "lgm:bamboo_mortar",
+    "lgm:crimson_mortar",
+    "lgm:mangrove_mortar",
     "lgm:jungle_mortar",
     "lgm:spruce_mortar",
-    "lgm:bamboo_mortar",
     "lgm:oak_mortar",
-    "lgm:cherry_mortar",
-    "lgm:mangrove_mortar",
-    "lgm:crimson_mortar"
+    "lgm:acacia_mortar",
+    "lgm:warped_mortar"
   ]
 }

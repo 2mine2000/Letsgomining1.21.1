@@ -1,9 +1,6 @@
 {
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_overworld",
-  "features": [
-    "lgm:examplite_ore",
-    "lgm:emberium_ore"
-  ],
+  "features": "lgm:emberium_ore",
   "step": "underground_ores"
 }

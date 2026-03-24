@@ -44,8 +44,8 @@ public class BlockLootProviderLGM extends BlockLootSubProvider {
     }
 
     private void advancedDrops(Map<DeferredBlock<?>, Function<Block, LootTable.Builder>> tables) {
-        tables.put(BlocksLGM.EXAMPLITE_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EXAMPLITE.get()));
-        tables.put(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EXAMPLITE.get()));
+        //tables.put(BlocksLGM.EXAMPLITE_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EXAMPLITE.get()));
+        //tables.put(BlocksLGM.DEEPSLATE_EXAMPLITE_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EXAMPLITE.get()));
 
         tables.put(BlocksLGM.EMBERIUM_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EMBERIUM.get()));
         tables.put(BlocksLGM.DEEPSLATE_EMBERIUM_ORE, block -> createOreDrop(block, ItemsLGM.RAW_EMBERIUM.get()));

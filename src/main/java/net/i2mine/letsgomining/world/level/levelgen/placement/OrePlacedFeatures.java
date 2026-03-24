@@ -12,12 +12,12 @@ import net.minecraft.world.level.levelgen.placement.*;
 import java.util.List;
 
 public class OrePlacedFeatures {
-    public static final ResourceKey<PlacedFeature> EXAMPLITE_ORE_KEY = PlacedFeaturesLGM.registerKey("examplite_ore");
+    //public static final ResourceKey<PlacedFeature> EXAMPLITE_ORE_KEY = PlacedFeaturesLGM.registerKey("examplite_ore");
     public static final ResourceKey<PlacedFeature> EMBERIUM_ORE_KEY = PlacedFeaturesLGM.registerKey("emberium_ore");
 
 
     protected static void bootstrap(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> cfs) {
-        register(context, cfs, EXAMPLITE_ORE_KEY, OreConfiguredFeatures.EXAMPLITE_ORE_KEY, commonOreTriangle(4, VerticalAnchor.absolute(-56), VerticalAnchor.absolute(32)));
+        //register(context, cfs, EXAMPLITE_ORE_KEY, OreConfiguredFeatures.EXAMPLITE_ORE_KEY, commonOreTriangle(4, VerticalAnchor.absolute(-56), VerticalAnchor.absolute(32)));
         register(context, cfs, EMBERIUM_ORE_KEY, OreConfiguredFeatures.EMBERIUM_ORE_KEY, commonOreTriangle(4, VerticalAnchor.aboveBottom(-32), VerticalAnchor.aboveBottom(32)));
     }
 

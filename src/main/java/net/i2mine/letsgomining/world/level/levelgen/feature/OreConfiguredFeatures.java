@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.Set;
 
 public class OreConfiguredFeatures {
-    public static final ResourceKey<ConfiguredFeature<?, ?>> EXAMPLITE_ORE_KEY = ConfiguredFeaturesLGM.registerKey("examplite_ore");
+    //public static final ResourceKey<ConfiguredFeature<?, ?>> EXAMPLITE_ORE_KEY = ConfiguredFeaturesLGM.registerKey("examplite_ore");
     public static final ResourceKey<ConfiguredFeature<?, ?>> EMBERIUM_ORE_KEY = ConfiguredFeaturesLGM.registerKey("emberium_ore");
 
 
@@ -29,9 +29,9 @@ public class OreConfiguredFeatures {
         RuleTest stoneReplaceables = match(BlockTags.STONE_ORE_REPLACEABLES);
         RuleTest deepslateReplaceables = match(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
 
-        register(context, EXAMPLITE_ORE_KEY, targetDefaultDB(Map.of(
+        /*register(context, EXAMPLITE_ORE_KEY, targetDefaultDB(Map.of(
                 stoneReplaceables, BlocksLGM.EXAMPLITE_ORE,
-                deepslateReplaceables, BlocksLGM.DEEPSLATE_EXAMPLITE_ORE)), 5);
+                deepslateReplaceables, BlocksLGM.DEEPSLATE_EXAMPLITE_ORE)), 5);*/
 
         register(context, EMBERIUM_ORE_KEY, targetDefaultDB(Map.of(
                 stoneReplaceables, BlocksLGM.EMBERIUM_ORE,

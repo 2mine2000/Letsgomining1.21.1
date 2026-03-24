@@ -17,10 +17,10 @@ public class CreativeModeTabsLGM {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, LGM.MODID);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> LGM_TAB = register("lgm", ItemsLGM.EMBERIUM_INGOT, (parameters, output) -> {
-        output.accept(ItemsLGM.EXAMPLITE_ORE);
-        output.accept(ItemsLGM.DEEPSLATE_EXAMPLITE_ORE);
-        output.accept(ItemsLGM.RAW_EXAMPLITE);
-        output.accept(ItemsLGM.EXAMPLITE_CRYSTAL);
+        //output.accept(ItemsLGM.EXAMPLITE_ORE);
+        //output.accept(ItemsLGM.DEEPSLATE_EXAMPLITE_ORE);
+        //output.accept(ItemsLGM.RAW_EXAMPLITE);
+        //output.accept(ItemsLGM.EXAMPLITE_CRYSTAL);
         output.accept(ItemsLGM.EMBERIUM_ORE);
         output.accept(ItemsLGM.DEEPSLATE_EMBERIUM_ORE);
         output.accept(ItemsLGM.RAW_EMBERIUM);
