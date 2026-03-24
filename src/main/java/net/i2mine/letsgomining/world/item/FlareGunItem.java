@@ -34,7 +34,7 @@ public class FlareGunItem extends ProjectileWeaponItem {
                 if (level instanceof ServerLevel serverlevel && !list.isEmpty()) {
                     this.shoot(serverlevel, player, player.getUsedItemHand(), stack, list, 1.10f, 1.0f, false, null);
                 }
-                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F / (level.getRandom().nextFloat() * 0.4F + 1.2F));
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.0F, 1.0F / (level.getRandom().nextFloat() * 0.4F + 1.2F));
                 player.awardStat(Stats.ITEM_USED.get(this));
             }
         }

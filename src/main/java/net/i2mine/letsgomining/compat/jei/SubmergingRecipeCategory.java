@@ -13,7 +13,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.i2mine.letsgomining.LGM;
-import net.i2mine.letsgomining.world.item.ItemsLGM;
 import net.i2mine.letsgomining.world.item.crafting.SubmergingRecipe;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Holder;
