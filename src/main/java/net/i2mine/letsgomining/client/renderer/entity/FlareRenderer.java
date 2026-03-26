@@ -31,7 +31,6 @@ public class FlareRenderer extends EntityRenderer<FlareProjectile> {
 
     @Override
     public void render(@NotNull FlareProjectile entity, float entityYaw, float partialTick, PoseStack poseStack, @NotNull MultiBufferSource buffer, int packedLight) {
-        System.out.println(packedLight);
         poseStack.pushPose();
 
         poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());

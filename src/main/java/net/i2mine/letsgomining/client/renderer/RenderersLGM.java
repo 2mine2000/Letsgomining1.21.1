@@ -12,6 +12,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -19,7 +20,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 import java.util.function.Supplier;
 
-@EventBusSubscriber(modid = LGM.MODID)
+@EventBusSubscriber(modid = LGM.MODID, value = Dist.CLIENT)
 public class RenderersLGM {
     @SubscribeEvent
     public static void onBlockEntityRenderersRegistry(EntityRenderersEvent.RegisterRenderers event) {

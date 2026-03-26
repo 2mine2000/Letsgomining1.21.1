@@ -1,0 +1,7 @@
+1.5.2:
+   -Fixed server crash when loading
+   -Added hammer tooltip
+   -Added tooltip for unused items
+   -Added Copper Ingots as repair item for the Flare Gun
+   -Made Flare shooting takes 2 seconds instead of 3
+   -Made Flare shooting instant for creative players

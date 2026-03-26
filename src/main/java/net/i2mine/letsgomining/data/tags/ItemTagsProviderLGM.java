@@ -23,6 +23,11 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         super(output, lookupProvider, blockTags, LGM.MODID, existingFileHelper);
     }
 
+    //UNUSED
+    private void unused(Tag<Item> tag) {
+        this.ingotsEmberium(tag);
+    }
+
     //ORES
     /*private void exampliteOres(Tag<Item> tag) {
         tag.add(ItemsLGM.EXAMPLITE_ORE);
@@ -168,6 +173,8 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
+        //Unused
+        this.putTag(ItemTagsLGM.UNUSED, this::unused);
         //Ores
         //this.putTag(ItemTagsLGM.EXAMPLITE_ORES, this::exampliteOres);
         //this.putTag(ItemTagsLGM.C.ORES_EXAMPLITE, ItemTagsLGM.EXAMPLITE_ORES);

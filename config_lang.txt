@@ -1,7 +1,0 @@
-  "lgm.configuration.items": "Item List",
-  "lgm.configuration.logDirtBlock": "Log Dirt Block",
-  "lgm.configuration.magicNumber": "Magic Number",
-  "lgm.configuration.magicNumberIntroduction": "Magic Number Text",
-  "lgm.configuration.section.lgm.common.toml": "Let's go mining Configs",
-  "lgm.configuration.section.lgm.common.toml.title": "Let's go mining Configs",
-  "lgm.configuration.title": "Let's go mining Configs"

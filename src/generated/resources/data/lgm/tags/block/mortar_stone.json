@@ -1,11 +1,11 @@
 {
   "values": [
-    "lgm:diorite_mortar",
-    "lgm:deepslate_mortar",
-    "lgm:andesite_mortar",
-    "lgm:stone_mortar",
     "lgm:blackstone_mortar",
+    "lgm:diorite_mortar",
+    "lgm:andesite_mortar",
+    "lgm:deepslate_mortar",
+    "lgm:tuff_mortar",
     "lgm:granite_mortar",
-    "lgm:tuff_mortar"
+    "lgm:stone_mortar"
   ]
 }

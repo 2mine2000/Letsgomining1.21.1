@@ -1,7 +1,7 @@
 {
   "values": [
-    "lgm:emberium_ingot_hot",
+    "lgm:emberium_ingot",
     "lgm:emberium_ingot_cold",
-    "lgm:emberium_ingot"
+    "lgm:emberium_ingot_hot"
   ]
 }

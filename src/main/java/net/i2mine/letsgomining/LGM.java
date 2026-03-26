@@ -2,13 +2,16 @@ package net.i2mine.letsgomining;
 
 import com.mojang.logging.LogUtils;
 import net.i2mine.letsgomining.particles.ParticleTypesLGM;
+import net.i2mine.letsgomining.tags.ItemTagsLGM;
 import net.i2mine.letsgomining.world.entity.EntityTypesLGM;
 import net.i2mine.letsgomining.world.item.CreativeModeTabsLGM;
 import net.i2mine.letsgomining.world.item.ItemsLGM;
 import net.i2mine.letsgomining.world.item.crafting.RecipesLGM;
 import net.i2mine.letsgomining.world.level.block.BlocksLGM;
 import net.i2mine.letsgomining.world.level.block.entity.BlockEntityTypesLGM;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -21,6 +24,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
 
@@ -71,6 +75,13 @@ public class LGM {
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
         //LOGGER.info("HELLO from server starting");
+    }
+
+    @SubscribeEvent
+    public void onTooltipGathering(ItemTooltipEvent event) {
+        if (BuiltInRegistries.ITEM.getOrCreateTag(ItemTagsLGM.UNUSED).contains(event.getItemStack().getItemHolder())) {
+            event.getToolTip().add(Component.translatable("item.lgm.unused.tooltip").withStyle(ChatFormatting.RED));
+        }
     }
 
     public static ResourceLocation resourceLocation(String path) {
