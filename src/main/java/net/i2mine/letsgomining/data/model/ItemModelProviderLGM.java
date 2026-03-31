@@ -2,12 +2,14 @@ package net.i2mine.letsgomining.data.model;
 
 import net.i2mine.letsgomining.LGM;
 import net.i2mine.letsgomining.world.item.ItemsLGM;
+import net.i2mine.letsgomining.world.item.SingleDyedItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -35,7 +37,23 @@ public class ItemModelProviderLGM extends ItemModelProvider {
         this.handheldItem(ItemsLGM.GOLDEN_HAMMER);
         this.handheldItem(ItemsLGM.DIAMOND_HAMMER);
         this.handheldItem(ItemsLGM.NETHERITE_HAMMER);
-        this.basicItem(ItemsLGM.FLARE_BULLET);
+
+        this.flareBullet(ItemsLGM.WHITE_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.LIGHT_GRAY_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.GRAY_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.BLACK_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.BROWN_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.RED_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.ORANGE_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.YELLOW_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.LIME_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.GREEN_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.CYAN_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.LIGHT_BLUE_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.BLUE_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.PURPLE_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.MAGENTA_FLARE_BULLET);
+        this.flareBullet(ItemsLGM.PINK_FLARE_BULLET);
     }
 
     public void basicItem(DeferredItem<?> item) {
@@ -46,15 +64,26 @@ public class ItemModelProviderLGM extends ItemModelProvider {
         this.handheldItem(item.get());
     }
 
-    public ItemModelBuilder skipItem(DeferredItem<?> item) {
-        return skipItem(item.get());
+    public void texturedItem(DeferredItem<?> item, String texture) {
+        this.texturedItem(this.itemId(item), texture);
     }
 
-    public ItemModelBuilder skipItem(Item item) {
-        return skipItem(Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item)));
+    public void packedItem(DeferredItem<?> item, String folders) {
+        String id = this.itemId(item);
+        this.texturedItem(id, String.format("%s/%s", folders, id));
     }
 
-    public ItemModelBuilder skipItem(ResourceLocation item) {
-        return getBuilder(item.toString());
+    public void texturedItem(String id, String texture) {
+        this.getBuilder(id).parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", LGM.resourceLocation("item/" + texture));
+    }
+
+    //Prefabs
+    public void flareBullet(DeferredItem<SingleDyedItem> item) {
+        this.texturedItem(item, "flare_bullet/" + item.get().getColor().getName());
+    }
+
+    public String itemId(DeferredItem<?> item) {
+        return BuiltInRegistries.ITEM.getKey(item.get()).toString();
     }
 }

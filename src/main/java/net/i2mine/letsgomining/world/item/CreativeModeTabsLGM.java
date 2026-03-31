@@ -61,7 +61,22 @@ public class CreativeModeTabsLGM {
         output.accept(ItemsLGM.NETHERITE_HAMMER);
 
         output.accept(ItemsLGM.FLARE_GUN);
-        output.accept(ItemsLGM.FLARE_BULLET);
+        output.accept(ItemsLGM.WHITE_FLARE_BULLET);
+        output.accept(ItemsLGM.LIGHT_GRAY_FLARE_BULLET);
+        output.accept(ItemsLGM.GRAY_FLARE_BULLET);
+        output.accept(ItemsLGM.BLACK_FLARE_BULLET);
+        output.accept(ItemsLGM.BROWN_FLARE_BULLET);
+        output.accept(ItemsLGM.RED_FLARE_BULLET);
+        output.accept(ItemsLGM.ORANGE_FLARE_BULLET);
+        output.accept(ItemsLGM.YELLOW_FLARE_BULLET);
+        output.accept(ItemsLGM.LIME_FLARE_BULLET);
+        output.accept(ItemsLGM.GREEN_FLARE_BULLET);
+        output.accept(ItemsLGM.CYAN_FLARE_BULLET);
+        output.accept(ItemsLGM.LIGHT_BLUE_FLARE_BULLET);
+        output.accept(ItemsLGM.BLUE_FLARE_BULLET);
+        output.accept(ItemsLGM.PURPLE_FLARE_BULLET);
+        output.accept(ItemsLGM.MAGENTA_FLARE_BULLET);
+        output.accept(ItemsLGM.PINK_FLARE_BULLET);
     });
 
 

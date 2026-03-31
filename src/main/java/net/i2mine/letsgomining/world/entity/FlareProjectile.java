@@ -22,8 +22,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class FlareProjectile extends Projectile {
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(FlareProjectile.class, EntityDataSerializers.INT);
-    private int life = 0;
-    private final int maxLife = 200;
+    private final int maxTick = 200;
 
     public FlareProjectile(EntityType<? extends FlareProjectile> entityType, Level level) {
         super(entityType, level);
@@ -82,8 +81,7 @@ public class FlareProjectile extends Projectile {
 
     @Override
     public void tick() {
-        this.life++;
-        if (this.life > this.maxLife) {
+        if (this.tickCount > this.maxTick) {
             this.discard();
             return;
         }
@@ -148,11 +146,11 @@ public class FlareProjectile extends Projectile {
     }
 
     public int getLifetime() {
-        return life;
+        return this.tickCount;
     }
 
     public int getMaxLifetime() {
-        return maxLife;
+        return maxTick;
     }
 
     public int smokeColor() {

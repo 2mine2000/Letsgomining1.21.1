@@ -1,6 +1,6 @@
 package net.i2mine.letsgomining.world.item;
 
-import net.i2mine.letsgomining.ConfigLGM;
+import net.i2mine.letsgomining.ServerConfigLGM;
 import net.i2mine.letsgomining.world.level.block.BlocksLGM;
 import net.i2mine.letsgomining.world.level.block.CageBlock;
 import net.i2mine.letsgomining.world.level.block.entity.CageBlockEntity;
@@ -64,7 +64,7 @@ public class CageItem extends BlockItem {
 
     public InteractionResult onEntityInteraction(Level level, Player player, LivingEntity target, ItemStack stack) {
         if (level.isClientSide) return InteractionResult.PASS;
-        if (stack.has(DataComponents.ENTITY_DATA) || !CageBlock.isEntityBbSmallEnough(target) || (!ConfigLGM.CAGE_TRAPS_PLAYERS.get() && target instanceof Player)) return InteractionResult.FAIL;
+        if (stack.has(DataComponents.ENTITY_DATA) || !CageBlock.isEntityBbSmallEnough(target) || (!ServerConfigLGM.CAGE_TRAPS_PLAYERS.get() && target instanceof Player)) return InteractionResult.FAIL;
 
         BlockPos targetPos = target.blockPosition();
         boolean posReplaceable = level.getBlockState(targetPos).canBeReplaced();

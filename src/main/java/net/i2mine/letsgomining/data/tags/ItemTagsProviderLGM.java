@@ -171,6 +171,25 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         tag.add(ItemsLGM.BLACKSTONE_MORTAR);
     }
 
+    private void flareBullet(Tag<Item> tag) {
+        tag.add(ItemsLGM.WHITE_FLARE_BULLET);
+        tag.add(ItemsLGM.LIGHT_GRAY_FLARE_BULLET);
+        tag.add(ItemsLGM.GRAY_FLARE_BULLET);
+        tag.add(ItemsLGM.BLACK_FLARE_BULLET);
+        tag.add(ItemsLGM.BROWN_FLARE_BULLET);
+        tag.add(ItemsLGM.RED_FLARE_BULLET);
+        tag.add(ItemsLGM.ORANGE_FLARE_BULLET);
+        tag.add(ItemsLGM.YELLOW_FLARE_BULLET);
+        tag.add(ItemsLGM.LIME_FLARE_BULLET);
+        tag.add(ItemsLGM.GREEN_FLARE_BULLET);
+        tag.add(ItemsLGM.CYAN_FLARE_BULLET);
+        tag.add(ItemsLGM.LIGHT_BLUE_FLARE_BULLET);
+        tag.add(ItemsLGM.BLUE_FLARE_BULLET);
+        tag.add(ItemsLGM.PURPLE_FLARE_BULLET);
+        tag.add(ItemsLGM.MAGENTA_FLARE_BULLET);
+        tag.add(ItemsLGM.PINK_FLARE_BULLET);
+    }
+
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         //Unused
@@ -214,6 +233,7 @@ public class ItemTagsProviderLGM extends ItemTagsProvider {
         //Custom
         this.putTag(ItemTagsLGM.MORTAR, this::mortar);
         this.putTag(ItemTagsLGM.MORTAR_STONE, this::mortarStone);
+        this.putTag(ItemTagsLGM.FLARE_BULLET, this::flareBullet);
     }
 
     private void putTag(TagKey<Item> key, ItemLike item) {

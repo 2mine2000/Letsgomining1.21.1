@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "flare_dye",
+  "ingredients": [
+    [
+      {
+        "item": "lgm:white_flare_bullet"
+      },
+      {
+        "item": "lgm:light_gray_flare_bullet"
+      },
+      {
+        "item": "lgm:gray_flare_bullet"
+      },
+      {
+        "item": "lgm:black_flare_bullet"
+      },
+      {
+        "item": "lgm:brown_flare_bullet"
+      },
+      {
+        "item": "lgm:flare_bullet"
+      },
+      {
+        "item": "lgm:orange_flare_bullet"
+      },
+      {
+        "item": "lgm:yellow_flare_bullet"
+      },
+      {
+        "item": "lgm:lime_flare_bullet"
+      },
+      {
+        "item": "lgm:green_flare_bullet"
+      },
+      {
+        "item": "lgm:cyan_flare_bullet"
+      },
+      {
+        "item": "lgm:light_blue_flare_bullet"
+      },
+      {
+        "item": "lgm:blue_flare_bullet"
+      },
+      {
+        "item": "lgm:purple_flare_bullet"
+      },
+      {
+        "item": "lgm:pink_flare_bullet"
+      }
+    ],
+    {
+      "tag": "c:dyes/magenta"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lgm:magenta_flare_bullet"
+  }
+}

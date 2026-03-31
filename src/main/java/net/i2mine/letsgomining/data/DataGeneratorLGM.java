@@ -36,11 +36,11 @@ public class DataGeneratorLGM {
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Collections.emptySet(),
                 List.of(new LootTableProvider.SubProviderEntry(BlockLootProviderLGM::new, LootContextParamSets.BLOCK)), lookupProvider));
 
-        generator.addProvider(event.includeServer(), new RecipeProviderLGM(output, lookupProvider));
-
         BlockTagsProvider blockTagsProvider = new BlockTagsProviderLGM(output, lookupProvider, existingFileHelper);
         generator.addProvider(event.includeServer(), blockTagsProvider);
         generator.addProvider(event.includeServer(), new ItemTagsProviderLGM(output, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
+
+        generator.addProvider(event.includeServer(), new RecipeProviderLGM(output, lookupProvider));
 
         generator.addProvider(event.includeClient(), new ItemModelProviderLGM(output, existingFileHelper));
         generator.addProvider(event.includeClient(), new BlockStateProviderLGM(output, existingFileHelper));

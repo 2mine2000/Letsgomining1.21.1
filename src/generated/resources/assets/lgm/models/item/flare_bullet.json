@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "lgm:item/flare_bullet"
+    "layer0": "lgm:item/flare_bullet/red"
   }
 }

@@ -15,6 +15,7 @@ public class ItemTagsLGM {
     public static final TagKey<Item> PESTLE = bind("pestle");
     public static final TagKey<Item> PESTLE_STONE = bind("pestle_stone");
     public static final TagKey<Item> HAMMER = bind("hammer");
+    public static final TagKey<Item> FLARE_BULLET = bind("flare_bullet");
 
     public static class C {
         //public static final TagKey<Item> ORES_EXAMPLITE = bind("ores/examplite");

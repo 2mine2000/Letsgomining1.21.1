@@ -77,6 +77,6 @@ public class HammerItem extends PickaxeItem {
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltips, @NotNull TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, tooltips, tooltipFlag);
-        tooltips.add(Component.translatable("item.lgm.hammer.tooltip").withStyle(ChatFormatting.GRAY));
+        tooltips.add(Component.translatable("item.lgm.tooltip.hammer").withStyle(ChatFormatting.GRAY));
     }
 }

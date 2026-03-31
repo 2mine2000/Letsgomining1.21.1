@@ -1,6 +1,8 @@
 package net.i2mine.letsgomining.world.item;
 
+import net.i2mine.letsgomining.tags.ItemTagsLGM;
 import net.i2mine.letsgomining.world.entity.FlareProjectile;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -57,7 +59,7 @@ public class FlareGunItem extends ProjectileWeaponItem {
 
     @Override
     public @NotNull Predicate<ItemStack> getAllSupportedProjectiles() {
-        return (itemStack)->itemStack.is(ItemsLGM.FLARE_BULLET);
+        return (itemStack)->itemStack.is(ItemTagsLGM.FLARE_BULLET);
     }
 
     @Override
@@ -83,7 +85,10 @@ public class FlareGunItem extends ProjectileWeaponItem {
 
     @Override
     protected @NotNull Projectile createProjectile(@NotNull Level level, @NotNull LivingEntity shooter, @NotNull ItemStack weapon, @NotNull ItemStack ammo, boolean isCrit) {
-        return new FlareProjectile(shooter, level);
+        FlareProjectile flare = new FlareProjectile(shooter, level);
+        if (ammo.has(DataComponents.BASE_COLOR))
+            flare.setColor(SingleDyedItem.getColor(ammo));
+        return flare;
     }
 
     @Override

@@ -1,7 +1,10 @@
 package net.i2mine.letsgomining.data.recipe;
 
 import net.i2mine.letsgomining.LGM;
+import net.i2mine.letsgomining.tags.ItemTagsLGM;
 import net.i2mine.letsgomining.world.item.ItemsLGM;
+import net.i2mine.letsgomining.world.item.SingleDyedItem;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -10,14 +13,18 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -68,9 +75,22 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
                 .define('I', Tags.Items.INGOTS_COPPER)
                 .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER)));
 
-        put(recipes, path, shapeless(RecipeCategory.TOOLS, ItemsLGM.FLARE_BULLET)
-                .requires(Tags.Items.INGOTS_COPPER).requires(Tags.Items.GUNPOWDERS).requires(Tags.Items.DYES_RED)
-                .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER)));
+        flareBullet(recipes, path, ItemsLGM.WHITE_FLARE_BULLET.get(), Tags.Items.DYES_WHITE);
+        flareBullet(recipes, path, ItemsLGM.LIGHT_GRAY_FLARE_BULLET.get(), Tags.Items.DYES_LIGHT_GRAY);
+        flareBullet(recipes, path, ItemsLGM.GRAY_FLARE_BULLET.get(), Tags.Items.DYES_GRAY);
+        flareBullet(recipes, path, ItemsLGM.BLACK_FLARE_BULLET.get(), Tags.Items.DYES_BLACK);
+        flareBullet(recipes, path, ItemsLGM.BROWN_FLARE_BULLET.get(), Tags.Items.DYES_BROWN);
+        flareBullet(recipes, path, ItemsLGM.RED_FLARE_BULLET.get(), Tags.Items.DYES_RED);
+        flareBullet(recipes, path, ItemsLGM.ORANGE_FLARE_BULLET.get(), Tags.Items.DYES_ORANGE);
+        flareBullet(recipes, path, ItemsLGM.YELLOW_FLARE_BULLET.get(), Tags.Items.DYES_YELLOW);
+        flareBullet(recipes, path, ItemsLGM.LIME_FLARE_BULLET.get(), Tags.Items.DYES_LIME);
+        flareBullet(recipes, path, ItemsLGM.GREEN_FLARE_BULLET.get(), Tags.Items.DYES_GREEN);
+        flareBullet(recipes, path, ItemsLGM.CYAN_FLARE_BULLET.get(), Tags.Items.DYES_CYAN);
+        flareBullet(recipes, path, ItemsLGM.LIGHT_BLUE_FLARE_BULLET.get(), Tags.Items.DYES_LIGHT_BLUE);
+        flareBullet(recipes, path, ItemsLGM.BLUE_FLARE_BULLET.get(), Tags.Items.DYES_BLUE);
+        flareBullet(recipes, path, ItemsLGM.PURPLE_FLARE_BULLET.get(), Tags.Items.DYES_PURPLE);
+        flareBullet(recipes, path, ItemsLGM.MAGENTA_FLARE_BULLET.get(), Tags.Items.DYES_MAGENTA);
+        flareBullet(recipes, path, ItemsLGM.PINK_FLARE_BULLET.get(), Tags.Items.DYES_PINK);
     }
 
     private void smelting(Map<RecipeBuilder, String> recipes, String path) {
@@ -198,6 +218,29 @@ public class RecipeProviderLGM extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_" + material.location().getPath(), has(material)));
     }
 
+    private static void flareBullet(Map<RecipeBuilder, String> recipes, String path, SingleDyedItem bullet, TagKey<Item> dye) {
+        String color = bullet.getColor().getName();
+        System.out.println(BuiltInRegistries.ITEM.getOrCreateTag(ItemTagsLGM.FLARE_BULLET).stream()
+                .map(i->i.value().getDefaultInstance())
+                .filter(i->!i.is(bullet)).toList());
+        put(recipes, path, shapeless(RecipeCategory.TOOLS, bullet)
+                .requires(Tags.Items.INGOTS_COPPER).requires(Tags.Items.GUNPOWDERS).requires(dye)
+                .group("flare")
+                .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER)),
+                "flare_bullet/" + color);
+
+        List<SingleDyedItem> bullets = new ArrayList<>(List.of(ItemsLGM.WHITE_FLARE_BULLET.get(), ItemsLGM.LIGHT_GRAY_FLARE_BULLET.get(), ItemsLGM.GRAY_FLARE_BULLET.get(), ItemsLGM.BLACK_FLARE_BULLET.get(), ItemsLGM.BROWN_FLARE_BULLET.get(), ItemsLGM.RED_FLARE_BULLET.get(), ItemsLGM.ORANGE_FLARE_BULLET.get(), ItemsLGM.YELLOW_FLARE_BULLET.get(), ItemsLGM.LIME_FLARE_BULLET.get(), ItemsLGM.GREEN_FLARE_BULLET.get(), ItemsLGM.CYAN_FLARE_BULLET.get(), ItemsLGM.LIGHT_BLUE_FLARE_BULLET.get(), ItemsLGM.BLUE_FLARE_BULLET.get(), ItemsLGM.PURPLE_FLARE_BULLET.get(), ItemsLGM.MAGENTA_FLARE_BULLET.get(), ItemsLGM.PINK_FLARE_BULLET.get()));
+        bullets.remove(bullet);
+
+        Ingredient i = Ingredient.of(bullets.stream().filter(b->b!=bullet).map(Item::getDefaultInstance).toArray(ItemStack[]::new));
+        if (i.isEmpty()) return;
+
+        put(recipes, path, shapeless(RecipeCategory.TOOLS, bullet)
+                .requires(i).requires(dye)
+                .group("flare_dye")
+                .unlockedBy("has_" + color + "_dye", has(dye)),
+                "flare_bullet/" + color + "_dye");
+    }
 
     //Recipes
 

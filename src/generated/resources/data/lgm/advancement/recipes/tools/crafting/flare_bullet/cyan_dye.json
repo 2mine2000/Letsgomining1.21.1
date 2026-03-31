@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_copper_ingot": {
+    "has_cyan_dye": {
       "conditions": {
         "items": [
           {
-            "items": "#c:ingots/copper"
+            "items": "#c:dyes/cyan"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "lgm:crafting/flare_bullet"
+        "recipe": "lgm:crafting/flare_bullet/cyan_dye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_copper_ingot"
+      "has_cyan_dye"
     ]
   ],
   "rewards": {
     "recipes": [
-      "lgm:crafting/flare_bullet"
+      "lgm:crafting/flare_bullet/cyan_dye"
     ]
   }
 }

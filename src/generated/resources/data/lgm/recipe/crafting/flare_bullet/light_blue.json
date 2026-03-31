@@ -1,6 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
+  "group": "flare",
   "ingredients": [
     {
       "tag": "c:ingots/copper"
@@ -9,11 +10,11 @@
       "tag": "c:gunpowders"
     },
     {
-      "tag": "c:dyes/red"
+      "tag": "c:dyes/light_blue"
     }
   ],
   "result": {
     "count": 1,
-    "id": "lgm:flare_bullet"
+    "id": "lgm:light_blue_flare_bullet"
   }
 }

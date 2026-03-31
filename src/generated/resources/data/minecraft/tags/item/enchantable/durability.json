@@ -1,13 +1,13 @@
 {
   "values": [
-    "lgm:flare_gun",
-    "lgm:stone_hammer",
+    "lgm:stone_pestle",
     "lgm:diamond_hammer",
+    "lgm:stone_hammer",
+    "lgm:golden_hammer",
+    "lgm:flare_gun",
     "lgm:netherite_hammer",
     "lgm:wooden_pestle",
     "lgm:wooden_hammer",
-    "lgm:iron_hammer",
-    "lgm:golden_hammer",
-    "lgm:stone_pestle"
+    "lgm:iron_hammer"
   ]
 }

@@ -4,6 +4,7 @@ import net.i2mine.letsgomining.LGM;
 import net.i2mine.letsgomining.world.level.block.BlocksLGM;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.block.Block;
@@ -27,8 +28,8 @@ public class ItemsLGM {
     public static final DeferredItem<Item> EMBERIUM_INGOT_HOT = register("emberium_ingot_hot", prop().fireResistant());
     public static final DeferredItem<Item> RAW_EMBERIUM = register("raw_emberium", prop().fireResistant());
 
-    public static final DeferredItem<PestleItem> WOODEN_PESTLE = register("wooden_pestle", ()->new PestleItem(Tiers.WOOD, prop()));
-    public static final DeferredItem<PestleItem> STONE_PESTLE = register("stone_pestle", ()->new PestleItem(Tiers.STONE, prop(), true));
+    public static final DeferredItem<PestleItem> WOODEN_PESTLE = register("wooden_pestle", props->new PestleItem(Tiers.WOOD, props));
+    public static final DeferredItem<PestleItem> STONE_PESTLE = register("stone_pestle", props->new PestleItem(Tiers.STONE, props, true));
     public static final DeferredItem<Item> STONE_COMPOUND = register("stone_compound");
 
     public static final DeferredItem<HammerItem> WOODEN_HAMMER = register("wooden_hammer", props->new HammerItem(Tiers.WOOD, props, 1.5f, -3f));
@@ -39,7 +40,22 @@ public class ItemsLGM {
     public static final DeferredItem<HammerItem> NETHERITE_HAMMER = register("netherite_hammer", props->new HammerItem(Tiers.NETHERITE, props, 1.5f, -3f));
 
     public static final DeferredItem<FlareGunItem> FLARE_GUN = register("flare_gun", FlareGunItem::new, prop().durability(64));
-    public static final DeferredItem<Item> FLARE_BULLET = register("flare_bullet", prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> WHITE_FLARE_BULLET = register("white_flare_bullet", props->new SingleDyedItem(props, DyeColor.WHITE), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> LIGHT_GRAY_FLARE_BULLET = register("light_gray_flare_bullet", props->new SingleDyedItem(props, DyeColor.LIGHT_GRAY), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> GRAY_FLARE_BULLET = register("gray_flare_bullet", props->new SingleDyedItem(props, DyeColor.GRAY), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> BLACK_FLARE_BULLET = register("black_flare_bullet", props->new SingleDyedItem(props, DyeColor.BLACK), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> BROWN_FLARE_BULLET = register("brown_flare_bullet", props->new SingleDyedItem(props, DyeColor.BROWN), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> RED_FLARE_BULLET = register("flare_bullet", props->new SingleDyedItem(props, DyeColor.RED), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> ORANGE_FLARE_BULLET = register("orange_flare_bullet", props->new SingleDyedItem(props, DyeColor.ORANGE), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> YELLOW_FLARE_BULLET = register("yellow_flare_bullet", props->new SingleDyedItem(props, DyeColor.YELLOW), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> LIME_FLARE_BULLET = register("lime_flare_bullet", props->new SingleDyedItem(props, DyeColor.LIME), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> GREEN_FLARE_BULLET = register("green_flare_bullet", props->new SingleDyedItem(props, DyeColor.GREEN), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> CYAN_FLARE_BULLET = register("cyan_flare_bullet", props->new SingleDyedItem(props, DyeColor.CYAN), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> LIGHT_BLUE_FLARE_BULLET = register("light_blue_flare_bullet", props->new SingleDyedItem(props, DyeColor.LIGHT_BLUE), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> BLUE_FLARE_BULLET = register("blue_flare_bullet", props->new SingleDyedItem(props, DyeColor.BLUE), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> PURPLE_FLARE_BULLET = register("purple_flare_bullet", props->new SingleDyedItem(props, DyeColor.PURPLE), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> MAGENTA_FLARE_BULLET = register("magenta_flare_bullet", props->new SingleDyedItem(props, DyeColor.MAGENTA), prop().stacksTo(16));
+    public static final DeferredItem<SingleDyedItem> PINK_FLARE_BULLET = register("pink_flare_bullet", props->new SingleDyedItem(props, DyeColor.PINK), prop().stacksTo(16));
 
     //BLOCKS
     //public static final DeferredItem<BlockItem> EXAMPLITE_ORE = registerBlock(BlocksLGM.EXAMPLITE_ORE);

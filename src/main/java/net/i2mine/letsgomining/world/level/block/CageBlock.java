@@ -1,7 +1,7 @@
 package net.i2mine.letsgomining.world.level.block;
 
 import com.mojang.serialization.MapCodec;
-import net.i2mine.letsgomining.ConfigLGM;
+import net.i2mine.letsgomining.ServerConfigLGM;
 import net.i2mine.letsgomining.world.item.ItemsLGM;
 import net.i2mine.letsgomining.world.level.block.entity.CageBlockEntity;
 import net.minecraft.ChatFormatting;
@@ -182,18 +182,18 @@ public class CageBlock extends BaseEntityBlock {
                 }
 
                 boolean correctContext = !isCreative && correctTool;
-                boolean shouldDrop = !playerInside ? correctContext : ((!ConfigLGM.CAGE_TRAPS_PLAYERS.get() || isOwner) && correctContext);
+                boolean shouldDrop = !playerInside ? correctContext : ((!ServerConfigLGM.CAGE_TRAPS_PLAYERS.get() || isOwner) && correctContext);
                 if (captured || shouldDrop)
                     popResource(level, lowerPos, drop);
             }
         }
-        return (ConfigLGM.CAGE_TRAPS_PLAYERS.get() && playerInside && !isCreative && !isOwner) ? state : super.playerWillDestroy(level, pos, state, player);
+        return (ServerConfigLGM.CAGE_TRAPS_PLAYERS.get() && playerInside && !isCreative && !isOwner) ? state : super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
     public boolean onDestroyedByPlayer(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, boolean willHarvest, @NotNull FluidState fluid) {
         boolean isOwner = isOwner(level, pos, player);
-        if (ConfigLGM.CAGE_TRAPS_PLAYERS.get() && isEntityInside(player, state, pos) && !player.isCreative() && !isOwner) return false;
+        if (ServerConfigLGM.CAGE_TRAPS_PLAYERS.get() && isEntityInside(player, state, pos) && !player.isCreative() && !isOwner) return false;
         return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
     }
 

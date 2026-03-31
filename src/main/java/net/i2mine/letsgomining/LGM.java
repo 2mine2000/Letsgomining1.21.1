@@ -51,20 +51,12 @@ public class LGM {
         NeoForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);
 
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
-        modContainer.registerConfig(ModConfig.Type.COMMON, ConfigLGM.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfigLGM.SPEC);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfigLGM.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-        //LOGGER.info("HELLO FROM COMMON SETUP");
 
-        /*if (ConfigLGM.LOG_DIRT_BLOCK.getAsBoolean()) {
-            LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
-        }*/
-
-        //LOGGER.info("{}{}", ConfigLGM.MAGIC_NUMBER_INTRODUCTION.get(), ConfigLGM.MAGIC_NUMBER.getAsInt());
-
-        //ConfigLGM.ITEM_STRINGS.get().forEach((input) -> LOGGER.info("ITEM >> {}", input));
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -74,13 +66,13 @@ public class LGM {
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
-        //LOGGER.info("HELLO from server starting");
+
     }
 
     @SubscribeEvent
     public void onTooltipGathering(ItemTooltipEvent event) {
         if (BuiltInRegistries.ITEM.getOrCreateTag(ItemTagsLGM.UNUSED).contains(event.getItemStack().getItemHolder())) {
-            event.getToolTip().add(Component.translatable("item.lgm.unused.tooltip").withStyle(ChatFormatting.RED));
+            event.getToolTip().add(Component.translatable("item.lgm.tooltip.unused").withStyle(ChatFormatting.RED));
         }
     }
 

@@ -1,22 +1,22 @@
 {
   "values": [
-    "lgm:crimson_mortar",
-    "lgm:acacia_mortar",
-    "lgm:tuff_mortar",
-    "lgm:bamboo_mortar",
     "lgm:warped_mortar",
+    "lgm:stone_mortar",
+    "lgm:diorite_mortar",
+    "lgm:blackstone_mortar",
+    "lgm:birch_mortar",
+    "lgm:bamboo_mortar",
+    "lgm:dark_oak_mortar",
+    "lgm:mangrove_mortar",
+    "lgm:cherry_mortar",
     "lgm:deepslate_mortar",
     "lgm:spruce_mortar",
-    "lgm:mangrove_mortar",
-    "lgm:andesite_mortar",
-    "lgm:diorite_mortar",
-    "lgm:jungle_mortar",
     "lgm:granite_mortar",
-    "lgm:stone_mortar",
-    "lgm:dark_oak_mortar",
-    "lgm:blackstone_mortar",
+    "lgm:andesite_mortar",
     "lgm:oak_mortar",
-    "lgm:cherry_mortar",
-    "lgm:birch_mortar"
+    "lgm:crimson_mortar",
+    "lgm:tuff_mortar",
+    "lgm:jungle_mortar",
+    "lgm:acacia_mortar"
   ]
 }
